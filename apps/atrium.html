@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atrium · homelab</title>
+<meta name="description" content="Atrium: One page with every service behind Pangolin.">
+<meta property="og:title" content="Atrium · homelab">
+<meta property="og:description" content="Atrium: One page with every service behind Pangolin.">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="../"><span class="dots" aria-hidden="true"><i style="--h:75"></i><i style="--h:165"></i><i style="--h:255"></i><i style="--h:335"></i></span>homelab</a>
+		<nav aria-label="Sections">
+			<a href="../#journey">The journey</a>
+			<a href="../architecture.html">Architecture</a>
+			<a href="../automation.html">Automation</a>
+			<a href="../analysis.html">Analysis</a>
+		</nav>
+	</div>
+</header>
+
+<main class="app-page hue" style="--h:210">
+	<section class="app-hero">
+		<div class="wrap">
+			<a class="back" href="../#atrium">← The journey</a>
+			<div class="app-id">
+				<img class="big" src="../assets/logos/atrium.svg" alt="">
+				<div>
+					<p class="eyebrow">02 · October 2026</p>
+					<h1>Atrium</h1>
+					<p class="tagline">One page with every service behind Pangolin.</p>
+				</div>
+			</div>
+			<div class="pf wide">
+				<div><span class="k">Problem</span><p>Every service I put behind Pangolin got its own subdomain, and I kept forgetting which one was which. A dashboard I had to edit by hand was always out of date.</p></div>
+				<div><span class="k fix">Fix</span><p>Atrium asks Pangolin which web services exist and shows them as tiles with icons and up/down status. Add a resource in Pangolin and it appears on the page. There's no list to keep up to date.</p></div>
+			</div>
+			<div class="links"><a href="https://github.com/Armistice-Group/Atrium">github.com/Armistice-Group/Atrium</a></div>
+		</div>
+	</section>
+
+	<section class="wrap hero-shot">
+		<button class="shot" type="button" data-full="../assets/shots/atrium/overview.webp"><img src="../assets/shots/atrium/overview-1200.webp" srcset="../assets/shots/atrium/overview-1200.webp 1200w, ../assets/shots/atrium/overview.webp 2400w" sizes="(max-width: 1120px) 100vw, 1088px" width="2400" height="1500" alt="Atrium: pinned services and tiles grouped by label, each with a status dot" loading="lazy" decoding="async"><span class="cap">The hub</span></button>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">What it is</p>
+				<h2>One page with every service behind Pangolin</h2>
+				<p>Atrium is a start page for a lab that runs behind Pangolin. It reads your resources through a read-only API key every minute, keeps the ones you can open in a browser, and groups them by their Pangolin label. It has no port of its own, so Pangolin's single sign-on is the only way to reach it, and every tile still opens through Pangolin.</p>
+			</div>
+			<div class="feat-grid">
+				<article><h3>Finds services on its own</h3><p>Every enabled HTTP resource with a hostname becomes a tile. Raw TCP, UDP and SSH resources, wildcards and anything labelled <code>hidden</code> stay off the page.</p></article>
+				<article><h3>Up and down at a glance</h3><p>Each tile's dot comes from Pangolin's health checks and site tunnels: green when they pass, orange when some targets are down, red when all are.</p></article>
+				<article><h3>Start typing to search</h3><p>Type anywhere to search, press ↵ to open, and use the arrow keys to choose. <code>⌘K</code> or <code>/</code> jumps to the search box.</p></article>
+				<article><h3>Pins</h3><p>Star the services you use most and they sit in their own Pinned section at the top. Pins and tile size live in your browser.</p></article>
+				<article><h3>Icons picked for you</h3><p>Logos come from dashboard-icons, matched by the resource's name, its first word or its subdomain, with light and dark versions for each theme.</p></article>
+				<article><h3>Groups and sites</h3><p>Tiles group by their first Pangolin label, or by site. Site chips show each site's status and filter the page to one.</p></article>
+				<article><h3>Edit any tile</h3><p>Change a tile's icon, name, group or description, make it wide, or hide it. Groups can be reordered, renamed and removed in Settings.</p></article>
+				<article><h3>Links Pangolin doesn't know</h3><p>An optional <code>services.yaml</code> adds extra links, sets the group order and overrides icons. It's read on every page load, so there's nothing to restart.</p></article>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap">
+			<div class="lede"><p class="eyebrow">Screens</p><h2>A closer look</h2><p>Demo data throughout. Click any screen to see it full size.</p></div>
+			<div class="screens with-phone">
+				<div class="desk">
+					<figure><button class="shot" type="button" data-full="../assets/shots/atrium/search.webp"><img src="../assets/shots/atrium/search-1200.webp" srcset="../assets/shots/atrium/search-1200.webp 1200w, ../assets/shots/atrium/search.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Atrium: typing &quot;arr&quot; narrows the page to three matches" loading="lazy" decoding="async"><span class="cap">Search</span></button><figcaption>Atrium: typing &quot;arr&quot; narrows the page to three matches</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/atrium/sites.webp"><img src="../assets/shots/atrium/sites-1200.webp" srcset="../assets/shots/atrium/sites-1200.webp 1200w, ../assets/shots/atrium/sites.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Atrium: the page filtered to one site" loading="lazy" decoding="async"><span class="cap">One site</span></button><figcaption>Atrium: the page filtered to one site</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/atrium/edit.webp"><img src="../assets/shots/atrium/edit-1200.webp" srcset="../assets/shots/atrium/edit-1200.webp 1200w, ../assets/shots/atrium/edit.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Atrium: editing a tile's icon, name, group and description" loading="lazy" decoding="async"><span class="cap">Edit a tile</span></button><figcaption>Atrium: editing a tile's icon, name, group and description</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/atrium/settings.webp"><img src="../assets/shots/atrium/settings-1200.webp" srcset="../assets/shots/atrium/settings-1200.webp 1200w, ../assets/shots/atrium/settings.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Atrium: Pangolin connections and groups in Settings" loading="lazy" decoding="async"><span class="cap">Settings</span></button><figcaption>Atrium: Pangolin connections and groups in Settings</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/atrium/light.webp"><img src="../assets/shots/atrium/light-1200.webp" srcset="../assets/shots/atrium/light-1200.webp 1200w, ../assets/shots/atrium/light.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Atrium in the light theme" loading="lazy" decoding="async"><span class="cap">Light theme</span></button><figcaption>Atrium in the light theme</figcaption></figure>
+				</div>
+				<div class="phones"><figure><button class="shot tall" type="button" data-full="../assets/shots/atrium/phone.webp"><img src="../assets/shots/atrium/phone-600.webp" srcset="../assets/shots/atrium/phone-600.webp 600w, ../assets/shots/atrium/phone.webp 780w" sizes="300px" width="780" height="1688" alt="Atrium on a phone" loading="lazy" decoding="async"><span class="cap">Phone</span></button><figcaption>Atrium on a phone</figcaption></figure></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">How it fits</p>
+				<h2>What it talks to</h2>
+				<ul class="conn">
+					<li><b><img class="brand-ico" src="../assets/logos/brands/pangolin.svg" alt="">Pangolin API</b><span>lists resources every minute with a read-only key</span></li>
+					<li><b><img class="brand-ico" src="../assets/logos/brands/pangolin.svg" alt="">Pangolin SSO</b><span>the only way in; it passes who you are in Remote-* headers</span></li>
+					<li><b>jsDelivr</b><span>service icons from dashboard-icons, unless HUB_ICONS=false</span></li>
+				</ul>
+				<p class="muted small-note"><a href="../architecture.html">See it on the network diagram →</a></p>
+			</div>
+			<div>
+				<p class="eyebrow">Security</p>
+				<h2>How it keeps things safe</h2>
+				<ul class="ticks">
+					<li>Only Pangolin can reach the hub. It has no published port, so Pangolin's single sign-on is the only way to it.</li>
+					<li>The API key only needs <b>List Resources</b>. It can see service names and hostnames and can't change anything.</li>
+					<li>Keys stay on the hub in <code>hub.json</code>, readable only by the hub's user. The browser only ever sees a key's last four characters.</li>
+					<li>With <code>HUB_ADMINS</code> set, only those Pangolin users see Settings or the edit buttons, and the server refuses everyone else's changes.</li>
+					<li>Clicking a tile still goes through Pangolin, so each service's own access rules apply.</li>
+					<li>Set <code>HUB_ICONS=false</code> and nothing loads from the icon CDN.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">Run it</p>
+				<h2>One container</h2>
+				<dl class="facts">
+					
+					<div><dt>Image</dt><dd><code>ghcr.io/armistice-group/atrium</code></dd></div>
+					<div><dt>Source</dt><dd><a href="https://github.com/Armistice-Group/Atrium">github.com/Armistice-Group/Atrium</a></dd></div>
+				</dl>
+				<p class="run-notes">No published port: it joins Pangolin's (or Newt's) Docker network and Pangolin reaches it as <code>atrium:3000</code>. Create a Pangolin resource for it with SSO on.</p>
+			</div>
+			<div>
+				<p class="eyebrow">Gaps</p>
+				<h2>What it doesn't do yet</h2>
+				<ul class="ticks gaps-list">
+					<li>It only knows what Pangolin knows: services that aren't Pangolin resources need a line in <code>services.yaml</code>.</li>
+					<li>Resources on the local site without health checks show no status dot.</li>
+					<li>Without <code>HUB_ADMINS</code>, anyone who can open the hub can change its settings.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<nav class="pager wrap" aria-label="Other apps">
+		<a class="hue" style="--h:292" href="lanthorn.html"><span>← Previous</span><img class="" src="../assets/logos/lanthorn.svg" alt=""><b>Lanthorn</b></a>
+		<a class="hue next" style="--h:200" href="debrief.html"><span>Next →</span><img class="" src="../assets/logos/debrief.svg" alt=""><b>Debrief</b></a>
+	</nav>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>Built and run at home. The apps are open source at <a href="https://github.com/vitafortis">github.com/vitafortis</a>. Pangolin and Arcane logos belong to their projects.</span>
+		<span>December 2026</span>
+	</div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+	<form method="dialog"><button aria-label="Close">×</button></form>
+	<img alt="">
+	<p></p>
+</dialog>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

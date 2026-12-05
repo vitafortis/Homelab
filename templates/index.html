@@ -28,6 +28,7 @@
 			<p class="sub">It began as a NAS, a server and a tunnel. Each time something in the lab got tedious, risky or hard to see, I built a small tool to fix that one thing. There are ten now, all self-hosted, on one stack and one design system.</p>
 			<nav class="roster" aria-label="The apps">
 				<a class="hue" style="--h:292" href="#lanthorn"><img src="assets/logos/lanthorn.svg" alt="">Lanthorn</a>
+				<a class="hue" style="--h:210" href="#atrium"><img src="assets/logos/atrium.svg" alt="">Atrium</a>
 				<a class="hue" style="--h:200" href="#debrief"><img src="assets/logos/debrief.svg" alt="">Debrief</a>
 				<a class="hue" style="--h:255" href="#orbital"><img src="assets/logos/orbital.svg" alt="">Orbital</a>
 				<a class="hue" style="--h:48" href="#traffic"><img src="assets/logos/traffic.svg" alt="">Traffic Viewer</a>
@@ -36,7 +37,6 @@
 				<a class="hue" style="--h:165" href="#wharf"><img src="assets/logos/wharf.svg" alt="">Wharf</a>
 				<a class="hue" style="--h:335" href="#coffer"><img src="assets/logos/coffer.svg" alt="">Coffer</a>
 				<a class="hue" style="--h:75" href="#vigil"><img src="assets/logos/vigil.svg" alt="">Vigil</a>
-				<a class="hue" style="--h:210" href="#atrium"><span class="ph">A</span>Atrium</a>
 			</nav>
 		</div>
 	</section>
@@ -50,10 +50,10 @@
 				<p>The hardware is ordinary. The rule I set from the start: nothing on the home network accepts a connection from outside.</p>
 			</div>
 			<div class="start">
-				<article><span class="kind">Storage</span><h3>Unraid NAS</h3><p>Disks, media and every backup. It's also where the monitoring runs, so it can report when the server goes down.</p></article>
-				<article><span class="kind">Compute</span><h3>HP server</h3><p>The Docker host. <img class="brand-ico" src="{{root}}assets/logos/brands/arcane.svg" alt="">Arcane manages its stacks, and Newt connects it to Pangolin. Almost every app lives here.</p></article>
+				<article><span class="kind">Storage</span><h3>{{brand:unraid}}Unraid NAS</h3><p>Disks, media and every backup. It's also where the monitoring runs, so it can report when the server goes down.</p></article>
+				<article><span class="kind">Compute</span><h3>{{brand:hp}}HP server</h3><p>The Docker host. <img class="brand-ico" src="{{root}}assets/logos/brands/arcane.svg" alt="">Arcane manages its stacks, and Newt connects it to Pangolin. Almost every app lives here.</p></article>
 				<article><span class="kind">Front door</span><h3><img class="brand-ico" src="{{root}}assets/logos/brands/pangolin.svg" alt="">Pangolin Cloud</h3><p>Public addresses, TLS and single sign-on for every resource, reached through an outbound tunnel. The router forwards nothing.</p></article>
-				<article><span class="kind">The rule</span><h3>One container, one volume</h3><p>Each app is a single image with its data in <code>/data</code>, started with <code>docker compose up -d</code>. Rebuilding a box is boring, which is the point.</p></article>
+				<article><span class="kind">The rule</span><h3>{{brand:docker}}One container, one volume</h3><p>Each app is a single image with its data in <code>/data</code>, started with <code>docker compose up -d</code>. Rebuilding a box is boring, which is the point.</p></article>
 			</div>
 		</div>
 	</section>
@@ -95,7 +95,7 @@
 				<p>Building each tool got faster because the decisions were already made. Learn one of these apps and you know how the others work.</p>
 			</div>
 			<div class="stack">
-				<div><h3>One stack</h3><p>SvelteKit, Svelte 5 and Tailwind 4 on Node 24. Helm (Python standard library), Traffic Viewer and Debrief (Postgres and Python workers) are the exceptions.</p></div>
+				<div><h3>One stack</h3><p class="stack-logos">{{brand:svelte}}{{brand:tailwindcss}}{{brand:nodedotjs}}{{brand:sqlite}}{{brand:docker}}{{brand:python}}</p><p>SvelteKit, Svelte 5 and Tailwind 4 on Node 24. Helm (Python standard library), Traffic Viewer and Debrief (Postgres and Python workers) are the exceptions.</p></div>
 				<div><h3>No runtime dependencies</h3><p><code>node:sqlite</code>, <code>node:crypto</code>, <code>node:http</code>. ECR signing, X.509 and SMTP are written by hand and tested against <code>openssl</code> and <code>ssh-keygen</code>.</p></div>
 				<div><h3>One way to keep secrets</h3><p>AES-256-GCM under a master key, with the row's id as associated data. Stored credentials are never sent back to the browser.</p></div>
 				<div><h3>One look</h3><p>A shared design system with light and dark themes, a ⌘K palette and layouts that work on a phone. Each app changes only its hue.</p></div>
@@ -163,6 +163,7 @@
 					</ul>
 				</article>
 			</div>
+			<p style="margin-top:22px"><a href="analysis.html">The full security analysis: components, a risk heat map and what to fix next →</a></p>
 		</div>
 	</section>
 

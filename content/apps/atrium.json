@@ -2,13 +2,50 @@
 	"slug": "atrium",
 	"name": "Atrium",
 	"hue": 210,
-	"logo": null,
-	"page": false,
-	"repo": null,
+	"logo": "atrium.svg",
+	"repo": "https://github.com/Armistice-Group/Atrium",
 	"docs": null,
-	"when": "In progress",
-	"tagline": "The front door to everything else.",
-	"problem": "Ten apps means ten bookmarks, and no single place to see the whole lab at a glance.",
-	"fix": "A hub with a glowing tile for every service, plus filters. Helm borrowed its tile design.",
-	"poster": { "title": "Coming soon", "text": "hub·modern, the last piece of the set." }
+	"when": "October 2026",
+	"tagline": "One page with every service behind Pangolin.",
+	"problem": "Every service I put behind Pangolin got its own subdomain, and I kept forgetting which one was which. A dashboard I had to edit by hand was always out of date.",
+	"fix": "Atrium asks Pangolin which web services exist and shows them as tiles with icons and up/down status. Add a resource in Pangolin and it appears on the page. There's no list to keep up to date.",
+	"summary": "Atrium is a start page for a lab that runs behind Pangolin. It reads your resources through a read-only API key every minute, keeps the ones you can open in a browser, and groups them by their Pangolin label. It has no port of its own, so Pangolin's single sign-on is the only way to reach it, and every tile still opens through Pangolin.",
+	"features": [
+		{ "title": "Finds services on its own", "text": "Every enabled HTTP resource with a hostname becomes a tile. Raw TCP, UDP and SSH resources, wildcards and anything labelled <code>hidden</code> stay off the page." },
+		{ "title": "Up and down at a glance", "text": "Each tile's dot comes from Pangolin's health checks and site tunnels: green when they pass, orange when some targets are down, red when all are." },
+		{ "title": "Start typing to search", "text": "Type anywhere to search, press ↵ to open, and use the arrow keys to choose. <code>⌘K</code> or <code>/</code> jumps to the search box." },
+		{ "title": "Pins", "text": "Star the services you use most and they sit in their own Pinned section at the top. Pins and tile size live in your browser." },
+		{ "title": "Icons picked for you", "text": "Logos come from dashboard-icons, matched by the resource's name, its first word or its subdomain, with light and dark versions for each theme." },
+		{ "title": "Groups and sites", "text": "Tiles group by their first Pangolin label, or by site. Site chips show each site's status and filter the page to one." },
+		{ "title": "Edit any tile", "text": "Change a tile's icon, name, group or description, make it wide, or hide it. Groups can be reordered, renamed and removed in Settings." },
+		{ "title": "Links Pangolin doesn't know", "text": "An optional <code>services.yaml</code> adds extra links, sets the group order and overrides icons. It's read on every page load, so there's nothing to restart." }
+	],
+	"shots": [
+		{ "file": "overview", "alt": "Atrium: pinned services and tiles grouped by label, each with a status dot", "caption": "The hub", "phone": false },
+		{ "file": "search", "alt": "Atrium: typing \"arr\" narrows the page to three matches", "caption": "Search", "phone": false },
+		{ "file": "sites", "alt": "Atrium: the page filtered to one site", "caption": "One site", "phone": false },
+		{ "file": "edit", "alt": "Atrium: editing a tile's icon, name, group and description", "caption": "Edit a tile", "phone": false },
+		{ "file": "settings", "alt": "Atrium: Pangolin connections and groups in Settings", "caption": "Settings", "phone": false },
+		{ "file": "light", "alt": "Atrium in the light theme", "caption": "Light theme", "phone": false },
+		{ "file": "phone", "alt": "Atrium on a phone", "caption": "Phone", "phone": true }
+	],
+	"connects": [
+		{ "to": "Pangolin API", "why": "lists resources every minute with a read-only key" },
+		{ "to": "Pangolin SSO", "why": "the only way in; it passes who you are in Remote-* headers" },
+		{ "to": "jsDelivr", "why": "service icons from dashboard-icons, unless HUB_ICONS=false" }
+	],
+	"security": [
+		"Only Pangolin can reach the hub. It has no published port, so Pangolin's single sign-on is the only way to it.",
+		"The API key only needs <b>List Resources</b>. It can see service names and hostnames and can't change anything.",
+		"Keys stay on the hub in <code>hub.json</code>, readable only by the hub's user. The browser only ever sees a key's last four characters.",
+		"With <code>HUB_ADMINS</code> set, only those Pangolin users see Settings or the edit buttons, and the server refuses everyone else's changes.",
+		"Clicking a tile still goes through Pangolin, so each service's own access rules apply.",
+		"Set <code>HUB_ICONS=false</code> and nothing loads from the icon CDN."
+	],
+	"run": { "port": null, "image": "ghcr.io/armistice-group/atrium", "notes": "No published port: it joins Pangolin's (or Newt's) Docker network and Pangolin reaches it as <code>atrium:3000</code>. Create a Pangolin resource for it with SSO on." },
+	"limits": [
+		"It only knows what Pangolin knows: services that aren't Pangolin resources need a line in <code>services.yaml</code>.",
+		"Resources on the local site without health checks show no status dot.",
+		"Without <code>HUB_ADMINS</code>, anyone who can open the hub can change its settings."
+	]
 }

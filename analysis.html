@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Security Analysis · homelab</title>
+<meta name="description" content="The homelab's security components, its risks scored by likelihood and impact, and what to fix next.">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="./"><span class="dots" aria-hidden="true"><i style="--h:75"></i><i style="--h:165"></i><i style="--h:255"></i><i style="--h:335"></i></span>homelab</a>
+		<nav aria-label="Sections">
+			<a href="#journey">The journey</a>
+			<a href="architecture.html">Architecture</a>
+			<a href="automation.html">Automation</a>
+			<a href="analysis.html">Analysis</a>
+		</nav>
+	</div>
+</header>
+
+<main>
+	<section class="hero compact">
+		<div class="wrap">
+			<p class="eyebrow">Security analysis · December 2026</p>
+			<h1 style="margin-top:14px">What protects the lab, and what could still go wrong.</h1>
+			<p class="sub">An honest review of my own setup: the controls in place, thirteen risks scored by likelihood and impact, and the order I'd fix them in.</p>
+			<div class="kpis">
+				<div><b>0</b><span>inbound ports at home</span></div>
+				<div><b>4 of 10</b><span>apps sign in with OIDC</span></div>
+				<div><b>13</b><span>risks tracked</span></div>
+				<div><b class="bad">2</b><span>rated high</span></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt" id="components">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Security components</p>
+				<h2>The controls, layer by layer</h2>
+				<p>What's in place today, and which part of the lab provides it.</p>
+			</div>
+			<div class="layers">
+				<article>
+					<h3><img class="brand-ico" src="assets/logos/brands/authentik.svg" alt="">Identity</h3>
+					<ul class="ticks">
+						<li><b>Authentik</b> is the identity provider behind AWS IAM Identity Center.</li>
+						<li><b>Pangolin SSO</b> in front of every public resource. Only <code>/api/v1/*</code> paths bypass it, and those require an app's own key.</li>
+						<li><b>OIDC in the app</b> for Vigil, Orbital, Lanthorn and Debrief, with admin, member and viewer roles checked in the request hook and again in each handler.</li>
+						<li><b>Hashed, scoped tokens</b> for scripts and CLIs, optionally read-only and expiring.</li>
+					</ul>
+				</article>
+				<article>
+					<h3><img class="brand-ico" src="assets/logos/brands/pangolin.svg" alt="">Network</h3>
+					<ul class="ticks">
+						<li><b>No port forwards.</b> Newt dials out to Pangolin; Helm agents dial out to the hub.</li>
+						<li><b>TLS at the edge</b>, terminated by Pangolin Cloud.</li>
+						<li><b>Outbound-only integrations</b>: Orbital polls Linear rather than taking webhooks.</li>
+					</ul>
+				</article>
+				<article>
+					<h3><img class="brand-ico" src="assets/logos/brands/amazonwebservices.svg" alt="">Credentials</h3>
+					<ul class="ticks">
+						<li><b>Short-lived AWS role keys</b> for coding sessions, renewed while they run. My sign-in never reaches a session.</li>
+						<li><b>Hour-long GitHub App tokens</b> where an organization allows apps but not personal tokens.</li>
+						<li><b>Coffer</b> for team secrets, with every read logged and one-time links whose key never reaches the server.</li>
+					</ul>
+				</article>
+				<article>
+					<h3>Data</h3>
+					<ul class="ticks">
+						<li><b>AES-256-GCM at rest</b> in every app, with the row's id as associated data so ciphertext can't be moved between rows.</li>
+						<li><b>Never back to the browser</b>: stored passwords, keys and tokens are write-only from the UI.</li>
+						<li><b>Read-only by default</b> in Lanthorn: every query runs in a transaction that's rolled back.</li>
+						<li><b>Client-side encryption</b> in Saga, so the server and its backups hold ciphertext.</li>
+					</ul>
+				</article>
+				<article>
+					<h3><img class="brand-ico" src="assets/logos/brands/githubactions.svg" alt="">Supply chain</h3>
+					<ul class="ticks">
+						<li><b>No runtime npm dependencies</b> in the core apps; crypto, SQLite, HTTP and SMTP come from Node itself.</li>
+						<li><b>Frozen lockfiles</b> and checks, tests and a build on every pull request.</li>
+						<li><b>Least-privilege workflow tokens</b>: <code>contents: read</code>, plus <code>packages: write</code> only where images are pushed.</li>
+						<li><b>Fork pull requests</b> never run on the self-hosted runner.</li>
+					</ul>
+				</article>
+				<article>
+					<h3><img class="brand-ico" src="assets/logos/vigil.svg" alt="">Detection</h3>
+					<ul class="ticks">
+						<li><b>Vigil</b> on a different machine from the apps, with a dead man's switch for itself.</li>
+						<li><b>Traffic Viewer</b> alerts on new countries, odd hours, single IPs and volume.</li>
+						<li><b>Audit trails</b>: Coffer reads, Lanthorn queries, Helm runs and file edits, Wharf downloads.</li>
+						<li><b>Certificate expiry</b> warnings in Vigil and Coffer.</li>
+					</ul>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="band" id="risks">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Risks</p>
+				<h2>Likelihood against impact</h2>
+				<p>Each risk is placed by how likely it is in this lab and how bad it would be. Tap an id to jump to it in the register below.</p>
+			</div>
+			<div class="heat-wrap">
+				<div class="heat" role="table" aria-label="Risks by likelihood and impact">
+					<div class="axis-y" aria-hidden="true">Impact</div>
+					<div class="row-label">High</div>
+					<div class="cell md"><a href="#r1">R1</a><a href="#r4">R4</a><a href="#r5">R5</a><a href="#r8">R8</a><a href="#r9">R9</a></div>
+					<div class="cell hi"><a href="#r2">R2</a><a href="#r3">R3</a></div>
+					<div class="cell hi"></div>
+					<div class="row-label">Medium</div>
+					<div class="cell lo"><a href="#r7">R7</a></div>
+					<div class="cell md"><a href="#r6">R6</a><a href="#r10">R10</a><a href="#r11">R11</a><a href="#r12">R12</a></div>
+					<div class="cell hi"></div>
+					<div class="row-label">Low</div>
+					<div class="cell lo"></div>
+					<div class="cell lo"><a href="#r13">R13</a></div>
+					<div class="cell md"></div>
+					<div></div>
+					<div class="col-label">Low</div>
+					<div class="col-label">Medium</div>
+					<div class="col-label">High</div>
+					<div></div>
+					<div class="axis-x">Likelihood</div>
+				</div>
+				<div class="heat-key">
+					<span><i class="sev hi"></i>High: fix first</span>
+					<span><i class="sev md"></i>Medium: planned</span>
+					<span><i class="sev lo"></i>Low: accepted for now</span>
+				</div>
+			</div>
+
+			<div class="table risk-table">
+				<table>
+					<thead><tr><th>Risk</th><th>Rating</th><th>What's in place</th><th>Next step</th></tr></thead>
+					<tbody>
+						<tr id="r2"><td><b>R2 · Prompt injection in agent sessions</b><span>Issue text, repo files or web pages steer an Orbital session that holds a GitHub token and AWS role keys.</span></td><td><span class="rate hi">High</span></td><td>One container per session, scoped tokens, short-lived AWS keys, skills pinned to their own branch, merging stays manual</td><td>An egress allowlist for session containers; read-only GitHub tokens and no AWS roles unless the repo needs them</td></tr>
+						<tr id="r3"><td><b>R3 · CI supply chain</b><span>A compromised action tag, base image or the self-hosted runner taints a release image.</span></td><td><span class="rate hi">High</span></td><td>Frozen lockfiles, few dependencies, least-privilege workflow tokens, fork PRs on GitHub-hosted runners</td><td>Pin actions by SHA, make the runner ephemeral, sign images with cosign and publish an SBOM</td></tr>
+						<tr id="r1"><td><b>R1 · Docker socket is root</b><span>Orbital, Wharf and Lanthorn talk to the Docker socket; a flaw in any of them is root on the HP server.</span></td><td><span class="rate md">Medium</span></td><td>All three behind SSO, with roles; Orbital sessions in their own containers</td><td>A read-only socket proxy for Wharf and Lanthorn; rootless Docker or a separate host for Orbital sessions</td></tr>
+						<tr id="r4"><td><b>R4 · SSO bypass rules drift</b><span>A Pangolin rule wider than <code>/api/v1/*</code> exposes an app's unauthenticated web API.</span></td><td><span class="rate md">Medium</span></td><td>Bypasses limited to key-protected paths, documented per app</td><td>A Vigil HTTP check per resource that expects the sign-in page</td></tr>
+						<tr id="r5"><td><b>R5 · Master keys travel with backups</b><span>Anyone holding a volume backup plus its key can read every stored credential.</span></td><td><span class="rate md">Medium</span></td><td>Keys can come from the environment instead of <code>/data</code></td><td>Keys in Coffer and offline; encrypt the NAS backup share</td></tr>
+						<tr id="r8"><td><b>R8 · Remote execution through Helm</b><span>A compromised hub runs commands on every agent.</span></td><td><span class="rate md">Medium</span></td><td>Each agent's own policy caps the hub; agents only dial out; every run is recorded</td><td>Tighter default policies; confirmation on destructive actions</td></tr>
+						<tr id="r9"><td><b>R9 · Sensitive data on the NAS</b><span>Meeting audio, transcripts and secrets in backups.</span></td><td><span class="rate md">Medium</span></td><td>Data stays on my hardware; Saga items can be client-encrypted</td><td>Retention limits for Debrief audio; encrypted shares</td></tr>
+						<tr id="r6"><td><b>R6 · The same API key in several apps</b><span>Pangolin's key lives in Vigil and Traffic Viewer, Arcane's in Vigil and Lanthorn.</span></td><td><span class="rate md">Medium</span></td><td>Sealed separately in each app</td><td>One scoped, read-only key per app, on a rotation schedule</td></tr>
+						<tr id="r10"><td><b>R10 · Single points of failure</b><span>The HP server, Pangolin Cloud and the home connection.</span></td><td><span class="rate md">Medium</span></td><td>Monitoring on the NAS, a heartbeat outside the house</td><td>A written restore runbook, and a restore drill twice a year</td></tr>
+						<tr id="r11"><td><b>R11 · Leaks through docs and screenshots</b><span>Public repos show real names, addresses or tokens. This review found some.</span></td><td><span class="rate md">Medium</span></td><td>Demo data for new screenshots</td><td>Replace the leaking images; generate screenshots in CI from demo data only</td></tr>
+						<tr id="r12"><td><b>R12 · Unpatched images and dependencies</b><span>Base images and dev dependencies age between manual updates.</span></td><td><span class="rate md">Medium</span></td><td>Few dependencies to begin with</td><td>Renovate, with CI as the gate</td></tr>
+						<tr id="r7"><td><b>R7 · Local logins without MFA</b><span>Coffer, Wharf, Helm, Saga and Traffic Viewer rely on their own passwords behind SSO.</span></td><td><span class="rate lo">Low</span></td><td>Pangolin SSO in front of all of them</td><td>OIDC through Authentik, starting with Coffer</td></tr>
+						<tr id="r13"><td><b>R13 · Data sent to model providers</b><span>Debrief summaries and Orbital sessions send text to Anthropic or another provider.</span></td><td><span class="rate lo">Low</span></td><td>Opt-in per app; audio and full transcripts stay home</td><td>Note per app what leaves, and keep a local-model option open</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt" id="posture">
+		<div class="wrap">
+			<div class="two">
+				<div>
+					<p class="eyebrow">Strengths</p>
+					<h2>What's working</h2>
+					<ul class="ticks">
+						<li>The house has no open ports, so there's nothing to scan.</li>
+						<li>Credentials are encrypted the same way everywhere and never shown again once saved.</li>
+						<li>Cloud access is short-lived and tied to one identity provider.</li>
+						<li>Monitoring survives the machine it watches, and watches itself.</li>
+						<li>Few dependencies leave little to audit.</li>
+					</ul>
+				</div>
+				<div>
+					<p class="eyebrow">Weaknesses</p>
+					<h2>What isn't yet</h2>
+					<ul class="ticks gaps-list">
+						<li>AI agents hold real credentials and can read untrusted text.</li>
+						<li>The build pipeline trusts tags, a long-lived runner and unsigned images.</li>
+						<li>Half the apps don't speak OIDC.</li>
+						<li>Keys, backups and restores have no written process.</li>
+						<li>Public screenshots weren't reviewed until now.</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="band" id="plan">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Recommendations</p>
+				<h2>What I'd fix, in order</h2>
+				<p>Ordered by how much risk each removes for the effort.</p>
+			</div>
+			<ol class="plan">
+				<li><h3>Replace the leaking screenshots</h3><p>Re-shoot the Orbital, Debrief and open-PR images that show real names or addresses. It takes an afternoon and closes R11 today.</p><span>R11</span></li>
+				<li><h3>Lock down the build</h3><p>Pin every action by SHA, make the self-hosted runner ephemeral, add Renovate, and sign images. Covers R3 and R12.</p><span>R3 · R12</span></li>
+				<li><h3>Fence in agent sessions</h3><p>Default Orbital sessions to read-only tokens and no AWS roles, and give their containers an egress allowlist.</p><span>R2</span></li>
+				<li><h3>OIDC through Authentik everywhere</h3><p>Start with Coffer, since it holds secrets, then Wharf and Helm.</p><span>R7</span></li>
+				<li><h3>Take the socket away</h3><p>Put a read-only Docker socket proxy in front of Wharf and Lanthorn, and move Orbital sessions to rootless Docker.</p><span>R1</span></li>
+				<li><h3>Keys, backups and a drill</h3><p>One scoped key per app, master keys out of the backups, an encrypted backup share and a restore drill.</p><span>R5 · R6 · R10</span></li>
+			</ol>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>Built and run at home. The apps are open source at <a href="https://github.com/vitafortis">github.com/vitafortis</a>. Pangolin and Arcane logos belong to their projects.</span>
+		<span>December 2026</span>
+	</div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+	<form method="dialog"><button aria-label="Close">×</button></form>
+	<img alt="">
+	<p></p>
+</dialog>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Automation · homelab</title>
+<meta name="description" content="How a change gets from an idea to a running container: Linear, Orbital, GitHub Actions, GHCR, Arcane and Vigil.">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="./"><span class="dots" aria-hidden="true"><i style="--h:75"></i><i style="--h:165"></i><i style="--h:255"></i><i style="--h:335"></i></span>homelab</a>
+		<nav aria-label="Sections">
+			<a href="#journey">The journey</a>
+			<a href="architecture.html">Architecture</a>
+			<a href="automation.html">Automation</a>
+			<a href="analysis.html">Analysis</a>
+		</nav>
+	</div>
+</header>
+
+<main>
+	<section class="hero compact">
+		<div class="wrap">
+			<p class="eyebrow">Automation</p>
+			<h1 style="margin-top:14px">From an issue to a running container.</h1>
+			<p class="sub">A change starts as a Linear issue or a prompt from my phone. Claude writes it in an Orbital session, and GitHub Actions checks and builds it. Arcane rolls it out at home and Vigil watches it come back up. I review and merge; the rest runs on its own.</p>
+		</div>
+	</section>
+
+	<section class="band alt" id="pipeline">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">The pipeline</p>
+				<h2>Six stages, two of them mine</h2>
+				<p>Stages marked <span class="me-chip">me</span> are mine; everything else is triggered by the stage before it.</p>
+			</div>
+			<ol class="pipeline">
+				<li class="stage me">
+					<div class="logos"><img class="brand-ico" src="assets/logos/brands/linear.svg" alt=""><img class="brand-ico" src="assets/logos/orbital.svg" alt=""></div>
+					<p class="eyebrow">1 · Plan <span class="me-chip">me</span></p>
+					<h3>An issue, labelled</h3>
+					<p>I write the issue and add the label. An Orbital rule watches Linear: a new issue with the right label starts a session on the right repo, on Linear's branch name, with the issue as the first message.</p>
+					<code>polls Linear every minute</code>
+				</li>
+				<li class="stage">
+					<div class="logos"><img class="brand-ico" src="assets/logos/brands/claude.svg" alt=""><img class="brand-ico" src="assets/logos/orbital.svg" alt=""></div>
+					<p class="eyebrow">2 · Write</p>
+					<h3>Claude Code in a container</h3>
+					<p>The session runs in its own container on the HP server with a scoped GitHub token. It commits, pushes and opens a pull request, then comments the link on the issue.</p>
+					<code>gh pr create</code>
+				</li>
+				<li class="stage">
+					<div class="logos"><img class="brand-ico" src="assets/logos/brands/githubactions.svg" alt=""><img class="brand-ico" src="assets/logos/brands/github.svg" alt=""></div>
+					<p class="eyebrow">3 · Check</p>
+					<h3>CI on every pull request</h3>
+					<p>Type checks, tests and a production build run, and the Dockerfile is built (not pushed). Orbital can start a <code>/code-review</code> or <code>/security-review</code> session on the same PR.</p>
+					<code>pnpm check · test · build</code>
+				</li>
+				<li class="stage me">
+					<div class="logos"><img class="brand-ico" src="assets/logos/brands/github.svg" alt=""></div>
+					<p class="eyebrow">4 · Merge <span class="me-chip">me</span></p>
+					<h3>I read it and merge</h3>
+					<p>Nothing reaches <code>main</code> without a person. Agents push branches and open pull requests; merging stays with me.</p>
+					<code>squash and merge</code>
+				</li>
+				<li class="stage">
+					<div class="logos"><img class="brand-ico" src="assets/logos/brands/githubactions.svg" alt=""><img class="brand-ico" src="assets/logos/brands/docker.svg" alt=""></div>
+					<p class="eyebrow">5 · Release</p>
+					<h3>Multi-arch image to GHCR</h3>
+					<p>A push to <code>main</code> builds amd64 and arm64 images with Buildx and pushes them to GitHub's container registry as <code>:latest</code> and a version tag. Docs sites publish to GitHub Pages the same way.</p>
+					<code>ghcr.io/vitafortis/&lt;app&gt;</code>
+				</li>
+				<li class="stage">
+					<div class="logos"><img class="brand-ico" src="assets/logos/brands/arcane.svg" alt=""><img class="brand-ico" src="assets/logos/vigil.svg" alt=""></div>
+					<p class="eyebrow">6 · Deploy and watch</p>
+					<h3>Arcane rolls it out, Vigil checks</h3>
+					<p>Arcane pulls the new image and recreates the stack on the HP server. Vigil keys containers by name, so the new one keeps its history, and it alerts if the container doesn't come back healthy.</p>
+					<code>one alert if it fails</code>
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="band" id="workflows">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow"><img class="brand-ico" src="assets/logos/brands/githubactions.svg" alt="">GitHub Actions</p>
+				<h2>The workflows in each repo</h2>
+				<p>Every app uses the same three workflows, with a few extras where the app needs them.</p>
+			</div>
+			<div class="table">
+				<table>
+					<thead><tr><th>Workflow</th><th>Runs on</th><th>What it does</th><th>Where</th></tr></thead>
+					<tbody>
+						<tr><td class="who">CI</td><td>Every pull request and push to <code>main</code></td><td>Frozen-lockfile install on Node 24, then <code>check</code>, <code>test</code> and <code>build</code>; builds the Dockerfile without pushing</td><td>Vigil, Orbital, Lanthorn, Coffer, Saga, Wharf, Debrief, Atrium</td></tr>
+						<tr><td class="who">Image</td><td>Push to <code>main</code>, <code>v*</code> tags</td><td>QEMU and Buildx build amd64 and arm64, then push to GHCR with <code>:latest</code>, <code>:main</code> and version tags</td><td>The same apps, plus this site. Lanthorn, Saga and Atrium build on a self-hosted x64 runner.</td></tr>
+						<tr><td class="who">Self-hosted runner</td><td>Atrium pull requests from its own branches</td><td>Same-repo pull requests run CI on the self-hosted runner. Pull requests from forks go to GitHub-hosted runners, so outside code never runs at home.</td><td>Atrium</td></tr>
+						<tr><td class="who">Pages</td><td>Push to <code>main</code></td><td>Builds the docs site from <code>site/</code> and publishes it to GitHub Pages</td><td>Vigil, Orbital, Coffer, Debrief</td></tr>
+						<tr><td class="who">Recorder</td><td>Push to <code>main</code></td><td>Builds and signs the Debrief Recorder for macOS and Windows, and publishes the manifest its auto-updater reads</td><td>Debrief</td></tr>
+						<tr><td class="who">UI smoke test</td><td>Pull requests</td><td>Starts the app and checks the UI loads in a browser</td><td>Traffic Viewer</td></tr>
+						<tr><td class="who">None</td><td></td><td>Helm installs from its own hub with a one-line script, so there's no image to build</td><td>Helm</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt" id="scheduled">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Inside the apps</p>
+				<h2>What runs on a schedule</h2>
+				<p>The apps keep themselves current, so nothing needs a cron job on the host.</p>
+			</div>
+			<div class="sched">
+				<article class="hue" style="--h:75"><img src="assets/logos/vigil.svg" alt=""><div><h3>Vigil</h3><p>Re-reads Pangolin and Arcane on each connection's sync interval, checks every monitor on its own interval, and pings the heartbeat every minute.</p></div></article>
+				<article class="hue" style="--h:255"><img src="assets/logos/orbital.svg" alt=""><div><h3>Orbital</h3><p>Polls Linear every minute, renews GitHub App and AWS role keys inside running sessions, and stops idle sessions after the hours you set.</p></div></article>
+				<article class="hue" style="--h:292"><img src="assets/logos/lanthorn.svg" alt=""><div><h3>Lanthorn</h3><p>Hourly size history, scheduled dumps to the NAS, alert checks, and a schema snapshot every 6 hours when something changed.</p></div></article>
+				<article class="hue" style="--h:165"><img src="assets/logos/wharf.svg" alt=""><div><h3>Wharf</h3><p>Syncs every registry's tags every 30 minutes, fetching only manifests it hasn't seen.</p></div></article>
+				<article class="hue" style="--h:292"><img src="assets/logos/saga.svg" alt=""><div><h3>Saga</h3><p>Removes expired items every 5 minutes and snapshots everything to the NAS every 24 hours by default.</p></div></article>
+				<article class="hue" style="--h:200"><img src="assets/logos/debrief.svg" alt=""><div><h3>Debrief</h3><p>Syncs calendars, matches new recordings to events, and summarizes them as soon as they're matched.</p></div></article>
+				<article class="hue" style="--h:48"><img src="assets/logos/traffic.svg" alt=""><div><h3>Traffic Viewer</h3><p>Pulls new Pangolin log events, checks alert rules, and drops events older than the retention window.</p></div></article>
+				<article class="hue" style="--h:210"><img src="assets/logos/atrium.svg" alt=""><div><h3>Atrium</h3><p>Asks Pangolin for the current list of services, so a new resource shows up as a tile on its own.</p></div></article>
+			</div>
+		</div>
+	</section>
+
+	<section class="band" id="next">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">What's missing</p>
+				<h2>Gaps in the pipeline</h2>
+			</div>
+			<div class="gaps">
+				<div>
+					<div class="item"><i class="sev hi"></i><h3>Actions pinned by tag, not by commit</h3><p>Third-party actions run as <code>@v4</code>. A compromised tag would run in the release workflow with permission to push images. Pin them by SHA.</p></div>
+					<div class="item"><i class="sev md"></i><h3>No dependency bot</h3><p>Base images and dev dependencies are updated by hand. Renovate or Dependabot would open those PRs, and CI would check them.</p></div>
+					<div class="item"><i class="sev md"></i><h3>Images aren't signed</h3><p>There's no cosign signature or SBOM, so Arcane can't verify an image came from these workflows before running it.</p></div>
+				</div>
+				<div>
+					<div class="item"><i class="sev md"></i><h3>Deploys aren't gated on health</h3><p>Arcane rolls forward and Vigil reports a bad deploy, but nothing rolls back on its own.</p></div>
+					<div class="item"><i class="sev lo"></i><h3>Screenshots are made by hand</h3><p>A workflow that re-shoots each app's docs from demo data would keep them current, and would make sure no real addresses or names ever end up in them.</p></div>
+					<div class="item"><i class="sev lo"></i><h3>Helm has no CI</h3><p>It's Python with no build, but it still has no automated tests on pull requests.</p></div>
+				</div>
+			</div>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>Built and run at home. The apps are open source at <a href="https://github.com/vitafortis">github.com/vitafortis</a>. Pangolin and Arcane logos belong to their projects.</span>
+		<span>December 2026</span>
+	</div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+	<form method="dialog"><button aria-label="Close">×</button></form>
+	<img alt="">
+	<p></p>
+</dialog>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

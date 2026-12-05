@@ -1,7 +1,7 @@
 # The site is plain static files; nginx serves them as an unprivileged user on port 8080.
 FROM nginxinc/nginx-unprivileged:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY index.html architecture.html /usr/share/nginx/html/
+COPY *.html /usr/share/nginx/html/
 COPY apps /usr/share/nginx/html/apps
 COPY assets /usr/share/nginx/html/assets
 EXPOSE 8080

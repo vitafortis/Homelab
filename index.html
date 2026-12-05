@@ -24,8 +24,8 @@
 		<nav aria-label="Sections">
 			<a href="#journey">The journey</a>
 			<a href="architecture.html">Architecture</a>
-			<a href="#security">Security</a>
-			<a href="#gaps">Gaps</a>
+			<a href="automation.html">Automation</a>
+			<a href="analysis.html">Analysis</a>
 		</nav>
 	</div>
 </header>
@@ -38,6 +38,7 @@
 			<p class="sub">It began as a NAS, a server and a tunnel. Each time something in the lab got tedious, risky or hard to see, I built a small tool to fix that one thing. There are ten now, all self-hosted, on one stack and one design system.</p>
 			<nav class="roster" aria-label="The apps">
 				<a class="hue" style="--h:292" href="#lanthorn"><img src="assets/logos/lanthorn.svg" alt="">Lanthorn</a>
+				<a class="hue" style="--h:210" href="#atrium"><img src="assets/logos/atrium.svg" alt="">Atrium</a>
 				<a class="hue" style="--h:200" href="#debrief"><img src="assets/logos/debrief.svg" alt="">Debrief</a>
 				<a class="hue" style="--h:255" href="#orbital"><img src="assets/logos/orbital.svg" alt="">Orbital</a>
 				<a class="hue" style="--h:48" href="#traffic"><img src="assets/logos/traffic.svg" alt="">Traffic Viewer</a>
@@ -46,7 +47,6 @@
 				<a class="hue" style="--h:165" href="#wharf"><img src="assets/logos/wharf.svg" alt="">Wharf</a>
 				<a class="hue" style="--h:335" href="#coffer"><img src="assets/logos/coffer.svg" alt="">Coffer</a>
 				<a class="hue" style="--h:75" href="#vigil"><img src="assets/logos/vigil.svg" alt="">Vigil</a>
-				<a class="hue" style="--h:210" href="#atrium"><span class="ph">A</span>Atrium</a>
 			</nav>
 		</div>
 	</section>
@@ -60,10 +60,10 @@
 				<p>The hardware is ordinary. The rule I set from the start: nothing on the home network accepts a connection from outside.</p>
 			</div>
 			<div class="start">
-				<article><span class="kind">Storage</span><h3>Unraid NAS</h3><p>Disks, media and every backup. It's also where the monitoring runs, so it can report when the server goes down.</p></article>
-				<article><span class="kind">Compute</span><h3>HP server</h3><p>The Docker host. <img class="brand-ico" src="assets/logos/brands/arcane.svg" alt="">Arcane manages its stacks, and Newt connects it to Pangolin. Almost every app lives here.</p></article>
+				<article><span class="kind">Storage</span><h3><img class="brand-ico" src="assets/logos/brands/unraid.svg" alt="">Unraid NAS</h3><p>Disks, media and every backup. It's also where the monitoring runs, so it can report when the server goes down.</p></article>
+				<article><span class="kind">Compute</span><h3><img class="brand-ico" src="assets/logos/brands/hp.svg" alt="">HP server</h3><p>The Docker host. <img class="brand-ico" src="assets/logos/brands/arcane.svg" alt="">Arcane manages its stacks, and Newt connects it to Pangolin. Almost every app lives here.</p></article>
 				<article><span class="kind">Front door</span><h3><img class="brand-ico" src="assets/logos/brands/pangolin.svg" alt="">Pangolin Cloud</h3><p>Public addresses, TLS and single sign-on for every resource, reached through an outbound tunnel. The router forwards nothing.</p></article>
-				<article><span class="kind">The rule</span><h3>One container, one volume</h3><p>Each app is a single image with its data in <code>/data</code>, started with <code>docker compose up -d</code>. Rebuilding a box is boring, which is the point.</p></article>
+				<article><span class="kind">The rule</span><h3><img class="brand-ico" src="assets/logos/brands/docker.svg" alt="">One container, one volume</h3><p>Each app is a single image with its data in <code>/data</code>, started with <code>docker compose up -d</code>. Rebuilding a box is boring, which is the point.</p></article>
 			</div>
 		</div>
 	</section>
@@ -107,8 +107,37 @@
 					</div>
 				</article>
 
+				<article class="chapter hue" style="--h:210" id="atrium">
+					<div class="rail"><img class="" src="assets/logos/atrium.svg" alt=""><span class="n">02</span></div>
+					<div class="body">
+						<div class="text">
+							<span class="when">October 2026</span>
+							<h3><a href="apps/atrium.html">Atrium</a></h3>
+							<p class="tagline">One page with every service behind Pangolin.</p>
+							<div class="pf">
+								<div><span class="k">Problem</span><p>Every service I put behind Pangolin got its own subdomain, and I kept forgetting which one was which. A dashboard I had to edit by hand was always out of date.</p></div>
+								<div><span class="k fix">Fix</span><p>Atrium asks Pangolin which web services exist and shows them as tiles with icons and up/down status. Add a resource in Pangolin and it appears on the page. There's no list to keep up to date.</p></div>
+							</div>
+							<ul class="feats">
+								<li><b>Finds services on its own.</b> Every enabled HTTP resource with a hostname becomes a tile. Raw TCP, UDP and SSH resources, wildcards and anything labelled <code>hidden</code> stay off the page.</li>
+								<li><b>Up and down at a glance.</b> Each tile's dot comes from Pangolin's health checks and site tunnels: green when they pass, orange when some targets are down, red when all are.</li>
+								<li><b>Start typing to search.</b> Type anywhere to search, press ↵ to open, and use the arrow keys to choose. <code>⌘K</code> or <code>/</code> jumps to the search box.</li>
+							</ul>
+							<div class="links"><a class="more" href="apps/atrium.html">More about Atrium →</a><a href="https://github.com/Armistice-Group/Atrium">github.com/Armistice-Group/Atrium</a></div>
+						</div>
+						<div class="gallery">
+							<button class="shot" type="button" data-full="assets/shots/atrium/overview.webp"><img src="assets/shots/atrium/overview-1200.webp" srcset="assets/shots/atrium/overview-1200.webp 1200w, assets/shots/atrium/overview.webp 2400w" sizes="(max-width: 900px) 100vw, 600px" width="2400" height="1500" alt="Atrium: pinned services and tiles grouped by label, each with a status dot" loading="lazy" decoding="async"><span class="cap">The hub</span></button>
+							<div class="thumbs">
+								<button class="shot" type="button" data-full="assets/shots/atrium/search.webp"><img src="assets/shots/atrium/search-1200.webp" srcset="assets/shots/atrium/search-1200.webp 1200w, assets/shots/atrium/search.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="Atrium: typing &quot;arr&quot; narrows the page to three matches" loading="lazy" decoding="async"><span class="cap">Search</span></button>
+								<button class="shot" type="button" data-full="assets/shots/atrium/sites.webp"><img src="assets/shots/atrium/sites-1200.webp" srcset="assets/shots/atrium/sites-1200.webp 1200w, assets/shots/atrium/sites.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="Atrium: the page filtered to one site" loading="lazy" decoding="async"><span class="cap">One site</span></button>
+								<button class="shot tall" type="button" data-full="assets/shots/atrium/phone.webp"><img src="assets/shots/atrium/phone-600.webp" srcset="assets/shots/atrium/phone-600.webp 600w, assets/shots/atrium/phone.webp 780w" sizes="(max-width: 900px) 33vw, 200px" width="780" height="1688" alt="Atrium on a phone" loading="lazy" decoding="async"><span class="cap">Phone</span></button>
+							</div>
+						</div>
+					</div>
+				</article>
+
 				<article class="chapter hue" style="--h:200" id="debrief">
-					<div class="rail"><img class="" src="assets/logos/debrief.svg" alt=""><span class="n">02</span></div>
+					<div class="rail"><img class="" src="assets/logos/debrief.svg" alt=""><span class="n">03</span></div>
 					<div class="body">
 						<div class="text">
 							<span class="when">October 2026</span>
@@ -137,7 +166,7 @@
 				</article>
 
 				<article class="chapter hue" style="--h:255" id="orbital">
-					<div class="rail"><img class="" src="assets/logos/orbital.svg" alt=""><span class="n">03</span></div>
+					<div class="rail"><img class="" src="assets/logos/orbital.svg" alt=""><span class="n">04</span></div>
 					<div class="body">
 						<div class="text">
 							<span class="when">October 2026</span>
@@ -166,7 +195,7 @@
 				</article>
 
 				<article class="chapter hue" style="--h:48" id="traffic">
-					<div class="rail"><img class="" src="assets/logos/traffic.svg" alt=""><span class="n">04</span></div>
+					<div class="rail"><img class="" src="assets/logos/traffic.svg" alt=""><span class="n">05</span></div>
 					<div class="body">
 						<div class="text">
 							<span class="when">October 2026</span>
@@ -195,7 +224,7 @@
 				</article>
 
 				<article class="chapter hue" style="--h:255" id="helm">
-					<div class="rail"><img class="" src="assets/logos/helm.svg" alt=""><span class="n">05</span></div>
+					<div class="rail"><img class="" src="assets/logos/helm.svg" alt=""><span class="n">06</span></div>
 					<div class="body">
 						<div class="text">
 							<span class="when">November 2026</span>
@@ -224,7 +253,7 @@
 				</article>
 
 				<article class="chapter hue" style="--h:292" id="saga">
-					<div class="rail"><img class="" src="assets/logos/saga.svg" alt=""><span class="n">06</span></div>
+					<div class="rail"><img class="" src="assets/logos/saga.svg" alt=""><span class="n">07</span></div>
 					<div class="body">
 						<div class="text">
 							<span class="when">November 2026</span>
@@ -253,7 +282,7 @@
 				</article>
 
 				<article class="chapter hue" style="--h:165" id="wharf">
-					<div class="rail"><img class="" src="assets/logos/wharf.svg" alt=""><span class="n">07</span></div>
+					<div class="rail"><img class="" src="assets/logos/wharf.svg" alt=""><span class="n">08</span></div>
 					<div class="body">
 						<div class="text">
 							<span class="when">November 2026</span>
@@ -282,7 +311,7 @@
 				</article>
 
 				<article class="chapter hue" style="--h:335" id="coffer">
-					<div class="rail"><img class="" src="assets/logos/coffer.svg" alt=""><span class="n">08</span></div>
+					<div class="rail"><img class="" src="assets/logos/coffer.svg" alt=""><span class="n">09</span></div>
 					<div class="body">
 						<div class="text">
 							<span class="when">November 2026</span>
@@ -311,7 +340,7 @@
 				</article>
 
 				<article class="chapter hue" style="--h:75" id="vigil">
-					<div class="rail"><img class="" src="assets/logos/vigil.svg" alt=""><span class="n">09</span></div>
+					<div class="rail"><img class="" src="assets/logos/vigil.svg" alt=""><span class="n">10</span></div>
 					<div class="body">
 						<div class="text">
 							<span class="when">December 2026</span>
@@ -336,24 +365,6 @@
 								<button class="shot tall" type="button" data-full="assets/shots/vigil/phone.webp"><img src="assets/shots/vigil/phone-600.webp" srcset="assets/shots/vigil/phone-600.webp 600w, assets/shots/vigil/phone.webp 780w" sizes="(max-width: 900px) 33vw, 200px" width="780" height="1688" alt="Vigil on a phone" loading="lazy" decoding="async"><span class="cap">Phone</span></button>
 							</div>
 						</div>
-					</div>
-				</article>
-
-				<article class="chapter hue" style="--h:210" id="atrium">
-					<div class="rail"><span class="ph ">A</span><span class="n">10</span></div>
-					<div class="body">
-						<div class="text">
-							<span class="when">In progress</span>
-							<h3>Atrium</h3>
-							<p class="tagline">The front door to everything else.</p>
-							<div class="pf">
-								<div><span class="k">Problem</span><p>Ten apps means ten bookmarks, and no single place to see the whole lab at a glance.</p></div>
-								<div><span class="k fix">Fix</span><p>A hub with a glowing tile for every service, plus filters. Helm borrowed its tile design.</p></div>
-							</div>
-							
-							<div class="links"><span>Not public yet</span></div>
-						</div>
-						<div class="poster"><div><span class="ph ">A</span><p class="big">Coming soon</p><p>hub·modern, the last piece of the set.</p></div></div>
 					</div>
 				</article>
 			</div>
@@ -382,9 +393,11 @@
 					<text class="small" x="260" y="62">family, friends, me on a phone</text>
 
 					<rect class="box" x="20" y="110" width="190" height="90" rx="12"/>
-					<text class="tt" x="38" y="138">AWS</text>
-					<text class="small" x="38" y="160">IAM Identity Center (SSO)</text>
-					<text class="small" x="38" y="180">short-lived role keys, ECR</text>
+					<image href="assets/logos/brands/amazonwebservices.svg" x="36" y="122" width="26" height="22"/>
+					<text class="tt" x="68" y="139">AWS</text>
+					<image href="assets/logos/brands/authentik.svg" x="38" y="150" width="14" height="14"/>
+					<text class="small" x="58" y="161">SSO through Authentik</text>
+					<text class="small" x="38" y="184">role keys for sessions, ECR</text>
 
 					<rect class="box" x="240" y="110" width="480" height="90" rx="12"/>
 					<image href="assets/logos/brands/pangolin.svg" x="258" y="121" width="24" height="25"/>
@@ -394,8 +407,14 @@
 
 					<rect class="box" x="750" y="110" width="230" height="90" rx="12"/>
 					<text class="tt" x="770" y="138">Outside services</text>
-					<text class="small" x="770" y="160">Anthropic · GitHub · Linear</text>
-					<text class="small" x="770" y="180">Slack · ntfy · registries</text>
+					<image href="assets/logos/brands/anthropic.svg" x="770" y="150" width="16" height="16"/>
+					<image href="assets/logos/brands/github.svg" x="796" y="150" width="16" height="16"/>
+					<image href="assets/logos/brands/githubactions.svg" x="822" y="150" width="16" height="16"/>
+					<image href="assets/logos/brands/linear.svg" x="848" y="150" width="16" height="16"/>
+					<image href="assets/logos/brands/slack.svg" x="874" y="150" width="16" height="16"/>
+					<image href="assets/logos/brands/ntfy.svg" x="900" y="150" width="16" height="16"/>
+					<image href="assets/logos/brands/notion.svg" x="926" y="150" width="16" height="16"/>
+					<text class="small" x="770" y="186">models · code · CI · issues · alerts</text>
 
 					<!-- home -->
 					<rect class="zone" x="20" y="240" width="960" height="460" rx="18"/>
@@ -403,10 +422,11 @@
 
 					<!-- HP server -->
 					<rect class="box" x="40" y="280" width="560" height="395" rx="14"/>
-					<text class="tt" x="60" y="310">HP server</text>
+					<image href="assets/logos/brands/hp.svg" x="60" y="295" width="18" height="18"/>
+					<text class="tt" x="84" y="310">HP server</text>
 					<text class="small" x="60" y="330">Docker host</text>
 					<rect class="infra" x="230" y="347" width="60" height="26" rx="6"/><text class="infra-t" x="242" y="364">Newt</text>
-					<rect class="infra" x="298" y="347" width="70" height="26" rx="6"/><text class="infra-t" x="310" y="364">Docker</text>
+					<rect class="infra" x="298" y="347" width="70" height="26" rx="6"/><image href="assets/logos/brands/docker.svg" x="304" y="352" width="16" height="16"/><text class="infra-t" x="324" y="364">Docker</text>
 					<rect class="infra" x="376" y="347" width="98" height="26" rx="6"/><text class="infra-t" x="388" y="364">helm-agent</text>
 					<rect class="infra" x="494" y="347" width="90" height="26" rx="6"/><image href="assets/logos/brands/arcane.svg" x="501" y="352" width="17" height="16"/><text class="infra-t" x="524" y="364">Arcane</text>
 
@@ -417,7 +437,7 @@
 					<rect class="tile" x="240" y="450" width="165" height="48" rx="10"/><image href="assets/logos/saga.svg" x="250" y="460" width="28" height="28"/><text class="app-t" x="288" y="479">Saga</text>
 					<rect class="tile" x="420" y="450" width="165" height="48" rx="10"/><image href="assets/logos/debrief.svg" x="430" y="460" width="28" height="28"/><text class="app-t" x="468" y="479">Debrief</text>
 					<rect class="tile" x="60" y="510" width="165" height="48" rx="10"/><image href="assets/logos/traffic.svg" x="70" y="520" width="28" height="28"/><text class="app-t" x="108" y="539">Traffic Viewer</text>
-					<rect class="tile" x="240" y="510" width="165" height="48" rx="10"/><g class="hue" style="--h:210"><rect class="accent" x="250" y="520" width="28" height="28" rx="7"/></g><text x="264" y="539" text-anchor="middle" style="font-weight:600;font-size:12px">A</text><text class="app-t" x="288" y="539">Atrium</text>
+					<rect class="tile" x="240" y="510" width="165" height="48" rx="10"/><image href="assets/logos/atrium.svg" x="250" y="520" width="28" height="28"/><text class="app-t" x="288" y="539">Atrium</text>
 					<rect class="tile" x="420" y="510" width="165" height="48" rx="10"/><image href="assets/logos/helm.svg" x="430" y="520" width="28" height="28"/><text class="app-t" x="468" y="539">Helm hub</text>
 
 					<rect class="tile" x="60" y="575" width="525" height="80" rx="10" style="stroke-dasharray:4 4"/>
@@ -426,7 +446,8 @@
 
 					<!-- NAS -->
 					<rect class="box" x="640" y="280" width="320" height="395" rx="14"/>
-					<text class="tt" x="712" y="310">Unraid NAS</text>
+					<image href="assets/logos/brands/unraid.svg" x="712" y="295" width="18" height="18"/>
+					<text class="tt" x="736" y="310">Unraid NAS</text>
 					<text class="small" x="712" y="330">storage, and the watcher</text>
 					<g class="hue" style="--h:75"><rect class="accent" x="660" y="350" width="280" height="92" rx="12"/></g>
 					<image href="assets/logos/vigil.svg" x="674" y="365" width="36" height="36"/>
@@ -467,7 +488,7 @@
 				<li><p><b>Arcane API.</b> <span>Vigil asks Arcane for hosts, containers and compose projects. Lanthorn uses it to find databases.</span></p></li>
 				<li><p><b>Backups.</b> <span>Saga snapshots, Lanthorn dumps and Debrief's audio land on the NAS.</span></p></li>
 				<li><p><b>Helm agent.</b> <span>The NAS's agent dials out to the Helm hub, and its local policy limits what the hub may run.</span></p></li>
-				<li><p><b>AWS SSO.</b> <span>Orbital signs in to IAM Identity Center once. Each session gets only short-lived keys for the roles it was given. Wharf lists ECR with signed requests.</span></p></li>
+				<li><p><b>AWS SSO.</b> <span>I sign in to IAM Identity Center through Authentik. Orbital holds that sign-in, and each session gets only short-lived keys for the roles it was given. Wharf lists ECR with signed requests.</span></p></li>
 				<li><p><b>Outbound only.</b> <span>Model calls, GitHub, Linear and alerts leave the house. Nothing comes back in uninvited.</span></p></li>
 			</ol>
 
@@ -484,7 +505,7 @@
 				<p>Building each tool got faster because the decisions were already made. Learn one of these apps and you know how the others work.</p>
 			</div>
 			<div class="stack">
-				<div><h3>One stack</h3><p>SvelteKit, Svelte 5 and Tailwind 4 on Node 24. Helm (Python standard library), Traffic Viewer and Debrief (Postgres and Python workers) are the exceptions.</p></div>
+				<div><h3>One stack</h3><p class="stack-logos"><img class="brand-ico" src="assets/logos/brands/svelte.svg" alt=""><img class="brand-ico" src="assets/logos/brands/tailwindcss.svg" alt=""><img class="brand-ico" src="assets/logos/brands/nodedotjs.svg" alt=""><img class="brand-ico" src="assets/logos/brands/sqlite.svg" alt=""><img class="brand-ico" src="assets/logos/brands/docker.svg" alt=""><img class="brand-ico" src="assets/logos/brands/python.svg" alt=""></p><p>SvelteKit, Svelte 5 and Tailwind 4 on Node 24. Helm (Python standard library), Traffic Viewer and Debrief (Postgres and Python workers) are the exceptions.</p></div>
 				<div><h3>No runtime dependencies</h3><p><code>node:sqlite</code>, <code>node:crypto</code>, <code>node:http</code>. ECR signing, X.509 and SMTP are written by hand and tested against <code>openssl</code> and <code>ssh-keygen</code>.</p></div>
 				<div><h3>One way to keep secrets</h3><p>AES-256-GCM under a master key, with the row's id as associated data. Stored credentials are never sent back to the browser.</p></div>
 				<div><h3>One look</h3><p>A shared design system with light and dark themes, a ⌘K palette and layouts that work on a phone. Each app changes only its hue.</p></div>
@@ -552,6 +573,7 @@
 					</ul>
 				</article>
 			</div>
+			<p style="margin-top:22px"><a href="analysis.html">The full security analysis: components, a risk heat map and what to fix next →</a></p>
 		</div>
 	</section>
 

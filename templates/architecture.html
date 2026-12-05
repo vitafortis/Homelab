@@ -56,17 +56,17 @@
 				</article>
 				<article class="hue" style="--h:45">
 					<p class="eyebrow">Cloud identity</p>
-					<h3>AWS IAM Identity Center</h3>
-					<p>Orbital signs in once. Each coding session then gets only the roles it was given, as short-lived keys in the standard AWS files, renewed while it runs.</p>
+					<h3><img class="brand-ico" src="assets/logos/brands/amazonwebservices.svg" alt="">AWS IAM Identity Center</h3>
+					<p>I sign in through <img class="brand-ico" src="assets/logos/brands/authentik.svg" alt="">Authentik, which IAM Identity Center trusts as its identity provider. Orbital signs in once; each coding session then gets only the roles it was given, as short-lived keys in the standard AWS files, renewed while it runs.</p>
 					<dl class="facts">
-						<div><dt>Holds</dt><dd>Accounts, permission sets, my sign-in</dd></div>
+						<div><dt>Holds</dt><dd>Accounts and permission sets; Authentik holds the identities</dd></div>
 						<div><dt>Crosses in</dt><dd>Nothing. Orbital fetches role keys outbound.</dd></div>
 						<div><dt>Never leaves</dt><dd>The SSO sign-in itself stays in Orbital and never reaches a session</dd></div>
 					</dl>
 				</article>
 				<article class="hue" style="--h:165">
 					<p class="eyebrow">Home</p>
-					<h3>HP server and Unraid NAS</h3>
+					<h3><img class="brand-ico" src="assets/logos/brands/hp.svg" alt=""><img class="brand-ico" src="assets/logos/brands/unraid.svg" alt="">HP server and Unraid NAS</h3>
 					<p>The HP server runs the apps under <img class="brand-ico" src="assets/logos/brands/arcane.svg" alt="">Arcane. The NAS stores everything and runs Vigil, so monitoring survives the server going down. Neither accepts a connection from outside.</p>
 					<dl class="facts">
 						<div><dt>Holds</dt><dd>App data in <code>/data</code> volumes, each app's master key, backups</dd></div>
@@ -85,10 +85,10 @@
 				<h2>Four ways in, each for one kind of visitor</h2>
 			</div>
 			<div class="flows">
-				<article><h3>People, from anywhere</h3><p>Pangolin's single sign-on in front of each resource. Apps that also speak OIDC (Vigil, Orbital, Lanthorn, Debrief) can use the same identity provider, so roles follow the person.</p></article>
+				<article><h3><img class="brand-ico" src="assets/logos/brands/pangolin.svg" alt=""><img class="brand-ico" src="assets/logos/brands/authentik.svg" alt="">People, from anywhere</h3><p>Pangolin's single sign-on in front of each resource. Apps that also speak OIDC (Vigil, Orbital, Lanthorn, Debrief) can use the same identity provider, so roles follow the person.</p></article>
 				<article><h3>Scripts and CLIs</h3><p>Hashed, scoped API tokens on <code>/api/v1</code>: <code>coffer get</code>, <code>sagacp</code>, the Debrief recorder. Only those paths skip the proxy's sign-in.</p></article>
 				<article><h3>Agents</h3><p>Helm agents enrol with a one-hour token, swap it for a per-server key and only dial out. Each server's policy limits what the hub may ask of it.</p></article>
-				<article><h3>Coding sessions</h3><p>Orbital gives each session a GitHub token, short-lived AWS role keys and its MCP secrets as files only that session's user can read.</p></article>
+				<article><h3><img class="brand-ico" src="assets/logos/brands/github.svg" alt=""><img class="brand-ico" src="assets/logos/brands/amazonwebservices.svg" alt="">Coding sessions</h3><p>Orbital gives each session a GitHub token, short-lived AWS role keys and its MCP secrets as files only that session's user can read.</p></article>
 			</div>
 		</div>
 	</section>

@@ -2,7 +2,7 @@
 // Run from the repo root: node scripts/build.mjs. No dependencies; the output is committed.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 
-const ORDER = ['lanthorn', 'debrief', 'orbital', 'traffic', 'helm', 'saga', 'wharf', 'coffer', 'vigil', 'atrium'];
+const ORDER = ['lanthorn', 'atrium', 'debrief', 'orbital', 'traffic', 'helm', 'saga', 'wharf', 'coffer', 'vigil'];
 const apps = ORDER.filter((s) => existsSync(`content/apps/${s}.json`)).map((s) => JSON.parse(readFileSync(`content/apps/${s}.json`, 'utf8')));
 const missing = ORDER.filter((s) => !apps.some((a) => a.slug === s));
 if (missing.length) console.warn('missing content:', missing.join(', '));
@@ -35,9 +35,17 @@ function img(app, shot, root, sizes) {
 const shotButton = (app, shot, root, sizes, extra = '') =>
 	`<button class="shot${shot.phone ? ' tall' : ''}${extra}" type="button" data-full="${root}assets/shots/${app.slug}/${shot.file}.webp">${img(app, shot, root, sizes)}<span class="cap">${esc(shot.caption)}</span></button>`;
 
-/** Pangolin's and Arcane's own marks, next to their names. */
+/** Other projects' own marks (assets/logos/brands), shown next to their names. First match wins. */
+const BRANDS = [
+	[/pangolin/i, 'pangolin'], [/arcane/i, 'arcane'], [/authentik/i, 'authentik'], [/\b(aws|ecr|iam identity)/i, 'amazonwebservices'],
+	[/github actions/i, 'githubactions'], [/github|ghcr/i, 'github'], [/linear/i, 'linear'], [/slack/i, 'slack'], [/discord/i, 'discord'],
+	[/telegram/i, 'telegram'], [/matrix/i, 'matrix'], [/ntfy/i, 'ntfy'], [/notion/i, 'notion'], [/akiflow/i, 'akiflow'],
+	[/anthropic|claude/i, 'anthropic'], [/openai|codex/i, 'openai'], [/gemini/i, 'googlegemini'], [/docker/i, 'docker'],
+	[/postgres/i, 'postgresql'], [/mariadb/i, 'mariadb'], [/mysql/i, 'mysql'], [/sqlite/i, 'sqlite'], [/home assistant/i, 'homeassistant'],
+	[/\bs3\b|minio/i, 'minio'], [/oidc|openid/i, 'openid'], [/unraid|nas\b/i, 'unraid']
+];
 const brandIcon = (name, root) => {
-	const b = /^pangolin/i.test(name) ? 'pangolin' : /^arcane/i.test(name) ? 'arcane' : null;
+	const b = BRANDS.find(([re]) => re.test(name))?.[1];
 	return b ? `<img class="brand-ico" src="${root}assets/logos/brands/${b}.svg" alt="">` : '';
 };
 
@@ -59,8 +67,8 @@ function header(root) {
 		<nav aria-label="Sections">
 			<a href="${root}#journey">The journey</a>
 			<a href="${root}architecture.html">Architecture</a>
-			<a href="${root}#security">Security</a>
-			<a href="${root}#gaps">Gaps</a>
+			<a href="${root}automation.html">Automation</a>
+			<a href="${root}analysis.html">Analysis</a>
 		</nav>
 	</div>
 </header>`;
@@ -105,6 +113,7 @@ function head(root, title, description) {
 
 const fill = (tpl, root) =>
 	tpl
+		.replace(/\{\{brand:([a-z]+)\}\}/g, (_, b) => `<img class="brand-ico" src="${root}assets/logos/brands/${b}.svg" alt="">`)
 		.replaceAll('{{root}}', root)
 		.replace('<!-- @header -->', header(root))
 		.replace('<!-- @footer -->', footer(root))
@@ -271,6 +280,6 @@ ${footer(root)}
 
 /* ---------- architecture ---------- */
 
-writeFileSync('architecture.html', fill(read('templates/architecture.html'), ''));
+for (const name of ['architecture', 'automation', 'analysis']) writeFileSync(`${name}.html`, fill(read(`templates/${name}.html`), ''));
 
-console.log(`built index.html, architecture.html and ${withPage.length} app pages`);
+console.log(`built index.html, architecture.html, automation.html, analysis.html and ${withPage.length} app pages`);
