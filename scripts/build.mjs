@@ -1,4 +1,4 @@
-// Builds the site from templates/ and content/apps/*.json into index.html, architecture.html and apps/<slug>.html.
+// Builds the site from templates/, content/apps/*.json and content/stats.json into the top-level pages and apps/<slug>.html.
 // Run from the repo root: node scripts/build.mjs. No dependencies; the output is committed.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 
@@ -65,10 +65,11 @@ function header(root) {
 	<div class="wrap">
 		<a class="brand" href="${root || './'}"><span class="dots" aria-hidden="true"><i style="--h:75"></i><i style="--h:165"></i><i style="--h:255"></i><i style="--h:335"></i></span>homelab</a>
 		<nav aria-label="Sections">
-			<a href="${root}#journey">The journey</a>
+			<a href="${root}case-study.html">Case study</a>
+			<a href="${root}journey.html">Journey</a>
 			<a href="${root}architecture.html">Architecture</a>
 			<a href="${root}pipeline.html">Pipeline</a>
-			<a href="${root}analysis.html">Analysis</a>
+			<a href="${root}analysis.html">Security</a>
 		</nav>
 	</div>
 </header>`;
@@ -118,7 +119,8 @@ const fill = (tpl, root) =>
 		.replace('<!-- @header -->', header(root))
 		.replace('<!-- @footer -->', footer(root))
 		.replace('<!-- @network -->', read('templates/network.html').replaceAll('{{root}}', root))
-		.replace('<!-- @sdlc -->', read('templates/sdlc.html').replaceAll('{{root}}', root));
+		.replace('<!-- @sdlc -->', read('templates/sdlc.html').replaceAll('{{root}}', root))
+		.replace('<!-- @lab -->', read('templates/lab.html').replaceAll('{{root}}', root));
 
 /* ---------- homepage ---------- */
 
@@ -160,8 +162,75 @@ function chapter(app, root) {
 				</article>`;
 }
 
-const home = fill(read('templates/index.html'), '').replace('<!-- @journey -->', apps.map((a) => chapter(a, '')).join('\n\n'));
-writeFileSync('index.html', home);
+/* ---------- numbers (content/stats.json) ---------- */
+
+const stats = JSON.parse(read('content/stats.json'));
+const total = (k) => stats.repos.reduce((n, r) => n + r[k], 0);
+const T = { repos: stats.repos.length, commits: total('commits'), claude: total('claude'), prs: total('prs'), merged: total('merged') };
+T.share = Math.round((100 * T.claude) / T.commits);
+const numbers = (s) =>
+	s.replaceAll('{{n:repos}}', T.repos).replaceAll('{{n:commits}}', T.commits).replaceAll('{{n:claude}}', T.claude).replaceAll('{{n:share}}', T.share)
+		.replaceAll('{{n:prs}}', T.prs).replaceAll('{{n:merged}}', T.merged).replaceAll('{{n:median}}', stats.medianMergeMinutes).replaceAll('{{n:asof}}', stats.asOf);
+
+/** Commits per repo, split into those with a Claude co-author trailer and the rest. */
+function commitChart() {
+	const rows = [...stats.repos].sort((a, b) => b.commits - a.commits);
+	const max = Math.max(...rows.map((r) => r.commits));
+	const L = 118, W = 560, H = 26, top = 8;
+	const x = (n) => (n / max) * W;
+	const bars = rows.map((r, i) => {
+		const y = top + i * H, a = x(r.claude), b = x(r.commits - r.claude);
+		return `<g class="row"><title>${esc(r.name)}: ${r.commits} commits, ${r.claude} with a Claude trailer</title><rect class="hit" x="0" y="${y}" width="${L + W + 60}" height="${H}"/>
+			<text class="rl" x="${L - 10}" y="${y + 17}" text-anchor="end">${esc(r.name)}</text>
+			<rect class="s1" x="${L}" y="${y + 5}" width="${a.toFixed(1)}" height="16" rx="3"/>${b > 0 ? `<rect class="s2" x="${(L + a + 2).toFixed(1)}" y="${y + 5}" width="${Math.max(b - 2, 1).toFixed(1)}" height="16" rx="3"/>` : ''}
+			<text class="rv" x="${(L + a + b + 8).toFixed(1)}" y="${y + 17}">${r.commits}</text></g>`;
+	}).join('\n\t\t\t');
+	const h = top * 2 + rows.length * H;
+	return `<figure class="chart">
+		<div class="chart-legend"><span><i class="s1"></i>Claude co-author trailer</span><span><i class="s2"></i>other commits</span></div>
+		<svg viewBox="0 0 ${L + W + 50} ${h}" role="img" aria-label="Commits per repository">
+			${bars}
+		</svg>
+		<details class="table-view"><summary>Show as a table</summary><table><thead><tr><th>Repo</th><th>First commit</th><th>Commits</th><th>With a Claude trailer</th><th>PRs merged</th></tr></thead><tbody>
+			${stats.repos.map((r) => `<tr><td>${esc(r.name)}</td><td>${r.first}</td><td>${r.commits}</td><td>${r.claude}</td><td>${r.merged} of ${r.prs}</td></tr>`).join('\n\t\t\t')}
+		</tbody></table></details>
+	</figure>`;
+}
+
+/** First commit in each repo on a timeline from the first to the last. */
+function timeline() {
+	const day = (d) => Date.parse(d) / 864e5;
+	const t0 = day(stats.repos[0].first), t1 = day(stats.repos.at(-1).first);
+	const L = 30, W = 940;
+	const px = (d) => L + ((day(d) - t0) / (t1 - t0)) * W;
+	const months = [['2026-10-08', 'Oct'], ['2026-11-01', 'Nov'], ['2026-12-01', 'Dec']];
+	const dots = stats.repos.map((r, i) => {
+		const cx = px(r.first).toFixed(1), up = i % 2 === 0;
+		const a = apps.find((x) => x.slug === r.slug);
+		const icon = a?.logo ? `<image href="assets/logos/${a.logo}" x="${cx - 13}" y="${up ? 14 : 92}" width="26" height="26"/>` : `<circle cx="${cx}" cy="${up ? 27 : 105}" r="6" class="dot"/>`;
+		return `<g><title>${esc(r.name)}: first commit ${r.first}</title><line class="tick" x1="${cx}" x2="${cx}" y1="${up ? 44 : 66}" y2="${up ? 62 : 88}"/>${icon}<text class="tl" x="${cx}" y="${up ? 8 : 134}" text-anchor="middle">${esc(r.name)}</text><circle class="dot" cx="${cx}" cy="64" r="4"/></g>`;
+	}).join('\n\t\t\t');
+	const ms = months.map(([d, m]) => `<text class="lbl" x="${px(d).toFixed(1)}" y="80" text-anchor="middle">${m}</text>`).join('');
+	return `<figure class="diagram timeline" style="margin:0"><svg viewBox="0 0 1000 142" role="img" aria-label="When each repository started, from ${stats.repos[0].first} to ${stats.repos.at(-1).first}">
+			<line class="axis" x1="${L}" x2="${L + W}" y1="64" y2="64"/>
+			${dots}
+			${ms}
+		</svg></figure>`;
+}
+
+const appGrid = (root) =>
+	`<div class="app-grid">
+${apps.map((a) => `\t\t\t\t<a class="app-card hue" style="--h:${a.hue}" href="${root}apps/${a.slug}.html">${logo(a, root)}<span><b>${esc(a.name)}</b><span class="tagline">${esc(a.tagline)}</span></span><span class="when">${esc(a.when)}</span></a>`).join('\n')}
+			</div>`;
+
+const renderPage = (name) =>
+	numbers(fill(read(`templates/${name}.html`), ''))
+		.replace('<!-- @apps -->', appGrid(''))
+		.replace('<!-- @commits -->', commitChart())
+		.replace('<!-- @timeline -->', timeline())
+		.replace('<!-- @journey -->', apps.map((a) => chapter(a, '')).join('\n\n'));
+
+writeFileSync('index.html', renderPage('index'));
 
 /* ---------- app pages ---------- */
 
@@ -178,7 +247,7 @@ ${header(root)}
 <main class="app-page hue" style="--h:${app.hue}">
 	<section class="app-hero">
 		<div class="wrap">
-			<a class="back" href="../#${app.slug}">← The journey</a>
+			<a class="back" href="../journey.html#${app.slug}">← The journey</a>
 			<div class="app-id">
 				${logo(app, root, 'big')}
 				<div>
@@ -281,6 +350,7 @@ ${footer(root)}
 
 /* ---------- architecture ---------- */
 
-for (const name of ['architecture', 'pipeline', 'analysis']) writeFileSync(`${name}.html`, fill(read(`templates/${name}.html`), ''));
+const PAGES = ['case-study', 'journey', 'architecture', 'pipeline', 'analysis'];
+for (const name of PAGES) writeFileSync(`${name}.html`, renderPage(name));
 
-console.log(`built index.html, architecture.html, pipeline.html, analysis.html and ${withPage.length} app pages`);
+console.log(`built index.html, ${PAGES.map((p) => `${p}.html`).join(', ')} and ${withPage.length} app pages`);

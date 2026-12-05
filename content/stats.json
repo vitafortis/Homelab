@@ -1,0 +1,18 @@
+{
+	"asOf": "5 December 2026",
+	"note": "Commits on each repo's default branch; PRs of any state. 'claude' counts commits whose message carries a Co-Authored-By: Claude trailer, so it is a lower bound.",
+	"medianMergeMinutes": 59,
+	"repos": [
+		{ "slug": "lanthorn", "name": "Lanthorn", "first": "2026-10-08", "commits": 67, "claude": 58, "prs": 2, "merged": 2 },
+		{ "slug": "atrium", "name": "Atrium", "first": "2026-10-15", "commits": 24, "claude": 14, "prs": 12, "merged": 11 },
+		{ "slug": "debrief", "name": "Debrief", "first": "2026-10-22", "commits": 104, "claude": 64, "prs": 40, "merged": 39 },
+		{ "slug": "orbital", "name": "Orbital", "first": "2026-10-24", "commits": 145, "claude": 95, "prs": 42, "merged": 40 },
+		{ "slug": "traffic", "name": "Traffic Viewer", "first": "2026-10-28", "commits": 9, "claude": 6, "prs": 4, "merged": 2 },
+		{ "slug": "helm", "name": "Helm", "first": "2026-11-02", "commits": 7, "claude": 5, "prs": 2, "merged": 1 },
+		{ "slug": "saga", "name": "Saga", "first": "2026-11-16", "commits": 18, "claude": 16, "prs": 2, "merged": 1 },
+		{ "slug": "wharf", "name": "Wharf", "first": "2026-11-20", "commits": 9, "claude": 7, "prs": 1, "merged": 1 },
+		{ "slug": "coffer", "name": "Coffer", "first": "2026-11-25", "commits": 19, "claude": 17, "prs": 2, "merged": 1 },
+		{ "slug": "vigil", "name": "Vigil", "first": "2026-12-04", "commits": 10, "claude": 6, "prs": 3, "merged": 3 },
+		{ "slug": "homelab", "name": "This site", "first": "2026-12-05", "commits": 12, "claude": 11, "prs": 0, "merged": 0 }
+	]
+}

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Homelab · nmkoester</title>
-<meta name="description" content="How a NAS, a server and a tunnel grew into ten self-hosted apps, the problem each one solves, and how they fit together.">
+<meta name="description" content="A case study in AI-assisted engineering: ten self-hosted homelab apps built with Claude Code agents, the pipeline around them, the architecture and an honest security review.">
 <meta property="og:title" content="Homelab · nmkoester">
-<meta property="og:description" content="Ten self-hosted apps, one problem at a time: monitoring, secrets, databases, images, servers and coding agents.">
+<meta property="og:description" content="Ten self-hosted apps built with AI agents in two months: how the work was split, the pipeline that checks it and what went wrong.">
 <meta property="og:image" content="assets/shots/vigil/overview-1200.webp">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
@@ -22,10 +22,11 @@
 	<div class="wrap">
 		<a class="brand" href="./"><span class="dots" aria-hidden="true"><i style="--h:75"></i><i style="--h:165"></i><i style="--h:255"></i><i style="--h:335"></i></span>homelab</a>
 		<nav aria-label="Sections">
-			<a href="#journey">The journey</a>
+			<a href="case-study.html">Case study</a>
+			<a href="journey.html">Journey</a>
 			<a href="architecture.html">Architecture</a>
 			<a href="pipeline.html">Pipeline</a>
-			<a href="analysis.html">Analysis</a>
+			<a href="analysis.html">Security</a>
 		</nav>
 	</div>
 </header>
@@ -33,583 +34,201 @@
 <main id="top">
 	<section class="hero">
 		<div class="wrap">
-			<p class="eyebrow">A homelab, one problem at a time</p>
-			<h1 style="margin-top:16px">Every app here started as an annoyance.</h1>
-			<p class="sub">It began as a NAS, a server and a tunnel. Each time something in the lab got tedious, risky or hard to see, I built a small tool to fix that one thing. There are ten now, all self-hosted, on one stack and one design system.</p>
-			<nav class="roster" aria-label="The apps">
-				<a class="hue" style="--h:292" href="#lanthorn"><img src="assets/logos/lanthorn.svg" alt="">Lanthorn</a>
-				<a class="hue" style="--h:210" href="#atrium"><img src="assets/logos/atrium.svg" alt="">Atrium</a>
-				<a class="hue" style="--h:200" href="#debrief"><img src="assets/logos/debrief.svg" alt="">Debrief</a>
-				<a class="hue" style="--h:255" href="#orbital"><img src="assets/logos/orbital.svg" alt="">Orbital</a>
-				<a class="hue" style="--h:48" href="#traffic"><img src="assets/logos/traffic.svg" alt="">Traffic Viewer</a>
-				<a class="hue" style="--h:255" href="#helm"><img src="assets/logos/helm.svg" alt="">Helm</a>
-				<a class="hue" style="--h:292" href="#saga"><img src="assets/logos/saga.svg" alt="">Saga</a>
-				<a class="hue" style="--h:165" href="#wharf"><img src="assets/logos/wharf.svg" alt="">Wharf</a>
-				<a class="hue" style="--h:335" href="#coffer"><img src="assets/logos/coffer.svg" alt="">Coffer</a>
-				<a class="hue" style="--h:75" href="#vigil"><img src="assets/logos/vigil.svg" alt="">Vigil</a>
-			</nav>
-		</div>
-	</section>
-
-	<!-- ============ WHERE IT STARTED ============ -->
-	<section class="band alt" id="start">
-		<div class="wrap">
-			<div class="lede">
-				<p class="eyebrow">Where it started</p>
-				<h2>Two boxes and a tunnel</h2>
-				<p>The hardware is ordinary. The rule I set from the start: nothing on the home network accepts a connection from outside.</p>
+			<p class="eyebrow">A case study in AI-assisted engineering</p>
+			<h1 style="margin-top:16px">Ten self-hosted apps, built with AI agents.</h1>
+			<p class="sub">In two months a NAS, a server and a tunnel turned into ten tools, each fixing one annoyance in my homelab. Claude Code wrote most of the code, in sessions on my own hardware. I chose the problems, set the rules, and reviewed and merged every pull request.</p>
+			<div class="kpis">
+				<div><b>10</b><span>apps, all self-hosted</span></div>
+				<div><b>424</b><span>commits across 11 repos</span></div>
+				<div><b>71%</b><span>of commits credit Claude</span></div>
+				<div><b>101</b><span>pull requests merged</span></div>
+				<div><b>0</b><span>inbound ports at home</span></div>
 			</div>
-			<div class="start">
-				<article><span class="kind">Storage</span><h3><img class="brand-ico" src="assets/logos/brands/unraid.svg" alt="">Unraid NAS</h3><p>Disks, media and every backup. It's also where the monitoring runs, so it can report when the server goes down.</p></article>
-				<article><span class="kind">Compute</span><h3><img class="brand-ico" src="assets/logos/brands/hp.svg" alt="">HP server</h3><p>The Docker host. <img class="brand-ico" src="assets/logos/brands/arcane.svg" alt="">Arcane manages its stacks, and Newt connects it to Pangolin. Almost every app lives here.</p></article>
-				<article><span class="kind">Front door</span><h3><img class="brand-ico" src="assets/logos/brands/pangolin.svg" alt="">Pangolin Cloud</h3><p>Public addresses, TLS and single sign-on for every resource, reached through an outbound tunnel. The router forwards nothing.</p></article>
-				<article><span class="kind">The rule</span><h3><img class="brand-ico" src="assets/logos/brands/docker.svg" alt="">One container, one volume</h3><p>Each app is a single image with its data in <code>/data</code>, started with <code>docker compose up -d</code>. Rebuilding a box is boring, which is the point.</p></article>
+			<div class="cta-row">
+				<a class="btn primary" href="case-study.html">Read the case study →</a>
+				<a class="btn" href="#apps">See the apps</a>
 			</div>
 		</div>
 	</section>
 
-	<!-- ============ JOURNEY ============ -->
-	<section class="band" id="journey">
+	<section class="band alt" id="apps">
 		<div class="wrap">
 			<div class="lede">
-				<p class="eyebrow">The journey</p>
+				<p class="eyebrow">The apps</p>
 				<h2>Ten problems, ten tools</h2>
-				<p>In the order I built them. Each one solves a single problem, and each made the next one easier to build.</p>
+				<p>Each one solves a single problem. Open one for its features, screenshots, security notes and gaps.</p>
 			</div>
-
-			<div class="journey">
-				<article class="chapter hue" style="--h:292" id="lanthorn">
-					<div class="rail"><img class="" src="assets/logos/lanthorn.svg" alt=""><span class="n">01</span></div>
-					<div class="body">
-						<div class="text">
-							<span class="when">October 2026</span>
-							<h3><a href="apps/lanthorn.html">Lanthorn</a></h3>
-							<p class="tagline">A database console for the homelab.</p>
-							<div class="pf">
-								<div><span class="k">Problem</span><p>Every app I ran kept a database inside a container: Postgres in one, a SQLite file in another, credentials spread across a dozen <code>.env</code> files. Looking inside one meant exec-ing into a container and hoping I didn't break anything.</p></div>
-								<div><span class="k fix">Fix</span><p>Lanthorn finds the databases itself, in Docker, <code>.env</code>, compose and Terraform files, and Arcane projects. It keeps their credentials encrypted and opens every one of them read-only.</p></div>
-							</div>
-							<ul class="feats">
-								<li><b>Discovery.</b> Finds database containers on your Docker hosts, connection strings in app containers, credentials in <code>.env</code>, <code>compose.yaml</code> and Terraform files, and every project Arcane manages. Import them in one click.</li>
-								<li><b>Read-only by default.</b> Every query runs in a <code>READ ONLY</code> transaction that is always rolled back. Writes need a read/write connection or a temporary unlock, and destructive statements still ask first.</li>
-								<li><b>Four engines.</b> Postgres, MySQL and MariaDB over the network, and SQLite files found in scan folders and container mounts, opened read-only.</li>
-							</ul>
-							<div class="links"><a class="more" href="apps/lanthorn.html">More about Lanthorn →</a><a href="https://github.com/vitafortis/lanthorn">github.com/vitafortis/lanthorn</a></div>
-						</div>
-						<div class="gallery">
-							<button class="shot" type="button" data-full="assets/shots/lanthorn/overview.webp"><img src="assets/shots/lanthorn/overview-1200.webp" srcset="assets/shots/lanthorn/overview-1200.webp 1200w, assets/shots/lanthorn/overview.webp 2400w" sizes="(max-width: 900px) 100vw, 600px" width="2400" height="1500" alt="Lanthorn's overview: four database connections with their engine, mode and latency" loading="lazy" decoding="async"><span class="cap">Every connection at a glance</span></button>
-							<div class="thumbs">
-								<button class="shot" type="button" data-full="assets/shots/lanthorn/query.webp"><img src="assets/shots/lanthorn/query-1200.webp" srcset="assets/shots/lanthorn/query-1200.webp 1200w, assets/shots/lanthorn/query.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="The SQL editor running a query, with results below and a read-only transaction badge" loading="lazy" decoding="async"><span class="cap">Queries run read-only and roll back</span></button>
-								<button class="shot" type="button" data-full="assets/shots/lanthorn/discover-arcane.webp"><img src="assets/shots/lanthorn/discover-arcane-1200.webp" srcset="assets/shots/lanthorn/discover-arcane-1200.webp 1200w, assets/shots/lanthorn/discover-arcane.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="Databases discovered through Arcane, grouped by compose project" loading="lazy" decoding="async"><span class="cap">Discovered through Arcane</span></button>
-								<button class="shot" type="button" data-full="assets/shots/lanthorn/discover.webp"><img src="assets/shots/lanthorn/discover-1200.webp" srcset="assets/shots/lanthorn/discover-1200.webp 1200w, assets/shots/lanthorn/discover.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="Database containers found on the Docker host, with reachability and found passwords" loading="lazy" decoding="async"><span class="cap">Discovered in Docker</span></button>
-							</div>
-						</div>
-					</div>
-				</article>
-
-				<article class="chapter hue" style="--h:210" id="atrium">
-					<div class="rail"><img class="" src="assets/logos/atrium.svg" alt=""><span class="n">02</span></div>
-					<div class="body">
-						<div class="text">
-							<span class="when">October 2026</span>
-							<h3><a href="apps/atrium.html">Atrium</a></h3>
-							<p class="tagline">One page with every service behind Pangolin.</p>
-							<div class="pf">
-								<div><span class="k">Problem</span><p>Every service I put behind Pangolin got its own subdomain, and I kept forgetting which one was which. A dashboard I had to edit by hand was always out of date.</p></div>
-								<div><span class="k fix">Fix</span><p>Atrium asks Pangolin which web services exist and shows them as tiles with icons and up/down status. Add a resource in Pangolin and it appears on the page. There's no list to keep up to date.</p></div>
-							</div>
-							<ul class="feats">
-								<li><b>Finds services on its own.</b> Every enabled HTTP resource with a hostname becomes a tile. Raw TCP, UDP and SSH resources, wildcards and anything labelled <code>hidden</code> stay off the page.</li>
-								<li><b>Up and down at a glance.</b> Each tile's dot comes from Pangolin's health checks and site tunnels: green when they pass, orange when some targets are down, red when all are.</li>
-								<li><b>Start typing to search.</b> Type anywhere to search, press ↵ to open, and use the arrow keys to choose. <code>⌘K</code> or <code>/</code> jumps to the search box.</li>
-							</ul>
-							<div class="links"><a class="more" href="apps/atrium.html">More about Atrium →</a><a href="https://github.com/Armistice-Group/Atrium">github.com/Armistice-Group/Atrium</a></div>
-						</div>
-						<div class="gallery">
-							<button class="shot" type="button" data-full="assets/shots/atrium/overview.webp"><img src="assets/shots/atrium/overview-1200.webp" srcset="assets/shots/atrium/overview-1200.webp 1200w, assets/shots/atrium/overview.webp 2400w" sizes="(max-width: 900px) 100vw, 600px" width="2400" height="1500" alt="Atrium: pinned services and tiles grouped by label, each with a status dot" loading="lazy" decoding="async"><span class="cap">The hub</span></button>
-							<div class="thumbs">
-								<button class="shot" type="button" data-full="assets/shots/atrium/search.webp"><img src="assets/shots/atrium/search-1200.webp" srcset="assets/shots/atrium/search-1200.webp 1200w, assets/shots/atrium/search.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="Atrium: typing &quot;arr&quot; narrows the page to three matches" loading="lazy" decoding="async"><span class="cap">Search</span></button>
-								<button class="shot" type="button" data-full="assets/shots/atrium/sites.webp"><img src="assets/shots/atrium/sites-1200.webp" srcset="assets/shots/atrium/sites-1200.webp 1200w, assets/shots/atrium/sites.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="Atrium: the page filtered to one site" loading="lazy" decoding="async"><span class="cap">One site</span></button>
-								<button class="shot tall" type="button" data-full="assets/shots/atrium/phone.webp"><img src="assets/shots/atrium/phone-600.webp" srcset="assets/shots/atrium/phone-600.webp 600w, assets/shots/atrium/phone.webp 780w" sizes="(max-width: 900px) 33vw, 200px" width="780" height="1688" alt="Atrium on a phone" loading="lazy" decoding="async"><span class="cap">Phone</span></button>
-							</div>
-						</div>
-					</div>
-				</article>
-
-				<article class="chapter hue" style="--h:200" id="debrief">
-					<div class="rail"><img class="" src="assets/logos/debrief.svg" alt=""><span class="n">03</span></div>
-					<div class="body">
-						<div class="text">
-							<span class="when">October 2026</span>
-							<h3><a href="apps/debrief.html">Debrief</a></h3>
-							<p class="tagline">Meeting transcripts with no bot in the call.</p>
-							<div class="pf">
-								<div><span class="k">Problem</span><p>Meeting notes either didn't happen, or they meant inviting a bot into every call and sending the audio to someone else's cloud.</p></div>
-								<div><span class="k fix">Fix</span><p>A small recorder on my desktop notices when a meeting starts and streams the audio to my server. Debrief transcribes it, matches it to the calendar event, and has Claude write a summary and the action items, which I approve before they go anywhere.</p></div>
-							</div>
-							<ul class="feats">
-								<li><b>A recorder, not a bot.</b> The recorder sits in the menu bar or tray. When an app takes the microphone it asks, records straight away or ignores it, per app. It captures your microphone and the call's audio on separate channels.</li>
-								<li><b>Streams as you talk.</b> Audio goes up in chunks during the meeting with an API key, so it works away from home. It's written to disk first, so a dropped connection just resumes.</li>
-								<li><b>Local transcription.</b> faster-whisper transcribes on your server. Your side and the call's side are transcribed separately, and pyannote can tell the other speakers apart.</li>
-							</ul>
-							<div class="links"><a class="more" href="apps/debrief.html">More about Debrief →</a><a href="https://vitafortis.github.io/debrief/">Docs</a><a href="https://github.com/vitafortis/debrief">github.com/vitafortis/debrief</a></div>
-						</div>
-						<div class="gallery">
-							<button class="shot" type="button" data-full="assets/shots/debrief/meeting.webp"><img src="assets/shots/debrief/meeting-1200.webp" srcset="assets/shots/debrief/meeting-1200.webp 1200w, assets/shots/debrief/meeting.webp 2400w" sizes="(max-width: 900px) 100vw, 600px" width="2400" height="1500" alt="A meeting with its calendar event, attendees, summary and action items beside the transcript" loading="lazy" decoding="async"><span class="cap">A recording with its summary and transcript</span></button>
-							<div class="thumbs">
-								<button class="shot" type="button" data-full="assets/shots/debrief/dashboard.webp"><img src="assets/shots/debrief/dashboard-1200.webp" srcset="assets/shots/debrief/dashboard-1200.webp 1200w, assets/shots/debrief/dashboard.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="The dashboard: today's meetings, tasks to review and the transcription queue" loading="lazy" decoding="async"><span class="cap">Today at a glance</span></button>
-								<button class="shot" type="button" data-full="assets/shots/debrief/tasks.webp"><img src="assets/shots/debrief/tasks-1200.webp" srcset="assets/shots/debrief/tasks-1200.webp 1200w, assets/shots/debrief/tasks.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="Action items grouped by meeting, each with Approve and Send" loading="lazy" decoding="async"><span class="cap">Action items to review</span></button>
-								<button class="shot" type="button" data-full="assets/shots/debrief/calendar.webp"><img src="assets/shots/debrief/calendar-1200.webp" srcset="assets/shots/debrief/calendar-1200.webp 1200w, assets/shots/debrief/calendar.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="A week calendar showing which meetings are recorded, transcribing or ready" loading="lazy" decoding="async"><span class="cap">Calendar</span></button>
-							</div>
-						</div>
-					</div>
-				</article>
-
-				<article class="chapter hue" style="--h:255" id="orbital">
-					<div class="rail"><img class="" src="assets/logos/orbital.svg" alt=""><span class="n">04</span></div>
-					<div class="body">
-						<div class="text">
-							<span class="when">October 2026</span>
-							<h3><a href="apps/orbital.html">Orbital</a></h3>
-							<p class="tagline">Claude Code sessions on my own hardware.</p>
-							<div class="pf">
-								<div><span class="k">Problem</span><p>I wanted Claude Code working on my repos while I was away from my desk. I didn't want to leave a laptop open, and I didn't want to give an agent my whole machine.</p></div>
-								<div><span class="k fix">Fix</span><p>Each session runs in its own container on the server, with a terminal in the browser and a reading view built for a phone. Stopping a session removes the container and keeps the repo and the conversation, so it can pick up where it left off.</p></div>
-							</div>
-							<ul class="feats">
-								<li><b>One container per session.</b> Each session gets its own container named after the repo. Repos, home folders and conversations live in a volume, so containers are disposable.</li>
-								<li><b>Terminals in the browser.</b> A full terminal over a WebSocket, with Claude inside tmux so closing the tab doesn't stop it. A <b>Shell</b> tab opens a second terminal in the same container.</li>
-								<li><b>Live overview.</b> Every session shows whether the agent is working, needs you, or is idle, with its last prompt and reply, task list, git changes and the end of its screen.</li>
-							</ul>
-							<div class="links"><a class="more" href="apps/orbital.html">More about Orbital →</a><a href="https://github.com/vitafortis/Orbital">github.com/vitafortis/Orbital</a></div>
-						</div>
-						<div class="gallery">
-							<button class="shot" type="button" data-full="assets/shots/orbital/overview.webp"><img src="assets/shots/orbital/overview-1200.webp" srcset="assets/shots/orbital/overview-1200.webp 1200w, assets/shots/orbital/overview.webp 2400w" sizes="(max-width: 900px) 100vw, 600px" width="2400" height="1500" alt="Orbital's sessions overview, each card showing the agent's state, last exchange, tasks and screen" loading="lazy" decoding="async"><span class="cap">Every session at a glance</span></button>
-							<div class="thumbs">
-								<button class="shot" type="button" data-full="assets/shots/orbital/session.webp"><img src="assets/shots/orbital/session-1200.webp" srcset="assets/shots/orbital/session-1200.webp 1200w, assets/shots/orbital/session.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="A Claude Code session's terminal with its summary, tasks, git branch and conversations" loading="lazy" decoding="async"><span class="cap">A session's terminal and panel</span></button>
-								<button class="shot" type="button" data-full="assets/shots/orbital/automations.webp"><img src="assets/shots/orbital/automations-1200.webp" srcset="assets/shots/orbital/automations-1200.webp 1200w, assets/shots/orbital/automations.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="Linear automation rules and the issues they picked up" loading="lazy" decoding="async"><span class="cap">Linear rules</span></button>
-								<button class="shot tall" type="button" data-full="assets/shots/orbital/phone-session.webp"><img src="assets/shots/orbital/phone-session-600.webp" srcset="assets/shots/orbital/phone-session-600.webp 600w, assets/shots/orbital/phone-session.webp 1170w" sizes="(max-width: 900px) 33vw, 200px" width="1170" height="2532" alt="A session's conversation on a phone, with a key bar for Esc, Tab and arrows" loading="lazy" decoding="async"><span class="cap">A session on a phone</span></button>
-							</div>
-						</div>
-					</div>
-				</article>
-
-				<article class="chapter hue" style="--h:48" id="traffic">
-					<div class="rail"><img class="" src="assets/logos/traffic.svg" alt=""><span class="n">05</span></div>
-					<div class="body">
-						<div class="text">
-							<span class="when">October 2026</span>
-							<h3><a href="apps/traffic.html">Pangolin Traffic Viewer</a></h3>
-							<p class="tagline">Who is knocking, and from where.</p>
-							<div class="pf">
-								<div><span class="k">Problem</span><p>Once services were public through Pangolin, I had no feel for who was actually reaching them: which countries, what hours, and whether one address was hammering a login page.</p></div>
-								<div><span class="k fix">Fix</span><p>It pulls Pangolin's traffic logs, geolocates them and draws them as arcs on a 3D globe. Alert rules fire on location, time, address and volume.</p></div>
-							</div>
-							<ul class="feats">
-								<li><b>A live globe.</b> Arcs from origin to site, countries shaded by traffic, origin dots, an optional density heatmap and live pulses, in light and dark themes.</li>
-								<li><b>Search, filter and group.</b> Narrow by time range, verdict, log type, site, resource or origin, or search by host, path, user or agent. The globe, timeline and table all follow, and a side table groups by country or other fields.</li>
-								<li><b>Everything Pangolin logs.</b> Request logs with allow or deny and the reason, plus access logs (sign-in attempts) and private-resource connection logs where the Pangolin plan provides them.</li>
-							</ul>
-							<div class="links"><a class="more" href="apps/traffic.html">More about Pangolin Traffic Viewer →</a><a href="https://github.com/vitafortis/Pangolin-traffic-viewer">github.com/vitafortis/Pangolin-traffic-viewer</a></div>
-						</div>
-						<div class="gallery">
-							<button class="shot" type="button" data-full="assets/shots/traffic/overview.webp"><img src="assets/shots/traffic/overview-1200.webp" srcset="assets/shots/traffic/overview-1200.webp 1200w, assets/shots/traffic/overview.webp 2400w" sizes="(max-width: 900px) 100vw, 600px" width="2400" height="1500" alt="The traffic globe in the dark theme, with arcs to two sites, totals and traffic grouped by origin country" loading="lazy" decoding="async"><span class="cap">Traffic globe</span></button>
-							<div class="thumbs">
-								<button class="shot" type="button" data-full="assets/shots/traffic/filtered.webp"><img src="assets/shots/traffic/filtered-1200.webp" srcset="assets/shots/traffic/filtered-1200.webp 1200w, assets/shots/traffic/filtered.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="The globe filtered to traffic from one country" loading="lazy" decoding="async"><span class="cap">Filtered to one country</span></button>
-								<button class="shot" type="button" data-full="assets/shots/traffic/alerts.webp"><img src="assets/shots/traffic/alerts-1200.webp" srcset="assets/shots/traffic/alerts-1200.webp 1200w, assets/shots/traffic/alerts.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="Alert rules for watched countries, repeated denials and after-hours access, with the alerts they fired" loading="lazy" decoding="async"><span class="cap">Alerts</span></button>
-								<button class="shot tall" type="button" data-full="assets/shots/traffic/phone.webp"><img src="assets/shots/traffic/phone-600.webp" srcset="assets/shots/traffic/phone-600.webp 600w, assets/shots/traffic/phone.webp 780w" sizes="(max-width: 900px) 33vw, 200px" width="780" height="1688" alt="The traffic globe on a phone" loading="lazy" decoding="async"><span class="cap">Phone</span></button>
-							</div>
-						</div>
-					</div>
-				</article>
-
-				<article class="chapter hue" style="--h:255" id="helm">
-					<div class="rail"><img class="" src="assets/logos/helm.svg" alt=""><span class="n">06</span></div>
-					<div class="body">
-						<div class="text">
-							<span class="when">November 2026</span>
-							<h3><a href="apps/helm.html">Helm</a></h3>
-							<p class="tagline">A light control plane for the servers.</p>
-							<div class="pf">
-								<div><span class="k">Problem</span><p>Small chores like restarting a service, checking a disk or tailing a log meant SSH from whatever device I had nearby. The commands I ran were gone afterwards.</p></div>
-								<div><span class="k fix">Fix</span><p>Saved scripts become one-click actions across servers, next to services, file editing, a console and a full history of every run. Agents dial out to the hub, so no server opens a port.</p></div>
-							</div>
-							<ul class="feats">
-								<li><b>Actions as tiles.</b> Saved bash, sh or python3 scripts shown as one-click tiles. Run one on a server, several, or every server with a tag, with output streaming live in one tab per server.</li>
-								<li><b>Parameters and guard rails.</b> Actions can take parameters, ask for confirmation, be marked destructive, or be limited to certain tags. Parameter values reach scripts as environment variables, never pasted into the script text.</li>
-								<li><b>Script editor.</b> A full-page editor with highlighting. <b>Check</b> runs <code>bash -n</code>, Python parsing and <code>shellcheck</code> when it's installed, and <b>Test run</b> tries the unsaved script on the selected server.</li>
-							</ul>
-							<div class="links"><a class="more" href="apps/helm.html">More about Helm →</a><a href="https://github.com/vitafortis/server-control">github.com/vitafortis/server-control</a></div>
-						</div>
-						<div class="gallery">
-							<button class="shot" type="button" data-full="assets/shots/helm/overview.webp"><img src="assets/shots/helm/overview-1200.webp" srcset="assets/shots/helm/overview-1200.webp 1200w, assets/shots/helm/overview.webp 2400w" sizes="(max-width: 900px) 100vw, 600px" width="2400" height="1500" alt="Helm's Actions page: saved scripts as tiles grouped into Backups, Diagnostics and Docker" loading="lazy" decoding="async"><span class="cap">Actions</span></button>
-							<div class="thumbs">
-								<button class="shot" type="button" data-full="assets/shots/helm/servers.webp"><img src="assets/shots/helm/servers-1200.webp" srcset="assets/shots/helm/servers-1200.webp 1200w, assets/shots/helm/servers.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="Helm's Servers page: two servers, atlas and vault, online with CPU, memory and disk" loading="lazy" decoding="async"><span class="cap">Servers</span></button>
-								<button class="shot" type="button" data-full="assets/shots/helm/output.webp"><img src="assets/shots/helm/output-1200.webp" srcset="assets/shots/helm/output-1200.webp 1200w, assets/shots/helm/output.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="The Disk usage action's output in the Pretty view, one bar per mount" loading="lazy" decoding="async"><span class="cap">Pretty output</span></button>
-								<button class="shot tall" type="button" data-full="assets/shots/helm/phone.webp"><img src="assets/shots/helm/phone-600.webp" srcset="assets/shots/helm/phone-600.webp 600w, assets/shots/helm/phone.webp 780w" sizes="(max-width: 900px) 33vw, 200px" width="780" height="1688" alt="Helm's Actions page on a phone" loading="lazy" decoding="async"><span class="cap">Phone</span></button>
-							</div>
-						</div>
-					</div>
-				</article>
-
-				<article class="chapter hue" style="--h:292" id="saga">
-					<div class="rail"><img class="" src="assets/logos/saga.svg" alt=""><span class="n">07</span></div>
-					<div class="body">
-						<div class="text">
-							<span class="when">November 2026</span>
-							<h3><a href="apps/saga.html">Saga</a></h3>
-							<p class="tagline">Paste and file sharing between my own devices.</p>
-							<div class="pf">
-								<div><span class="k">Problem</span><p>Moving a snippet, a screenshot or a config file from one of my devices to another meant emailing it to myself.</p></div>
-								<div><span class="k fix">Fix</span><p>Every paste or file gets a short numeric code. On the other device I type the code, scan the QR code or follow the link.</p></div>
-							</div>
-							<ul class="feats">
-								<li><b>Pastes.</b> Plain text with line numbers, wrapping, copy, a raw view and download.</li>
-								<li><b>Files.</b> Drag and drop, paste a screenshot from the clipboard, or browse, several at once with progress. Images, video and audio preview in the page, and uploads stream to disk.</li>
-								<li><b>Expiry and open-once.</b> 10 minutes to 30 days, or never. Delete-after-first-open items take a deliberate click to open, so chat link previews can't use them up.</li>
-							</ul>
-							<div class="links"><a class="more" href="apps/saga.html">More about Saga →</a><a href="https://github.com/vitafortis/saga">github.com/vitafortis/saga</a></div>
-						</div>
-						<div class="gallery">
-							<button class="shot" type="button" data-full="assets/shots/saga/overview.webp"><img src="assets/shots/saga/overview-1200.webp" srcset="assets/shots/saga/overview-1200.webp 1200w, assets/shots/saga/overview.webp 2400w" sizes="(max-width: 900px) 100vw, 600px" width="2400" height="1500" alt="Saga: sharing a compose file as a paste, with expiry and encryption options" loading="lazy" decoding="async"><span class="cap">Share something</span></button>
-							<div class="thumbs">
-								<button class="shot" type="button" data-full="assets/shots/saga/collection.webp"><img src="assets/shots/saga/collection-1200.webp" srcset="assets/shots/saga/collection-1200.webp 1200w, assets/shots/saga/collection.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="Saga: a 'New laptop' collection of dotfiles with their target paths and an install command" loading="lazy" decoding="async"><span class="cap">A collection for a new machine</span></button>
-								<button class="shot" type="button" data-full="assets/shots/saga/paste.webp"><img src="assets/shots/saga/paste-1200.webp" srcset="assets/shots/saga/paste-1200.webp 1200w, assets/shots/saga/paste.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="Saga: a shared compose file with line numbers" loading="lazy" decoding="async"><span class="cap">A paste</span></button>
-								<button class="shot tall" type="button" data-full="assets/shots/saga/phone.webp"><img src="assets/shots/saga/phone-600.webp" srcset="assets/shots/saga/phone-600.webp 600w, assets/shots/saga/phone.webp 780w" sizes="(max-width: 900px) 33vw, 200px" width="780" height="1688" alt="Saga showing a paste on a phone" loading="lazy" decoding="async"><span class="cap">On a phone</span></button>
-							</div>
-						</div>
-					</div>
-				</article>
-
-				<article class="chapter hue" style="--h:165" id="wharf">
-					<div class="rail"><img class="" src="assets/logos/wharf.svg" alt=""><span class="n">08</span></div>
-					<div class="body">
-						<div class="text">
-							<span class="when">November 2026</span>
-							<h3><a href="apps/wharf.html">Wharf</a></h3>
-							<p class="tagline">One index for every container registry.</p>
-							<div class="pf">
-								<div><span class="k">Problem</span><p>My images were spread across a local registry, ECR, Docker Hub and GitHub Packages. Finding which digest I'd deployed meant opening four different UIs.</p></div>
-								<div><span class="k fix">Fix</span><p>Wharf syncs every registry into one searchable index of tags and digests. From there I can inspect any image, download it for <code>docker load</code>, or send someone a one-time download link.</p></div>
-							</div>
-							<ul class="feats">
-								<li><b>Many registries, one index.</b> Add any number of registries. Wharf syncs their repositories and tags every 30 minutes by default, or when you press <b>Sync</b>.</li>
-								<li><b>Every kind of registry.</b> Anything that speaks the registry API (Harbor, GitLab, Gitea, Quay, Nexus and more), Amazon ECR, Docker Hub, GitHub Packages, and the local Docker host.</li>
-								<li><b>Images, then versions.</b> Each image is listed once with its newest tags. Open it to see its versions, with tags on the same digest sharing a row.</li>
-							</ul>
-							<div class="links"><a class="more" href="apps/wharf.html">More about Wharf →</a><a href="https://github.com/vitafortis/wharf">github.com/vitafortis/wharf</a></div>
-						</div>
-						<div class="gallery">
-							<button class="shot" type="button" data-full="assets/shots/wharf/overview.webp"><img src="assets/shots/wharf/overview-1200.webp" srcset="assets/shots/wharf/overview-1200.webp 1200w, assets/shots/wharf/overview.webp 2400w" sizes="(max-width: 900px) 100vw, 600px" width="2400" height="1500" alt="Wharf's image list across two registries, with tags, versions, platforms, sizes and update times" loading="lazy" decoding="async"><span class="cap">Every image across every registry</span></button>
-							<div class="thumbs">
-								<button class="shot" type="button" data-full="assets/shots/wharf/image.webp"><img src="assets/shots/wharf/image-1200.webp" srcset="assets/shots/wharf/image-1200.webp 1200w, assets/shots/wharf/image.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="An image's details: pull command, digest, platforms, entrypoint, ports, labels and environment" loading="lazy" decoding="async"><span class="cap">Inspect an image without pulling it</span></button>
-								<button class="shot" type="button" data-full="assets/shots/wharf/search.webp"><img src="assets/shots/wharf/search-1200.webp" srcset="assets/shots/wharf/search-1200.webp 1200w, assets/shots/wharf/search.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="Search results for arch:arm64 -tag:latest in the Tags view" loading="lazy" decoding="async"><span class="cap">Search by platform, tag and more</span></button>
-								<button class="shot tall" type="button" data-full="assets/shots/wharf/share-phone.webp"><img src="assets/shots/wharf/share-phone-600.webp" srcset="assets/shots/wharf/share-phone-600.webp 600w, assets/shots/wharf/share-phone.webp 780w" sizes="(max-width: 900px) 33vw, 200px" width="780" height="1688" alt="A share link opened on a phone, with the image's details and a download button" loading="lazy" decoding="async"><span class="cap">What a share link's recipient sees</span></button>
-							</div>
-						</div>
-					</div>
-				</article>
-
-				<article class="chapter hue" style="--h:335" id="coffer">
-					<div class="rail"><img class="" src="assets/logos/coffer.svg" alt=""><span class="n">09</span></div>
-					<div class="body">
-						<div class="text">
-							<span class="when">November 2026</span>
-							<h3><a href="apps/coffer.html">Coffer</a></h3>
-							<p class="tagline">Secrets for a small team.</p>
-							<div class="pf">
-								<div><span class="k">Problem</span><p>Passwords and keys for the lab lived in notes and chat history. Handing one to someone meant pasting it somewhere it would stay forever.</p></div>
-								<div><span class="k fix">Fix</span><p>Coffer keeps secrets in projects, environments and folders, with version history. One-time links work for people without an account, and the link's key never reaches the server.</p></div>
-							</div>
-							<ul class="feats">
-								<li><b>Projects, environments, folders.</b> Each project has its own environments (Development, Staging and Production by default) and folders like <code>/db/replica</code>. <b>Compare</b> lines a folder up across environments, so a key missing from production stands out.</li>
-								<li><b>Types that change the view.</b> Text, password, note, key, certificate and key pair. Certificates show their subject, names, fingerprint and expiry; key pairs show their public key.</li>
-								<li><b>Generators.</b> Passwords, random keys, UUIDs, key pairs (Ed25519, ECDSA, RSA, with OpenSSH output) and X.509 certificates: self-signed, a CA, or issued by a CA stored in Coffer.</li>
-							</ul>
-							<div class="links"><a class="more" href="apps/coffer.html">More about Coffer →</a><a href="https://vitafortis.github.io/coffer/">Docs</a><a href="https://github.com/vitafortis/coffer">github.com/vitafortis/coffer</a></div>
-						</div>
-						<div class="gallery">
-							<button class="shot" type="button" data-full="assets/shots/coffer/overview.webp"><img src="assets/shots/coffer/overview-1200.webp" srcset="assets/shots/coffer/overview-1200.webp 1200w, assets/shots/coffer/overview.webp 2400w" sizes="(max-width: 900px) 100vw, 600px" width="2400" height="1500" alt="Coffer: a project's production secrets, with folders and masked values" loading="lazy" decoding="async"><span class="cap">A project's secrets</span></button>
-							<div class="thumbs">
-								<button class="shot" type="button" data-full="assets/shots/coffer/projects.webp"><img src="assets/shots/coffer/projects-1200.webp" srcset="assets/shots/coffer/projects-1200.webp 1200w, assets/shots/coffer/projects.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="Coffer: projects and the certificates due for renewal" loading="lazy" decoding="async"><span class="cap">Projects and renewals</span></button>
-								<button class="shot" type="button" data-full="assets/shots/coffer/certificates.webp"><img src="assets/shots/coffer/certificates-1200.webp" srcset="assets/shots/coffer/certificates-1200.webp 1200w, assets/shots/coffer/certificates.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="Coffer: a folder of TLS certificates and the lab's root CA" loading="lazy" decoding="async"><span class="cap">Certificates and a CA</span></button>
-								<button class="shot tall" type="button" data-full="assets/shots/coffer/phone.webp"><img src="assets/shots/coffer/phone-600.webp" srcset="assets/shots/coffer/phone-600.webp 600w, assets/shots/coffer/phone.webp 780w" sizes="(max-width: 900px) 33vw, 200px" width="780" height="1688" alt="Coffer on a phone" loading="lazy" decoding="async"><span class="cap">On a phone</span></button>
-							</div>
-						</div>
-					</div>
-				</article>
-
-				<article class="chapter hue" style="--h:75" id="vigil">
-					<div class="rail"><img class="" src="assets/logos/vigil.svg" alt=""><span class="n">10</span></div>
-					<div class="body">
-						<div class="text">
-							<span class="when">December 2026</span>
-							<h3><a href="apps/vigil.html">Vigil</a></h3>
-							<p class="tagline">Uptime monitoring that finds what to watch.</p>
-							<div class="pf">
-								<div><span class="k">Problem</span><p>With all of this running, I needed to know when something broke before someone told me. Uptime Kuma meant adding every container by hand, and one dead server sent twenty alerts.</p></div>
-								<div><span class="k fix">Fix</span><p>Vigil reads Pangolin and Arcane, monitors every site, resource, container and compose project, and knows what depends on what. An outage arrives as one alert that names the root cause.</p></div>
-							</div>
-							<ul class="feats">
-								<li><b>Discovers what to watch.</b> Pangolin sites and resources, Arcane environments, containers and compose projects each become a monitor. Containers are keyed by name, so a recreated container keeps its history.</li>
-								<li><b>One alert per outage.</b> Monitors know what they depend on. When a host or tunnel goes down, you get one message naming it, with everything it took down listed underneath.</li>
-								<li><b>Compose projects.</b> A project rolls up its containers. Some down and some up shows as <b>Partial</b>, with the containers that are down named in the alert.</li>
-							</ul>
-							<div class="links"><a class="more" href="apps/vigil.html">More about Vigil →</a><a href="https://github.com/vitafortis/Vigil">github.com/vitafortis/Vigil</a></div>
-						</div>
-						<div class="gallery">
-							<button class="shot" type="button" data-full="assets/shots/vigil/overview.webp"><img src="assets/shots/vigil/overview-1200.webp" srcset="assets/shots/vigil/overview-1200.webp 1200w, assets/shots/vigil/overview.webp 2400w" sizes="(max-width: 900px) 100vw, 600px" width="2400" height="1500" alt="Vigil: every monitor, with compose projects grouping their containers" loading="lazy" decoding="async"><span class="cap">Monitors</span></button>
-							<div class="thumbs">
-								<button class="shot" type="button" data-full="assets/shots/vigil/project.webp"><img src="assets/shots/vigil/project-1200.webp" srcset="assets/shots/vigil/project-1200.webp 1200w, assets/shots/vigil/project.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="Vigil: a compose project that is partly down" loading="lazy" decoding="async"><span class="cap">A compose project</span></button>
-								<button class="shot" type="button" data-full="assets/shots/vigil/monitor.webp"><img src="assets/shots/vigil/monitor-1200.webp" srcset="assets/shots/vigil/monitor-1200.webp 1200w, assets/shots/vigil/monitor.webp 2400w" sizes="(max-width: 900px) 33vw, 200px" width="2400" height="1500" alt="Vigil: a container's history and what it affects" loading="lazy" decoding="async"><span class="cap">A monitor's history</span></button>
-								<button class="shot tall" type="button" data-full="assets/shots/vigil/phone.webp"><img src="assets/shots/vigil/phone-600.webp" srcset="assets/shots/vigil/phone-600.webp 600w, assets/shots/vigil/phone.webp 780w" sizes="(max-width: 900px) 33vw, 200px" width="780" height="1688" alt="Vigil on a phone" loading="lazy" decoding="async"><span class="cap">Phone</span></button>
-							</div>
-						</div>
-					</div>
-				</article>
+			<div class="app-grid">
+				<a class="app-card hue" style="--h:292" href="apps/lanthorn.html"><img class="" src="assets/logos/lanthorn.svg" alt=""><span><b>Lanthorn</b><span class="tagline">A database console for the homelab.</span></span><span class="when">October 2026</span></a>
+				<a class="app-card hue" style="--h:210" href="apps/atrium.html"><img class="" src="assets/logos/atrium.svg" alt=""><span><b>Atrium</b><span class="tagline">One page with every service behind Pangolin.</span></span><span class="when">October 2026</span></a>
+				<a class="app-card hue" style="--h:200" href="apps/debrief.html"><img class="" src="assets/logos/debrief.svg" alt=""><span><b>Debrief</b><span class="tagline">Meeting transcripts with no bot in the call.</span></span><span class="when">October 2026</span></a>
+				<a class="app-card hue" style="--h:255" href="apps/orbital.html"><img class="" src="assets/logos/orbital.svg" alt=""><span><b>Orbital</b><span class="tagline">Claude Code sessions on my own hardware.</span></span><span class="when">October 2026</span></a>
+				<a class="app-card hue" style="--h:48" href="apps/traffic.html"><img class="" src="assets/logos/traffic.svg" alt=""><span><b>Pangolin Traffic Viewer</b><span class="tagline">Who is knocking, and from where.</span></span><span class="when">October 2026</span></a>
+				<a class="app-card hue" style="--h:255" href="apps/helm.html"><img class="" src="assets/logos/helm.svg" alt=""><span><b>Helm</b><span class="tagline">A light control plane for the servers.</span></span><span class="when">November 2026</span></a>
+				<a class="app-card hue" style="--h:292" href="apps/saga.html"><img class="" src="assets/logos/saga.svg" alt=""><span><b>Saga</b><span class="tagline">Paste and file sharing between my own devices.</span></span><span class="when">November 2026</span></a>
+				<a class="app-card hue" style="--h:165" href="apps/wharf.html"><img class="" src="assets/logos/wharf.svg" alt=""><span><b>Wharf</b><span class="tagline">One index for every container registry.</span></span><span class="when">November 2026</span></a>
+				<a class="app-card hue" style="--h:335" href="apps/coffer.html"><img class="" src="assets/logos/coffer.svg" alt=""><span><b>Coffer</b><span class="tagline">Secrets for a small team.</span></span><span class="when">November 2026</span></a>
+				<a class="app-card hue" style="--h:75" href="apps/vigil.html"><img class="" src="assets/logos/vigil.svg" alt=""><span><b>Vigil</b><span class="tagline">Uptime monitoring that finds what to watch.</span></span><span class="when">December 2026</span></a>
 			</div>
+			<p class="more-link"><a href="journey.html">The whole story, in the order I built them, with screenshots →</a></p>
 		</div>
 	</section>
 
-	<!-- ============ NETWORK ============ -->
-	<section class="band alt" id="network">
+	<section class="band" id="lab">
 		<div class="wrap">
 			<div class="lede">
-				<p class="eyebrow">Network architecture</p>
-				<h2>Nothing comes in uninvited</h2>
-				<p>Every connection that crosses the home network's edge is opened from the inside. Monitoring runs on a different machine from the apps it watches.</p>
+				<p class="eyebrow">Architecture</p>
+				<h2>The lab in one picture</h2>
+				<p>Two machines at home and a tunnel. Every connection across the edge of the home network is opened from the inside, and monitoring runs on a different machine from the apps it watches.</p>
 			</div>
-			<figure class="diagram" style="margin:0">
-				<svg viewBox="0 0 1000 715" role="img" aria-labelledby="net-t net-d">
-					<title id="net-t">Homelab network</title>
-					<desc id="net-d">Visitors reach Pangolin Cloud over HTTPS. The HP server's Newt tunnel dials out to Pangolin. Orbital signs in to AWS IAM Identity Center for short-lived role keys. The HP server runs Arcane and the apps; the Unraid NAS runs Vigil and stores backups. Vigil checks Pangolin's API and Arcane's API. A Helm agent on the NAS dials out to the Helm hub. Other outbound calls go to outside services.</desc>
-					<defs>
-						<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" style="fill: var(--fg); opacity: 0.75"/></marker>
-					</defs>
+			<figure class="diagram lab" style="margin:0">
+				<svg viewBox="0 0 1000 300" role="img" aria-labelledby="lab-t lab-d">
+					<title id="lab-t">The lab in one picture</title>
+					<desc id="lab-d">Visitors reach Pangolin Cloud over HTTPS and sign in. The home network opens an outbound tunnel to Pangolin, so nothing comes in uninvited. The HP server runs nine of the apps under Arcane; the Unraid NAS runs Vigil and holds the backups. Orbital gets short-lived AWS keys through IAM Identity Center and Authentik.</desc>
+					<defs><marker id="lab-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" style="fill: var(--fg); opacity: 0.75"/></marker></defs>
 
-					<!-- outside the house -->
-					<rect class="box" x="240" y="16" width="280" height="60" rx="12"/>
-					<text class="tt" x="260" y="42">Internet</text>
-					<text class="small" x="260" y="62">family, friends, me on a phone</text>
+					<rect class="box" x="20" y="60" width="160" height="78" rx="12"/>
+					<text class="tt" x="40" y="94">Visitors</text>
+					<text class="small" x="40" y="116">family, friends, me</text>
 
-					<rect class="box" x="20" y="110" width="190" height="90" rx="12"/>
-					<image href="assets/logos/brands/amazonwebservices.svg" x="36" y="122" width="26" height="22"/>
-					<text class="tt" x="68" y="139">AWS</text>
-					<image href="assets/logos/brands/authentik.svg" x="38" y="150" width="14" height="14"/>
-					<text class="small" x="58" y="161">SSO through Authentik</text>
-					<text class="small" x="38" y="184">role keys for sessions, ECR</text>
+					<rect class="box" x="250" y="50" width="210" height="98" rx="12"/>
+					<image href="assets/logos/brands/pangolin.svg" x="268" y="66" width="24" height="25"/>
+					<text class="tt" x="300" y="84">Pangolin Cloud</text>
+					<text class="small" x="270" y="112">TLS and single sign-on</text>
+					<text class="small" x="270" y="130">in front of every app</text>
 
-					<rect class="box" x="240" y="110" width="480" height="90" rx="12"/>
-					<image href="assets/logos/brands/pangolin.svg" x="258" y="121" width="24" height="25"/>
-					<text class="tt" x="290" y="138">Pangolin Cloud</text>
-					<text class="small" x="260" y="164">TLS and single sign-on in front of every resource</text>
-					<text class="small" x="260" y="184">access logs · routes to sites through Newt</text>
+					<rect class="box" x="250" y="196" width="210" height="80" rx="12"/>
+					<image href="assets/logos/brands/amazonwebservices.svg" x="268" y="210" width="26" height="22"/>
+					<image href="assets/logos/brands/authentik.svg" x="300" y="213" width="16" height="16"/>
+					<text class="tt" x="324" y="227">AWS</text>
+					<text class="small" x="270" y="256">short-lived keys via SSO</text>
 
-					<rect class="box" x="750" y="110" width="230" height="90" rx="12"/>
-					<text class="tt" x="770" y="138">Outside services</text>
-					<image href="assets/logos/brands/anthropic.svg" x="770" y="150" width="16" height="16"/>
-					<image href="assets/logos/brands/github.svg" x="796" y="150" width="16" height="16"/>
-					<image href="assets/logos/brands/githubactions.svg" x="822" y="150" width="16" height="16"/>
-					<image href="assets/logos/brands/linear.svg" x="848" y="150" width="16" height="16"/>
-					<image href="assets/logos/brands/slack.svg" x="874" y="150" width="16" height="16"/>
-					<image href="assets/logos/brands/ntfy.svg" x="900" y="150" width="16" height="16"/>
-					<image href="assets/logos/brands/notion.svg" x="926" y="150" width="16" height="16"/>
-					<text class="small" x="770" y="186">models · code · CI · issues · alerts</text>
+					<rect class="zone" x="520" y="16" width="464" height="272" rx="18"/>
+					<text class="lbl" x="540" y="276">Home · no inbound ports</text>
 
-					<!-- home -->
-					<rect class="zone" x="20" y="240" width="960" height="460" rx="18"/>
-					<text class="lbl" x="40" y="692">Home network · no inbound ports</text>
+					<rect class="box" x="540" y="36" width="266" height="214" rx="14"/>
+					<image href="assets/logos/brands/hp.svg" x="558" y="52" width="18" height="18"/>
+					<text class="tt" x="584" y="67">HP server</text>
+					<image href="assets/logos/brands/arcane.svg" x="558" y="80" width="15" height="14"/>
+					<text class="small" x="580" y="92">Arcane · Docker · Newt</text>
+					<image href="assets/logos/lanthorn.svg" x="560" y="112" width="34" height="34"/>
+					<image href="assets/logos/atrium.svg" x="608" y="112" width="34" height="34"/>
+					<image href="assets/logos/debrief.svg" x="656" y="112" width="34" height="34"/>
+					<image href="assets/logos/orbital.svg" x="704" y="112" width="34" height="34"/>
+					<image href="assets/logos/traffic.svg" x="752" y="112" width="34" height="34"/>
+					<image href="assets/logos/helm.svg" x="560" y="160" width="34" height="34"/>
+					<image href="assets/logos/saga.svg" x="608" y="160" width="34" height="34"/>
+					<image href="assets/logos/wharf.svg" x="656" y="160" width="34" height="34"/>
+					<image href="assets/logos/coffer.svg" x="704" y="160" width="34" height="34"/>
+					<text class="small" x="560" y="226">nine apps, one container each</text>
 
-					<!-- HP server -->
-					<rect class="box" x="40" y="280" width="560" height="395" rx="14"/>
-					<image href="assets/logos/brands/hp.svg" x="60" y="295" width="18" height="18"/>
-					<text class="tt" x="84" y="310">HP server</text>
-					<text class="small" x="60" y="330">Docker host</text>
-					<rect class="infra" x="230" y="347" width="60" height="26" rx="6"/><text class="infra-t" x="242" y="364">Newt</text>
-					<rect class="infra" x="298" y="347" width="70" height="26" rx="6"/><image href="assets/logos/brands/docker.svg" x="304" y="352" width="16" height="16"/><text class="infra-t" x="324" y="364">Docker</text>
-					<rect class="infra" x="376" y="347" width="98" height="26" rx="6"/><text class="infra-t" x="388" y="364">helm-agent</text>
-					<rect class="infra" x="494" y="347" width="90" height="26" rx="6"/><image href="assets/logos/brands/arcane.svg" x="501" y="352" width="17" height="16"/><text class="infra-t" x="524" y="364">Arcane</text>
+					<rect class="box" x="822" y="36" width="144" height="214" rx="14"/>
+					<image href="assets/logos/brands/unraid.svg" x="838" y="54" width="26" height="16"/>
+					<text class="tt" x="870" y="67">NAS</text>
+					<image href="assets/logos/vigil.svg" x="840" y="112" width="34" height="34"/>
+					<text class="app-t" x="882" y="134">Vigil</text>
+					<text class="small" x="840" y="178">watches the</text>
+					<text class="small" x="840" y="194">server from</text>
+					<text class="small" x="840" y="210">outside it</text>
+					<text class="small" x="840" y="236">+ every backup</text>
 
-					<rect class="tile" x="60" y="390" width="165" height="48" rx="10"/><image href="assets/logos/orbital.svg" x="70" y="400" width="28" height="28"/><text class="app-t" x="108" y="419">Orbital</text>
-					<rect class="tile" x="240" y="390" width="165" height="48" rx="10"/><image href="assets/logos/lanthorn.svg" x="250" y="400" width="28" height="28"/><text class="app-t" x="288" y="419">Lanthorn</text>
-					<rect class="tile" x="420" y="390" width="165" height="48" rx="10"/><image href="assets/logos/wharf.svg" x="430" y="400" width="28" height="28"/><text class="app-t" x="468" y="419">Wharf</text>
-					<rect class="tile" x="60" y="450" width="165" height="48" rx="10"/><image href="assets/logos/coffer.svg" x="70" y="460" width="28" height="28"/><text class="app-t" x="108" y="479">Coffer</text>
-					<rect class="tile" x="240" y="450" width="165" height="48" rx="10"/><image href="assets/logos/saga.svg" x="250" y="460" width="28" height="28"/><text class="app-t" x="288" y="479">Saga</text>
-					<rect class="tile" x="420" y="450" width="165" height="48" rx="10"/><image href="assets/logos/debrief.svg" x="430" y="460" width="28" height="28"/><text class="app-t" x="468" y="479">Debrief</text>
-					<rect class="tile" x="60" y="510" width="165" height="48" rx="10"/><image href="assets/logos/traffic.svg" x="70" y="520" width="28" height="28"/><text class="app-t" x="108" y="539">Traffic Viewer</text>
-					<rect class="tile" x="240" y="510" width="165" height="48" rx="10"/><image href="assets/logos/atrium.svg" x="250" y="520" width="28" height="28"/><text class="app-t" x="288" y="539">Atrium</text>
-					<rect class="tile" x="420" y="510" width="165" height="48" rx="10"/><image href="assets/logos/helm.svg" x="430" y="520" width="28" height="28"/><text class="app-t" x="468" y="539">Helm hub</text>
-
-					<rect class="tile" x="60" y="575" width="525" height="80" rx="10" style="stroke-dasharray:4 4"/>
-					<text class="app-t" x="78" y="607">Everything else: media, home automation, dev stacks</text>
-					<text class="small" x="78" y="629">Vigil watches each container and compose project through Arcane</text>
-
-					<!-- NAS -->
-					<rect class="box" x="640" y="280" width="320" height="395" rx="14"/>
-					<image href="assets/logos/brands/unraid.svg" x="702" y="296" width="28" height="18"/>
-					<text class="tt" x="736" y="310">Unraid NAS</text>
-					<text class="small" x="712" y="330">storage, and the watcher</text>
-					<g class="hue" style="--h:75"><rect class="accent" x="660" y="350" width="280" height="92" rx="12"/></g>
-					<image href="assets/logos/vigil.svg" x="674" y="365" width="36" height="36"/>
-					<text class="app-t" x="722" y="379" style="font-weight:600">Vigil</text>
-					<text class="small" x="722" y="399">watches everything from</text>
-					<text class="small" x="722" y="417">outside the HP server</text>
-					<text class="lbl" x="660" y="470">Backups land here</text>
-					<rect class="infra" x="660" y="480" width="280" height="26" rx="6"/><text class="infra-t" x="672" y="497">Saga snapshots</text>
-					<rect class="infra" x="660" y="512" width="280" height="26" rx="6"/><text class="infra-t" x="672" y="529">Lanthorn database dumps</text>
-					<rect class="infra" x="660" y="544" width="280" height="26" rx="6"/><text class="infra-t" x="672" y="561">Debrief audio archive</text>
-					<rect class="infra" x="660" y="576" width="280" height="26" rx="6"/><text class="infra-t" x="672" y="593">app /data volumes</text>
-					<rect class="infra" x="660" y="625" width="98" height="26" rx="6"/><text class="infra-t" x="672" y="642">helm-agent</text>
-
-					<!-- wires -->
-					<path class="wire" d="M380 76V108" marker-end="url(#arrow)"/>
-					<path class="wire" d="M260 347V202" marker-end="url(#arrow)"/>
-					<path class="wire dash" d="M690 350V202" marker-end="url(#arrow)"/>
-					<path class="wire dash" d="M660 360H586" marker-end="url(#arrow)"/>
-					<path class="wire" d="M585 493H658" marker-end="url(#arrow)"/>
-					<path class="wire" d="M660 638H615V534H587" marker-end="url(#arrow)"/>
-					<path class="wire" d="M180 390V202" marker-end="url(#arrow)"/>
-					<path class="wire" d="M865 240V202" marker-end="url(#arrow)"/>
-
-					<g class="num" transform="translate(380 92)"><circle r="10"/><text text-anchor="middle" y="4">1</text></g>
-					<g class="num" transform="translate(260 315)"><circle r="10"/><text text-anchor="middle" y="4">2</text></g>
-					<g class="num" transform="translate(690 222)"><circle r="10"/><text text-anchor="middle" y="4">3</text></g>
-					<g class="num" transform="translate(621 360)"><circle r="10"/><text text-anchor="middle" y="4">4</text></g>
-					<g class="num" transform="translate(621 493)"><circle r="10"/><text text-anchor="middle" y="4">5</text></g>
-					<g class="num" transform="translate(615 590)"><circle r="10"/><text text-anchor="middle" y="4">6</text></g>
-					<g class="num" transform="translate(180 222)"><circle r="10"/><text text-anchor="middle" y="4">7</text></g>
-					<g class="num" transform="translate(865 222)"><circle r="10"/><text text-anchor="middle" y="4">8</text></g>
+					<path class="wire" d="M180 99H248" marker-end="url(#lab-arrow)"/>
+					<text class="wl" x="190" y="90">HTTPS</text>
+					<path class="wire" d="M538 99H462" marker-end="url(#lab-arrow)"/>
+					<text class="wl" x="468" y="90">tunnel out</text>
+					<path class="wire" d="M540 236H462" marker-end="url(#lab-arrow)"/>
+					<text class="wl" x="472" y="227">Orbital</text>
 				</svg>
 			</figure>
-			<ol class="wires">
-				<li><p><b>HTTPS in.</b> <span>Visitors reach Pangolin Cloud, which handles TLS and asks for single sign-on before a resource opens.</span></p></li>
-				<li><p><b>Newt tunnel.</b> <span>Newt on the HP server dials out to Pangolin, so the router forwards nothing.</span></p></li>
-				<li><p><b>Pangolin API.</b> <span>Vigil reads sites and resources and checks each public address. Traffic Viewer pulls the access logs.</span></p></li>
-				<li><p><b>Arcane API.</b> <span>Vigil asks Arcane for hosts, containers and compose projects. Lanthorn uses it to find databases.</span></p></li>
-				<li><p><b>Backups.</b> <span>Saga snapshots, Lanthorn dumps and Debrief's audio land on the NAS.</span></p></li>
-				<li><p><b>Helm agent.</b> <span>The NAS's agent dials out to the Helm hub, and its local policy limits what the hub may run.</span></p></li>
-				<li><p><b>AWS SSO.</b> <span>I sign in to IAM Identity Center through Authentik. Orbital holds that sign-in, and each session gets only short-lived keys for the roles it was given. Wharf lists ECR with signed requests.</span></p></li>
-				<li><p><b>Outbound only.</b> <span>Model calls, GitHub, Linear and alerts leave the house. Nothing comes back in uninvited.</span></p></li>
-			</ol>
 
-			<p style="margin-top:20px"><a href="architecture.html">The full architecture: trust boundaries, sign-in flows and failure modes →</a></p>
+			<p class="more-link"><a href="architecture.html">Trust zones, sign-in paths and what happens when each part fails →</a></p>
 		</div>
 	</section>
 
-	<!-- ============ FOUNDATIONS ============ -->
-	<section class="band" id="foundations">
+	<section class="band alt" id="how">
 		<div class="wrap">
 			<div class="lede">
-				<p class="eyebrow">Foundations</p>
-				<h2>Built the same way, every time</h2>
-				<p>Building each tool got faster because the decisions were already made. Learn one of these apps and you know how the others work.</p>
+				<p class="eyebrow">How it gets built</p>
+				<h2>An agent writes it, gates check it, I merge it</h2>
+				<p>A labelled issue starts a Claude Code session. CI and five security tools check its pull request, and app code reaches <code>main</code> only when I merge it. After that, it builds, deploys and is watched without me.</p>
 			</div>
-			<div class="stack">
-				<div><h3>One stack</h3><p class="stack-logos"><img class="brand-ico" src="assets/logos/brands/svelte.svg" alt=""><img class="brand-ico" src="assets/logos/brands/tailwindcss.svg" alt=""><img class="brand-ico" src="assets/logos/brands/nodedotjs.svg" alt=""><img class="brand-ico" src="assets/logos/brands/sqlite.svg" alt=""><img class="brand-ico" src="assets/logos/brands/docker.svg" alt=""><img class="brand-ico" src="assets/logos/brands/python.svg" alt=""></p><p>SvelteKit, Svelte 5 and Tailwind 4 on Node 24. Helm (Python standard library), Traffic Viewer and Debrief (Postgres and Python workers) are the exceptions.</p></div>
-				<div><h3>No runtime dependencies</h3><p><code>node:sqlite</code>, <code>node:crypto</code>, <code>node:http</code>. ECR signing, X.509 and SMTP are written by hand and tested against <code>openssl</code> and <code>ssh-keygen</code>.</p></div>
-				<div><h3>One way to keep secrets</h3><p>AES-256-GCM under a master key, with the row's id as associated data. Stored credentials are never sent back to the browser.</p></div>
-				<div><h3>One look</h3><p>A shared design system with light and dark themes, a ⌘K palette and layouts that work on a phone. Each app changes only its hue.</p></div>
-				<div><h3>One shape to run</h3><p>The container drops root and keeps everything in one volume. Default ports go up by ten: Lanthorn <code>3030</code>, Saga <code>3040</code>, Orbital <code>3050</code>, Wharf <code>3060</code>, Coffer <code>3070</code>, Vigil <code>3080</code>.</p></div>
-				<div><h3>Same roles everywhere</h3><p>Admin, member and viewer, checked in the request hook and again in every handler. OIDC or proxy headers where the app supports them.</p></div>
-			</div>
+			<figure class="diagram sdlc" style="margin:0">
+				<svg viewBox="0 0 1100 536" role="img" aria-labelledby="sdlc-t sdlc-d">
+					<title id="sdlc-t">How a change ships</title>
+					<desc id="sdlc-d">Swimlanes for me, Orbital, GitHub and the homelab. I write a labelled Linear issue; an Orbital rule starts a Claude Code session, which opens a pull request. GitHub Actions CI, Socket, Semgrep, DryRun and GitGuardian check it; findings go back to the session. I review and merge. Actions builds the image, Trivy scans it and it is pushed to GHCR. Arcane deploys it on the HP server and Vigil watches it; if it fails I get an alert, which becomes a new issue.</desc>
+					<defs><marker id="sdlc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" style="fill: var(--fg); opacity: 0.75"/></marker></defs>
+					<text class="lbl" x="180" y="20" text-anchor="middle">Plan</text>
+					<text class="lbl" x="300" y="20" text-anchor="middle">Code</text>
+					<text class="lbl" x="420" y="20" text-anchor="middle">Verify</text>
+					<text class="lbl" x="540" y="20" text-anchor="middle">Review</text>
+					<text class="lbl" x="660" y="20" text-anchor="middle">Build</text>
+					<text class="lbl" x="780" y="20" text-anchor="middle">Release</text>
+					<text class="lbl" x="900" y="20" text-anchor="middle">Deploy</text>
+					<text class="lbl" x="1020" y="20" text-anchor="middle">Operate</text>
+					<g transform="translate(0 16)">
+					<rect class="lane" x="10" y="56" width="1080" height="90" rx="12"/><text class="tt" x="26" y="98">Me</text><text class="small" x="26" y="118">plan · merge</text>
+					<rect class="lane" x="10" y="156" width="1080" height="90" rx="12"/><text class="tt" x="26" y="198">Orbital</text><text class="small" x="26" y="218">on the HP server</text>
+					<rect class="lane" x="10" y="256" width="1080" height="90" rx="12"/><text class="tt" x="26" y="298">GitHub</text><text class="small" x="26" y="318">Actions · apps</text>
+					<rect class="lane" x="10" y="356" width="1080" height="90" rx="12"/><text class="tt" x="26" y="398">Homelab</text><text class="small" x="26" y="418">Arcane · Vigil</text>
+					<g><rect class="box" x="128" y="66" width="104" height="70" rx="10"/><image href="assets/logos/brands/linear.svg" x="137" y="75" width="15" height="15"/><text class="app-t" x="138" y="108" style="font-weight:600">Issue</text><text class="small" x="138" y="125" style="font-size:11px">with a label</text></g>
+					<g><rect class="box" x="128" y="166" width="104" height="70" rx="10"/><image href="assets/logos//orbital.svg" x="137" y="175" width="15" height="15"/><text class="app-t" x="138" y="208" style="font-weight:600">Rule fires</text><text class="small" x="138" y="225" style="font-size:11px">starts a session</text></g>
+					<g><rect class="box" x="248" y="166" width="104" height="70" rx="10"/><image href="assets/logos/brands/claude.svg" x="257" y="175" width="15" height="15"/><text class="app-t" x="258" y="208" style="font-weight:600">Claude Code</text><text class="small" x="258" y="225" style="font-size:11px">opens a PR</text></g>
+					<g><rect class="box" x="368" y="266" width="104" height="70" rx="10"/><image href="assets/logos/brands/githubactions.svg" x="377" y="275" width="15" height="15"/><image href="assets/logos/brands/socket.svg" x="395" y="275" width="15" height="15"/><image href="assets/logos/brands/semgrep.svg" x="413" y="275" width="15" height="15"/><image href="assets/logos/brands/dryrun.png" x="431" y="275" width="15" height="15"/><image href="assets/logos/brands/gitguardian.svg" x="449" y="275" width="15" height="15"/><text class="app-t" x="378" y="308" style="font-weight:600">PR checks</text><text class="small" x="378" y="325" style="font-size:11px">CI and 4 gates</text></g>
+					<g><rect class="box" x="488" y="66" width="104" height="70" rx="10"/><image href="assets/logos/brands/github.svg" x="497" y="75" width="15" height="15"/><text class="app-t" x="498" y="108" style="font-weight:600">Review</text><text class="small" x="498" y="125" style="font-size:11px">squash, merge</text></g>
+					<g><rect class="box" x="608" y="266" width="104" height="70" rx="10"/><image href="assets/logos/brands/githubactions.svg" x="617" y="275" width="15" height="15"/><image href="assets/logos/brands/docker.svg" x="635" y="275" width="15" height="15"/><image href="assets/logos/brands/trivy.svg" x="653" y="275" width="15" height="15"/><text class="app-t" x="618" y="308" style="font-weight:600">Build, scan</text><text class="small" x="618" y="325" style="font-size:11px">Buildx · Trivy</text></g>
+					<g><rect class="box" x="728" y="266" width="104" height="70" rx="10"/><image href="assets/logos/brands/github.svg" x="737" y="275" width="15" height="15"/><text class="app-t" x="738" y="308" style="font-weight:600">GHCR</text><text class="small" x="738" y="325" style="font-size:11px">:latest + tag</text></g>
+					<g><rect class="box" x="848" y="366" width="104" height="70" rx="10"/><image href="assets/logos/brands/arcane.svg" x="857" y="375" width="15" height="15"/><text class="app-t" x="858" y="408" style="font-weight:600">Deploy</text><text class="small" x="858" y="425" style="font-size:11px">Arcane recreates</text></g>
+					<g><rect class="box" x="968" y="366" width="104" height="70" rx="10"/><image href="assets/logos//vigil.svg" x="977" y="375" width="15" height="15"/><text class="app-t" x="978" y="408" style="font-weight:600">Watch</text><text class="small" x="978" y="425" style="font-size:11px">Vigil checks it</text></g>
+					<g><rect class="box" x="968" y="66" width="104" height="70" rx="10"/><image href="assets/logos/brands/ntfy.svg" x="977" y="75" width="15" height="15"/><image href="assets/logos/brands/slack.svg" x="995" y="75" width="15" height="15"/><text class="app-t" x="978" y="108" style="font-weight:600">Alert</text><text class="small" x="978" y="125" style="font-size:11px">only if it fails</text></g>
+					<path class="wire" d="M180 136V164" marker-end="url(#sdlc-arrow)"/>
+					<path class="wire" d="M232 201H246" marker-end="url(#sdlc-arrow)"/>
+					<path class="wire" d="M300 236V301H366" marker-end="url(#sdlc-arrow)"/>
+					<text class="wl" x="294" y="290" text-anchor="end">pull request</text>
+					<path class="wire dash" d="M420 266V218H354" marker-end="url(#sdlc-arrow)"/>
+					<text class="wl" x="426" y="238">findings</text>
+					<path class="wire" d="M472 291H540V138" marker-end="url(#sdlc-arrow)"/>
+					<text class="wl" x="480" y="284">all green</text>
+					<path class="wire" d="M592 101H660V264" marker-end="url(#sdlc-arrow)"/>
+					<text class="wl" x="598" y="94">merge to main</text>
+					<path class="wire" d="M712 301H726" marker-end="url(#sdlc-arrow)"/>
+					<path class="wire" d="M832 301H900V364" marker-end="url(#sdlc-arrow)"/>
+					<text class="wl" x="840" y="294">new image</text>
+					<path class="wire" d="M952 401H966" marker-end="url(#sdlc-arrow)"/>
+					<path class="wire dash" d="M1020 366V138" marker-end="url(#sdlc-arrow)"/>
+					<text class="wl" x="1026" y="256">down or</text>
+					<text class="wl" x="1026" y="270">unhealthy</text>
+					<path class="wire dash" d="M1020 66V44H180V64" marker-end="url(#sdlc-arrow)"/>
+					<text class="wl" x="600" y="39" text-anchor="middle">the alert becomes a new issue</text>
+					<path class="wire" d="M24 486H64"/><text class="small" x="74" y="490">runs on its own</text>
+					<path class="wire dash" d="M214 486H254"/><text class="small" x="264" y="490">only when something fails</text>
+					<rect class="lane" x="450" y="476" width="20" height="20" rx="5"/><text class="small" x="480" y="490">a lane is who, or what, does the step</text>
+					</g>
+				</svg>
+			</figure>
+
+			<p class="more-link"><a href="case-study.html">What worked and what didn't →</a> <a href="pipeline.html">Every stage, gate and workflow →</a></p>
 		</div>
 	</section>
 
-	<!-- ============ SECURITY ============ -->
-	<section class="band alt" id="security">
+	<section class="band" id="security">
 		<div class="wrap">
 			<div class="lede">
-				<p class="eyebrow">For security professionals</p>
+				<p class="eyebrow">Security</p>
 				<h2>A lab that behaves like production</h2>
-				<p>The suite uses the controls I'd ask of a vendor: least privilege, short-lived credentials, encryption with associated data, hashed tokens, audit trails and agents that only connect outward. That makes it a decent practice range and a reasonable baseline for a small team.</p>
+				<p>The controls I'd ask of a vendor, and an honest list of what's still missing.</p>
 			</div>
-			<div class="sec">
-				<article>
-					<h3>Least privilege by default</h3>
-					<ul>
-						<li><b>Lanthorn</b> runs every query in a read-only transaction that is always rolled back. It also generates the SQL for a least-privilege login.</li>
-						<li><b>Helm</b>: each server's own policy limits what the hub may run, so a compromised hub can do no more than the agents allow.</li>
-						<li><b>Orbital</b> gives sessions short-lived AWS role keys from IAM Identity Center. My own sign-in never reaches a session.</li>
-					</ul>
-				</article>
-				<article>
-					<h3>Secrets and PKI</h3>
-					<ul>
-						<li><b>Coffer</b> issues CAs, X.509 certificates and SSH key pairs (Ed25519, ECDSA, RSA) using <code>node:crypto</code> alone, checked against <code>openssl verify</code> and <code>ssh-keygen</code>.</li>
-						<li>Each version of a secret is sealed with its own id as associated data, so ciphertext moved to another row won't decrypt.</li>
-						<li>Every read through the web app, CLI or extension is logged with the person and token.</li>
-					</ul>
-				</article>
-				<article>
-					<h3>Sharing without a trail</h3>
-					<ul>
-						<li><b>Coffer</b> links keep their key in the URL fragment, which browsers never send. Neither the database nor proxy logs can open them.</li>
-						<li><b>Coffer, Wharf and Saga</b> store only token hashes. A one-time claim is one atomic update, and opening one takes a POST, so chat link previews can't use it up.</li>
-						<li><b>Saga</b> can encrypt on the device, so the server and its backups only ever hold ciphertext.</li>
-					</ul>
-				</article>
-				<article>
-					<h3>Exposure and detection</h3>
-					<ul>
-						<li><b>Traffic Viewer</b> alerts on origin country, time of day, IP and volume for everything behind Pangolin.</li>
-						<li><b>Vigil</b> warns before TLS certificates expire and pings a dead man's switch, so I hear about it if the monitor itself dies.</li>
-						<li>Public pages (status pages, share links) show only what they list. Saga rate-limits code guessing per IP.</li>
-					</ul>
-				</article>
-				<article>
-					<h3>AI agents under control</h3>
-					<ul>
-						<li><b>Orbital</b> runs <code>/security-review</code> on a pull request in a throwaway container. Skills install from their own branch, so the PR under review can't rewrite the skill reviewing it.</li>
-						<li>Model credentials and MCP secrets reach a session as files only that session's user can read.</li>
-						<li><b>Debrief</b> keeps audio and transcripts on my hardware. Only the summary request leaves, and only if I turn it on.</li>
-					</ul>
-				</article>
-				<article>
-					<h3>Supply chain and air gaps</h3>
-					<ul>
-						<li><b>Wharf</b> inventories images across registries, searchable by digest, label or source. Downloads are verified blob by blob.</li>
-						<li>The core apps have no runtime npm dependencies, which leaves much less to audit.</li>
-						<li>Multi-arch images that run as non-root</li>
-					</ul>
-				</article>
+			<div class="kpis wide">
+				<div><b>0</b><span>inbound ports; the tunnel dials out</span></div>
+				<div><b>5</b><span>security tools in the pipeline</span></div>
+				<div><b>4 of 10</b><span>apps with their own OIDC sign-in</span></div>
+				<div><b class="bad">2</b><span>high risks of 13, with fixes ranked</span></div>
 			</div>
-			<p style="margin-top:22px"><a href="analysis.html">The full security analysis: components, a risk heat map and what to fix next →</a></p>
-		</div>
-	</section>
-
-	<!-- ============ GAPS ============ -->
-	<section class="band" id="gaps">
-		<div class="wrap">
-			<div class="lede">
-				<p class="eyebrow">Gaps and dependencies</p>
-				<h2>What it leans on, and what's next</h2>
-				<p>An honest list as of December 2026. Some gaps are deliberate; most are just next in line.</p>
+			<div class="sum-cards">
+				<article><h3>Least privilege</h3><p>Read-only database sessions, per-server policies the hub can't override, and short-lived AWS keys instead of my own sign-in.</p></article>
+				<article><h3>Secrets sealed to their row</h3><p>AES-256-GCM with the row's id as associated data, token hashes only, and credentials that never go back to the browser.</p></article>
+				<article><h3>Agents in a box</h3><p>Each session runs in its own container with a scoped token, and security reviews run on a skill the pull request can't change.</p></article>
 			</div>
-			<div class="legend"><span><i class="sev hi"></i>security or availability</span><span><i class="sev md"></i>friction</span><span><i class="sev lo"></i>cosmetic</span></div>
-			<div class="gaps">
-				<div>
-					<h3 style="margin-bottom:10px">Dependencies</h3>
-					<div>
-						<div class="item"><i class="sev hi"></i><h3>Pangolin</h3><p>The front door and SSO for everything public. Vigil and Traffic Viewer read its API, and <b>access logs need Pangolin Cloud or Enterprise</b>. If Pangolin is down, nothing is reachable from outside.</p></div>
-						<div class="item"><i class="sev hi"></i><h3>The Docker socket</h3><p>Orbital starts containers through it, and Wharf and Lanthorn read from it. <b>Socket access is root on that host</b>, so those three always sit behind SSO.</p></div>
-						<div class="item"><i class="sev hi"></i><h3>One master key per app</h3><p>Each app seals its credentials under its own key. Lose the key and those credentials are gone. Store it apart from the volume backups, or anyone holding a backup can read them.</p></div>
-						<div class="item"><i class="sev md"></i><h3>Arcane 3.x</h3><p>Vigil's container and compose-project monitoring and Lanthorn's discovery both use Arcane's agent API.</p></div>
-						<div class="item"><i class="sev md"></i><h3>Node 24</h3><p>The built-in <code>node:sqlite</code> needs Node 24 or later. The images include it; running from source needs it too.</p></div>
-						<div class="item"><i class="sev md"></i><h3>Outside accounts</h3><p>Orbital needs a model provider and GitHub. Debrief's automatic summaries need an Anthropic key. Linear, Slack and Akiflow are optional.</p></div>
-					</div>
-				</div>
-				<div>
-					<h3 style="margin-bottom:10px">Gaps</h3>
-					<div>
-						<div class="item"><i class="sev hi"></i><h3>SSO isn't everywhere</h3><p>Vigil, Orbital, Lanthorn and Debrief support OIDC. <b>Coffer, Wharf, Helm, Saga and Traffic Viewer</b> rely on local logins or Pangolin's SSO in front of them.</p></div>
-						<div class="item"><i class="sev hi"></i><h3>The same key in several places</h3><p>The Pangolin key is stored in Vigil and Traffic Viewer, and the Arcane key in Vigil and Lanthorn. Coffer deliberately never pushes, and <b>nothing pulls from Coffer yet</b>, so rotating a key means updating every copy.</p></div>
-						<div class="item"><i class="sev md"></i><h3>Alerts set up three times</h3><p>Vigil, Lanthorn and Traffic Viewer each keep their own Slack and ntfy settings. Routing the other two through Vigil would put quiet hours and grouping in one place.</p></div>
-						<div class="item"><i class="sev md"></i><h3>Backups are uneven</h3><p>Saga snapshots and Lanthorn's dumps go to the NAS on a schedule. For the rest, I back up the <code>/data</code> volume myself.</p></div>
-						<div class="item"><i class="sev md"></i><h3>Stack outliers</h3><p>Helm, Traffic Viewer and Debrief look like the rest but are built differently, so changes to the shared pieces don't reach them for free.</p></div>
-						<div class="item"><i class="sev lo"></i><h3>Names and hues</h3><p>Helm lives in the <code>server-control</code> repo. Saga and Lanthorn share violet, and Helm borrows Orbital's blue.</p></div>
-					</div>
-				</div>
-			</div>
+			<p class="more-link"><a href="analysis.html">Controls, a risk heat map, gaps and what to fix first →</a></p>
 		</div>
 	</section>
 </main>

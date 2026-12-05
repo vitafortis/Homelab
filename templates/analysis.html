@@ -203,6 +203,103 @@
 			</ol>
 		</div>
 	</section>
+
+	<!-- ============ IN THE APPS ============ -->
+	<section class="band alt" id="in-the-apps">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">For security professionals</p>
+				<h2>A lab that behaves like production</h2>
+				<p>The suite uses the controls I'd ask of a vendor: least privilege, short-lived credentials, encryption with associated data, hashed tokens, audit trails and agents that only connect outward. That makes it a decent practice range and a reasonable baseline for a small team.</p>
+			</div>
+			<div class="sec">
+				<article>
+					<h3>Least privilege by default</h3>
+					<ul>
+						<li><b>Lanthorn</b> runs every query in a read-only transaction that is always rolled back. It also generates the SQL for a least-privilege login.</li>
+						<li><b>Helm</b>: each server's own policy limits what the hub may run, so a compromised hub can do no more than the agents allow.</li>
+						<li><b>Orbital</b> gives sessions short-lived AWS role keys from IAM Identity Center. My own sign-in never reaches a session.</li>
+					</ul>
+				</article>
+				<article>
+					<h3>Secrets and PKI</h3>
+					<ul>
+						<li><b>Coffer</b> issues CAs, X.509 certificates and SSH key pairs (Ed25519, ECDSA, RSA) using <code>node:crypto</code> alone, checked against <code>openssl verify</code> and <code>ssh-keygen</code>.</li>
+						<li>Each version of a secret is sealed with its own id as associated data, so ciphertext moved to another row won't decrypt.</li>
+						<li>Every read through the web app, CLI or extension is logged with the person and token.</li>
+					</ul>
+				</article>
+				<article>
+					<h3>Sharing without a trail</h3>
+					<ul>
+						<li><b>Coffer</b> links keep their key in the URL fragment, which browsers never send. Neither the database nor proxy logs can open them.</li>
+						<li><b>Coffer, Wharf and Saga</b> store only token hashes. A one-time claim is one atomic update, and opening one takes a POST, so chat link previews can't use it up.</li>
+						<li><b>Saga</b> can encrypt on the device, so the server and its backups only ever hold ciphertext.</li>
+					</ul>
+				</article>
+				<article>
+					<h3>Exposure and detection</h3>
+					<ul>
+						<li><b>Traffic Viewer</b> alerts on origin country, time of day, IP and volume for everything behind Pangolin.</li>
+						<li><b>Vigil</b> warns before TLS certificates expire and pings a dead man's switch, so I hear about it if the monitor itself dies.</li>
+						<li>Public pages (status pages, share links) show only what they list. Saga rate-limits code guessing per IP.</li>
+					</ul>
+				</article>
+				<article>
+					<h3>AI agents under control</h3>
+					<ul>
+						<li><b>Orbital</b> runs <code>/security-review</code> on a pull request in a throwaway container. Skills install from their own branch, so the PR under review can't rewrite the skill reviewing it.</li>
+						<li>Model credentials and MCP secrets reach a session as files only that session's user can read.</li>
+						<li><b>Debrief</b> keeps audio and transcripts on my hardware. Only the summary request leaves, and only if I turn it on.</li>
+					</ul>
+				</article>
+				<article>
+					<h3>Supply chain and air gaps</h3>
+					<ul>
+						<li><b>Wharf</b> inventories images across registries, searchable by digest, label or source. Downloads are verified blob by blob.</li>
+						<li>The core apps have no runtime npm dependencies, which leaves much less to audit.</li>
+						<li>Multi-arch images that run as non-root</li>
+					</ul>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============ GAPS ============ -->
+	<section class="band" id="gaps">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Gaps and dependencies</p>
+				<h2>What it leans on, and what's next</h2>
+				<p>An honest list as of December 2026. Some gaps are deliberate; most are just next in line.</p>
+			</div>
+			<div class="legend"><span><i class="sev hi"></i>security or availability</span><span><i class="sev md"></i>friction</span><span><i class="sev lo"></i>cosmetic</span></div>
+			<div class="gaps">
+				<div>
+					<h3 style="margin-bottom:10px">Dependencies</h3>
+					<div>
+						<div class="item"><i class="sev hi"></i><h3>Pangolin</h3><p>The front door and SSO for everything public. Vigil and Traffic Viewer read its API, and <b>access logs need Pangolin Cloud or Enterprise</b>. If Pangolin is down, nothing is reachable from outside.</p></div>
+						<div class="item"><i class="sev hi"></i><h3>The Docker socket</h3><p>Orbital starts containers through it, and Wharf and Lanthorn read from it. <b>Socket access is root on that host</b>, so those three always sit behind SSO.</p></div>
+						<div class="item"><i class="sev hi"></i><h3>One master key per app</h3><p>Each app seals its credentials under its own key. Lose the key and those credentials are gone. Store it apart from the volume backups, or anyone holding a backup can read them.</p></div>
+						<div class="item"><i class="sev md"></i><h3>Arcane 3.x</h3><p>Vigil's container and compose-project monitoring and Lanthorn's discovery both use Arcane's agent API.</p></div>
+						<div class="item"><i class="sev md"></i><h3>Node 24</h3><p>The built-in <code>node:sqlite</code> needs Node 24 or later. The images include it; running from source needs it too.</p></div>
+						<div class="item"><i class="sev md"></i><h3>Outside accounts</h3><p>Orbital needs a model provider and GitHub. Debrief's automatic summaries need an Anthropic key. Linear, Slack and Akiflow are optional.</p></div>
+					</div>
+				</div>
+				<div>
+					<h3 style="margin-bottom:10px">Gaps</h3>
+					<div>
+						<div class="item"><i class="sev hi"></i><h3>SSO isn't everywhere</h3><p>Vigil, Orbital, Lanthorn and Debrief support OIDC. <b>Coffer, Wharf, Helm, Saga and Traffic Viewer</b> rely on local logins or Pangolin's SSO in front of them.</p></div>
+						<div class="item"><i class="sev hi"></i><h3>The same key in several places</h3><p>The Pangolin key is stored in Vigil and Traffic Viewer, and the Arcane key in Vigil and Lanthorn. Coffer deliberately never pushes, and <b>nothing pulls from Coffer yet</b>, so rotating a key means updating every copy.</p></div>
+						<div class="item"><i class="sev md"></i><h3>Alerts set up three times</h3><p>Vigil, Lanthorn and Traffic Viewer each keep their own Slack and ntfy settings. Routing the other two through Vigil would put quiet hours and grouping in one place.</p></div>
+						<div class="item"><i class="sev md"></i><h3>Backups are uneven</h3><p>Saga snapshots and Lanthorn's dumps go to the NAS on a schedule. For the rest, I back up the <code>/data</code> volume myself.</p></div>
+						<div class="item"><i class="sev md"></i><h3>Stack outliers</h3><p>Helm, Traffic Viewer and Debrief look like the rest but are built differently, so changes to the shared pieces don't reach them for free.</p></div>
+						<div class="item"><i class="sev lo"></i><h3>Names and hues</h3><p>Helm lives in the <code>server-control</code> repo. Saga and Lanthorn share violet, and Helm borrows Orbital's blue.</p></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
 </main>
 
 <!-- @footer -->

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The journey · homelab</title>
+<meta name="description" content="Ten self-hosted apps in the order I built them, the problem each one solves, and screenshots of each.">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<!-- @header -->
+
+<main>
+	<section class="hero compact">
+		<div class="wrap">
+			<p class="eyebrow">The journey</p>
+			<h1 style="margin-top:14px">Every app here started as an annoyance.</h1>
+			<p class="sub">It began as a NAS, a server and a tunnel. Each time something in the lab got tedious, risky or hard to see, I built a small tool to fix that one thing. Here they are in the order I built them.</p>
+		</div>
+	</section>
+
+	<!-- ============ WHERE IT STARTED ============ -->
+	<section class="band" id="start">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Where it started</p>
+				<h2>Two boxes and a tunnel</h2>
+				<p>The hardware is ordinary. The rule I set from the start: nothing on the home network accepts a connection from outside.</p>
+			</div>
+			<div class="start">
+				<article><span class="kind">Storage</span><h3>{{brand:unraid}}Unraid NAS</h3><p>Disks, media and every backup. It's also where the monitoring runs, so it can report when the server goes down.</p></article>
+				<article><span class="kind">Compute</span><h3>{{brand:hp}}HP server</h3><p>The Docker host. <img class="brand-ico" src="{{root}}assets/logos/brands/arcane.svg" alt="">Arcane manages its stacks, and Newt connects it to Pangolin. Almost every app lives here.</p></article>
+				<article><span class="kind">Front door</span><h3><img class="brand-ico" src="{{root}}assets/logos/brands/pangolin.svg" alt="">Pangolin Cloud</h3><p>Public addresses, TLS and single sign-on for every resource, reached through an outbound tunnel. The router forwards nothing.</p></article>
+				<article><span class="kind">The rule</span><h3>{{brand:docker}}One container, one volume</h3><p>Each app is a single image with its data in <code>/data</code>, started with <code>docker compose up -d</code>. Rebuilding a box is boring, which is the point.</p></article>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============ JOURNEY ============ -->
+	<section class="band alt" id="journey">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">The journey</p>
+				<h2>Ten problems, ten tools</h2>
+				<p>In the order I built them. Each one solves a single problem, and each made the next one easier to build.</p>
+			</div>
+
+			<div class="journey">
+<!-- @journey -->
+			</div>
+		</div>
+	</section>
+</main>
+
+<!-- @footer -->
+</body>
+</html>

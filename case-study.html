@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Case study · homelab</title>
+<meta name="description" content="How ten homelab apps were built with Claude Code agents: how the work was split, the numbers, what made it work and what went wrong.">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="./"><span class="dots" aria-hidden="true"><i style="--h:75"></i><i style="--h:165"></i><i style="--h:255"></i><i style="--h:335"></i></span>homelab</a>
+		<nav aria-label="Sections">
+			<a href="case-study.html">Case study</a>
+			<a href="journey.html">Journey</a>
+			<a href="architecture.html">Architecture</a>
+			<a href="pipeline.html">Pipeline</a>
+			<a href="analysis.html">Security</a>
+		</nav>
+	</div>
+</header>
+
+<main>
+	<section class="hero compact">
+		<div class="wrap">
+			<p class="eyebrow">Case study</p>
+			<h1 style="margin-top:14px">One person, ten apps, and an agent doing most of the typing.</h1>
+			<p class="sub">From October to December 2026 I built the homelab's tools with Claude Code. This page covers how the work was split, what the repos show, the conventions and guardrails that made it work, and what went wrong.</p>
+			<div class="kpis">
+				<div><b>424</b><span>commits on main</span></div>
+				<div><b>71%</b><span>carry a Claude co-author trailer</span></div>
+				<div><b>101 / 110</b><span>pull requests merged</span></div>
+				<div><b>~59 min</b><span>median from opened to merged</span></div>
+				<div><b>58 days</b><span>from the first repo to this site</span></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="band" id="split">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Who does what</p>
+				<h2>I own the what and the merge</h2>
+				<p>The agent does most of the building. I decide what gets built and whether it ships, and automation checks everything in between.</p>
+			</div>
+			<div class="split">
+				<article class="me"><span class="kind">Me</span><h3>Direction and judgment</h3><ul><li>Pick the problem worth solving</li><li>Write the issue and the acceptance bar</li><li>Set conventions: stack, theme, security rules</li><li>Read the diff, try the build, merge or send it back</li><li>Hold the keys: tokens, master keys, AWS roles</li></ul></article>
+				<article><span class="kind">Claude Code</span><h3>Building</h3><ul><li>Design options, then the code</li><li>Tests, including fakes of Pangolin and Arcane</li><li>Docs, READMEs and the docs sites</li><li>Screenshots from demo data</li><li>Commits, pull requests, fixes from review</li></ul></article>
+				<article><span class="kind">Automation</span><h3>Checking and shipping</h3><ul><li>Type checks, tests and builds in Actions</li><li>Socket, Semgrep, DryRun, GitGuardian, Trivy</li><li>Multi-arch images to GHCR</li><li>Arcane deploys, Vigil watches</li><li>Alerts when something breaks</li></ul></article>
+			</div>
+			<p class="more-link"><a href="pipeline.html">The pipeline, step by step →</a></p>
+		</div>
+	</section>
+
+	<section class="band alt" id="numbers">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">By the numbers</p>
+				<h2>What the repos show</h2>
+				<p>Commits on each repo's main branch as of 5 December 2026. "Claude co-author trailer" counts commits whose message credits Claude, so it's a floor: squash merges and early commits often don't carry it.</p>
+			</div>
+			<figure class="chart">
+		<div class="chart-legend"><span><i class="s1"></i>Claude co-author trailer</span><span><i class="s2"></i>other commits</span></div>
+		<svg viewBox="0 0 728 302" role="img" aria-label="Commits per repository">
+			<g class="row"><title>Orbital: 145 commits, 95 with a Claude trailer</title><rect class="hit" x="0" y="8" width="738" height="26"/>
+			<text class="rl" x="108" y="25" text-anchor="end">Orbital</text>
+			<rect class="s1" x="118" y="13" width="366.9" height="16" rx="3"/><rect class="s2" x="486.9" y="13" width="191.1" height="16" rx="3"/>
+			<text class="rv" x="686.0" y="25">145</text></g>
+			<g class="row"><title>Debrief: 104 commits, 64 with a Claude trailer</title><rect class="hit" x="0" y="34" width="738" height="26"/>
+			<text class="rl" x="108" y="51" text-anchor="end">Debrief</text>
+			<rect class="s1" x="118" y="39" width="247.2" height="16" rx="3"/><rect class="s2" x="367.2" y="39" width="152.5" height="16" rx="3"/>
+			<text class="rv" x="527.7" y="51">104</text></g>
+			<g class="row"><title>Lanthorn: 67 commits, 58 with a Claude trailer</title><rect class="hit" x="0" y="60" width="738" height="26"/>
+			<text class="rl" x="108" y="77" text-anchor="end">Lanthorn</text>
+			<rect class="s1" x="118" y="65" width="224.0" height="16" rx="3"/><rect class="s2" x="344.0" y="65" width="32.8" height="16" rx="3"/>
+			<text class="rv" x="384.8" y="77">67</text></g>
+			<g class="row"><title>Atrium: 24 commits, 14 with a Claude trailer</title><rect class="hit" x="0" y="86" width="738" height="26"/>
+			<text class="rl" x="108" y="103" text-anchor="end">Atrium</text>
+			<rect class="s1" x="118" y="91" width="54.1" height="16" rx="3"/><rect class="s2" x="174.1" y="91" width="36.6" height="16" rx="3"/>
+			<text class="rv" x="218.7" y="103">24</text></g>
+			<g class="row"><title>Coffer: 19 commits, 17 with a Claude trailer</title><rect class="hit" x="0" y="112" width="738" height="26"/>
+			<text class="rl" x="108" y="129" text-anchor="end">Coffer</text>
+			<rect class="s1" x="118" y="117" width="65.7" height="16" rx="3"/><rect class="s2" x="185.7" y="117" width="5.7" height="16" rx="3"/>
+			<text class="rv" x="199.4" y="129">19</text></g>
+			<g class="row"><title>Saga: 18 commits, 16 with a Claude trailer</title><rect class="hit" x="0" y="138" width="738" height="26"/>
+			<text class="rl" x="108" y="155" text-anchor="end">Saga</text>
+			<rect class="s1" x="118" y="143" width="61.8" height="16" rx="3"/><rect class="s2" x="181.8" y="143" width="5.7" height="16" rx="3"/>
+			<text class="rv" x="195.5" y="155">18</text></g>
+			<g class="row"><title>This site: 12 commits, 11 with a Claude trailer</title><rect class="hit" x="0" y="164" width="738" height="26"/>
+			<text class="rl" x="108" y="181" text-anchor="end">This site</text>
+			<rect class="s1" x="118" y="169" width="42.5" height="16" rx="3"/><rect class="s2" x="162.5" y="169" width="1.9" height="16" rx="3"/>
+			<text class="rv" x="172.3" y="181">12</text></g>
+			<g class="row"><title>Vigil: 10 commits, 6 with a Claude trailer</title><rect class="hit" x="0" y="190" width="738" height="26"/>
+			<text class="rl" x="108" y="207" text-anchor="end">Vigil</text>
+			<rect class="s1" x="118" y="195" width="23.2" height="16" rx="3"/><rect class="s2" x="143.2" y="195" width="13.4" height="16" rx="3"/>
+			<text class="rv" x="164.6" y="207">10</text></g>
+			<g class="row"><title>Traffic Viewer: 9 commits, 6 with a Claude trailer</title><rect class="hit" x="0" y="216" width="738" height="26"/>
+			<text class="rl" x="108" y="233" text-anchor="end">Traffic Viewer</text>
+			<rect class="s1" x="118" y="221" width="23.2" height="16" rx="3"/><rect class="s2" x="143.2" y="221" width="9.6" height="16" rx="3"/>
+			<text class="rv" x="160.8" y="233">9</text></g>
+			<g class="row"><title>Wharf: 9 commits, 7 with a Claude trailer</title><rect class="hit" x="0" y="242" width="738" height="26"/>
+			<text class="rl" x="108" y="259" text-anchor="end">Wharf</text>
+			<rect class="s1" x="118" y="247" width="27.0" height="16" rx="3"/><rect class="s2" x="147.0" y="247" width="5.7" height="16" rx="3"/>
+			<text class="rv" x="160.8" y="259">9</text></g>
+			<g class="row"><title>Helm: 7 commits, 5 with a Claude trailer</title><rect class="hit" x="0" y="268" width="738" height="26"/>
+			<text class="rl" x="108" y="285" text-anchor="end">Helm</text>
+			<rect class="s1" x="118" y="273" width="19.3" height="16" rx="3"/><rect class="s2" x="139.3" y="273" width="5.7" height="16" rx="3"/>
+			<text class="rv" x="153.0" y="285">7</text></g>
+		</svg>
+		<details class="table-view"><summary>Show as a table</summary><table><thead><tr><th>Repo</th><th>First commit</th><th>Commits</th><th>With a Claude trailer</th><th>PRs merged</th></tr></thead><tbody>
+			<tr><td>Lanthorn</td><td>2026-10-08</td><td>67</td><td>58</td><td>2 of 2</td></tr>
+			<tr><td>Atrium</td><td>2026-10-15</td><td>24</td><td>14</td><td>11 of 12</td></tr>
+			<tr><td>Debrief</td><td>2026-10-22</td><td>104</td><td>64</td><td>39 of 40</td></tr>
+			<tr><td>Orbital</td><td>2026-10-24</td><td>145</td><td>95</td><td>40 of 42</td></tr>
+			<tr><td>Traffic Viewer</td><td>2026-10-28</td><td>9</td><td>6</td><td>2 of 4</td></tr>
+			<tr><td>Helm</td><td>2026-11-02</td><td>7</td><td>5</td><td>1 of 2</td></tr>
+			<tr><td>Saga</td><td>2026-11-16</td><td>18</td><td>16</td><td>1 of 2</td></tr>
+			<tr><td>Wharf</td><td>2026-11-20</td><td>9</td><td>7</td><td>1 of 1</td></tr>
+			<tr><td>Coffer</td><td>2026-11-25</td><td>19</td><td>17</td><td>1 of 2</td></tr>
+			<tr><td>Vigil</td><td>2026-12-04</td><td>10</td><td>6</td><td>3 of 3</td></tr>
+			<tr><td>This site</td><td>2026-12-05</td><td>12</td><td>11</td><td>0 of 0</td></tr>
+		</tbody></table></details>
+	</figure>
+			<h3 class="sub-h">When each repo started</h3>
+			<figure class="diagram timeline" style="margin:0"><svg viewBox="0 0 1000 142" role="img" aria-label="When each repository started, from 2026-10-08 to 2026-12-05">
+			<line class="axis" x1="30" x2="970" y1="64" y2="64"/>
+			<g><title>Lanthorn: first commit 2026-10-08</title><line class="tick" x1="30.0" x2="30.0" y1="44" y2="62"/><image href="assets/logos/lanthorn.svg" x="17" y="14" width="26" height="26"/><text class="tl" x="30.0" y="8" text-anchor="middle">Lanthorn</text><circle class="dot" cx="30.0" cy="64" r="4"/></g>
+			<g><title>Atrium: first commit 2026-10-15</title><line class="tick" x1="143.4" x2="143.4" y1="66" y2="88"/><image href="assets/logos/atrium.svg" x="130.4" y="92" width="26" height="26"/><text class="tl" x="143.4" y="134" text-anchor="middle">Atrium</text><circle class="dot" cx="143.4" cy="64" r="4"/></g>
+			<g><title>Debrief: first commit 2026-10-22</title><line class="tick" x1="256.9" x2="256.9" y1="44" y2="62"/><image href="assets/logos/debrief.svg" x="243.89999999999998" y="14" width="26" height="26"/><text class="tl" x="256.9" y="8" text-anchor="middle">Debrief</text><circle class="dot" cx="256.9" cy="64" r="4"/></g>
+			<g><title>Orbital: first commit 2026-10-24</title><line class="tick" x1="289.3" x2="289.3" y1="66" y2="88"/><image href="assets/logos/orbital.svg" x="276.3" y="92" width="26" height="26"/><text class="tl" x="289.3" y="134" text-anchor="middle">Orbital</text><circle class="dot" cx="289.3" cy="64" r="4"/></g>
+			<g><title>Traffic Viewer: first commit 2026-10-28</title><line class="tick" x1="354.1" x2="354.1" y1="44" y2="62"/><image href="assets/logos/traffic.svg" x="341.1" y="14" width="26" height="26"/><text class="tl" x="354.1" y="8" text-anchor="middle">Traffic Viewer</text><circle class="dot" cx="354.1" cy="64" r="4"/></g>
+			<g><title>Helm: first commit 2026-11-02</title><line class="tick" x1="435.2" x2="435.2" y1="66" y2="88"/><image href="assets/logos/helm.svg" x="422.2" y="92" width="26" height="26"/><text class="tl" x="435.2" y="134" text-anchor="middle">Helm</text><circle class="dot" cx="435.2" cy="64" r="4"/></g>
+			<g><title>Saga: first commit 2026-11-16</title><line class="tick" x1="662.1" x2="662.1" y1="44" y2="62"/><image href="assets/logos/saga.svg" x="649.1" y="14" width="26" height="26"/><text class="tl" x="662.1" y="8" text-anchor="middle">Saga</text><circle class="dot" cx="662.1" cy="64" r="4"/></g>
+			<g><title>Wharf: first commit 2026-11-20</title><line class="tick" x1="726.9" x2="726.9" y1="66" y2="88"/><image href="assets/logos/wharf.svg" x="713.9" y="92" width="26" height="26"/><text class="tl" x="726.9" y="134" text-anchor="middle">Wharf</text><circle class="dot" cx="726.9" cy="64" r="4"/></g>
+			<g><title>Coffer: first commit 2026-11-25</title><line class="tick" x1="807.9" x2="807.9" y1="44" y2="62"/><image href="assets/logos/coffer.svg" x="794.9" y="14" width="26" height="26"/><text class="tl" x="807.9" y="8" text-anchor="middle">Coffer</text><circle class="dot" cx="807.9" cy="64" r="4"/></g>
+			<g><title>Vigil: first commit 2026-12-04</title><line class="tick" x1="953.8" x2="953.8" y1="66" y2="88"/><image href="assets/logos/vigil.svg" x="940.8" y="92" width="26" height="26"/><text class="tl" x="953.8" y="134" text-anchor="middle">Vigil</text><circle class="dot" cx="953.8" cy="64" r="4"/></g>
+			<g><title>This site: first commit 2026-12-05</title><line class="tick" x1="970.0" x2="970.0" y1="44" y2="62"/><circle cx="970.0" cy="27" r="6" class="dot"/><text class="tl" x="970.0" y="8" text-anchor="middle">This site</text><circle class="dot" cx="970.0" cy="64" r="4"/></g>
+			<text class="lbl" x="30.0" y="80" text-anchor="middle">Oct</text><text class="lbl" x="419.0" y="80" text-anchor="middle">Nov</text><text class="lbl" x="905.2" y="80" text-anchor="middle">Dec</text>
+		</svg></figure>
+			<p class="muted small-note">Pull requests went from opened to merged in a median of about 59 minutes. That's fast for one reviewer, and part of why some problems below got through.</p>
+		</div>
+	</section>
+
+	<!-- ============ CONVENTIONS ============ -->
+	<section class="band alt" id="conventions">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">What made it work</p>
+				<h2>Decisions made once, written down</h2>
+				<p>The agent is fastest when it doesn't have to choose. Every app uses the same stack, the same secret handling, the same look and the same way to run, and the repos with a <code>CLAUDE.md</code> spell these out for the session. Each app took less steering than the one before.</p>
+			</div>
+			<div class="stack">
+				<div><h3>One stack</h3><p class="stack-logos"><img class="brand-ico" src="assets/logos/brands/svelte.svg" alt=""><img class="brand-ico" src="assets/logos/brands/tailwindcss.svg" alt=""><img class="brand-ico" src="assets/logos/brands/nodedotjs.svg" alt=""><img class="brand-ico" src="assets/logos/brands/sqlite.svg" alt=""><img class="brand-ico" src="assets/logos/brands/docker.svg" alt=""><img class="brand-ico" src="assets/logos/brands/python.svg" alt=""></p><p>SvelteKit, Svelte 5 and Tailwind 4 on Node 24. Helm (Python standard library), Traffic Viewer and Debrief (Postgres and Python workers) are the exceptions.</p></div>
+				<div><h3>No runtime dependencies</h3><p><code>node:sqlite</code>, <code>node:crypto</code>, <code>node:http</code>. ECR signing, X.509 and SMTP are written by hand and tested against <code>openssl</code> and <code>ssh-keygen</code>.</p></div>
+				<div><h3>One way to keep secrets</h3><p>AES-256-GCM under a master key, with the row's id as associated data. Stored credentials are never sent back to the browser.</p></div>
+				<div><h3>One look</h3><p>A shared design system with light and dark themes, a ⌘K palette and layouts that work on a phone. Each app changes only its hue.</p></div>
+				<div><h3>One shape to run</h3><p>The container drops root and keeps everything in one volume. Default ports go up by ten: Lanthorn <code>3030</code>, Saga <code>3040</code>, Orbital <code>3050</code>, Wharf <code>3060</code>, Coffer <code>3070</code>, Vigil <code>3080</code>.</p></div>
+				<div><h3>Same roles everywhere</h3><p>Admin, member and viewer, checked in the request hook and again in every handler. OIDC or proxy headers where the app supports them.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="band" id="guardrails">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Guardrails</p>
+				<h2>Trust the checks, not the agent</h2>
+				<p>The agent is capable and sometimes confidently wrong. These limit what a bad change, or a bad prompt, can do.</p>
+			</div>
+			<div class="sum-cards">
+				<article><h3>A box per session</h3><p>Orbital runs each session in its own container with a GitHub token scoped to the repo. Model and MCP credentials arrive as files only that session can read.</p></article>
+				<article><h3>No path around review</h3><p>Agents push branches and open pull requests. App code reaches <code>main</code> only when I merge it.</p></article>
+				<article><h3>Gates that don't get tired</h3><p>Five security tools look for different things on every change, so a skimmed review isn't the last line.</p></article>
+				<article><h3>Short-lived cloud access</h3><p>Sessions get AWS role keys from IAM Identity Center that expire. My own sign-in never reaches a session.</p></article>
+				<article><h3>Tests as the contract</h3><p>Pure logic, such as Vigil's state machine, is tested directly, and end-to-end tests run against fake servers. The agent must keep them passing.</p></article>
+				<article><h3>Demo data only</h3><p>Screenshots come from seeded demo data, never the live lab. This rule came from a mistake; see below.</p></article>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt" id="wrong">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">What went wrong</p>
+				<h2>The mistakes were mine to catch</h2>
+				<p>None of these were the model being bad at code. They're places where speed got ahead of review.</p>
+			</div>
+			<div class="wrong-list">
+				<div class="item"><i class="sev hi"></i><h3>Screenshots leaked real details</h3><p>READMEs showed internal addresses, real account names and once a generated private key. An audit found them in seven repos. They're replaced with demo-data shots, but the old images stay in git history.</p></div>
+				<div class="item"><i class="sev md"></i><h3>Merges outran fixes</h3><p>Three pull requests merged before their leak fixes landed, so the fixes had to go out as new pull requests. A median of an hour to merge is quick for one reviewer.</p></div>
+				<div class="item"><i class="sev md"></i><h3>Renames don't propagate</h3><p>Renaming pg·modern to Lanthorn took pull requests in six repos, and a few old names still show in screenshots. The agent only fixes what's in the repo it's working on.</p></div>
+				<div class="item"><i class="sev md"></i><h3>Borrowed logos were out of date</h3><p>Icon packs had old or one-colour versions of some vendors' marks. Each had to be checked against the vendor's own artwork.</p></div>
+				<div class="item"><i class="sev lo"></i><h3>Conventions only half written down</h3><p>Five of the ten app repos have a <code>CLAUDE.md</code>. The others rely on the agent reading the code, and needed more steering.</p></div>
+				<div class="item"><i class="sev lo"></i><h3>This site skipped the pull requests</h3><p>It went straight to <code>main</code> with my approval. That's fine for a static site, but it's the one repo outside the process described here.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="band" id="lessons">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Lessons</p>
+				<h2>What I'd tell a team trying this</h2>
+			</div>
+			<ol class="lessons">
+				<li><b>Write the conventions down first.</b> <span>A <code>CLAUDE.md</code> with the stack, the checks to run and the security rules costs an hour and saves steering on every task.</span></li>
+				<li><b>Keep merge rights human.</b> <span>Let agents branch, commit and open pull requests, and make merging a decision someone owns.</span></li>
+				<li><b>Put gates where reviewers get tired.</b> <span>Supply chain, static analysis, secrets and image scans catch what a quick read misses.</span></li>
+				<li><b>Review what ships, not just the diff.</b> <span>Screenshots, docs and logos are outputs too. Most of my mistakes were there, not in the code.</span></li>
+				<li><b>Sandbox the agent like a contractor.</b> <span>Its own container, a scoped token and expiring cloud keys. Assume it will one day run a bad instruction.</span></li>
+			</ol>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>Built and run at home. The apps are open source at <a href="https://github.com/vitafortis">github.com/vitafortis</a>. Pangolin and Arcane logos belong to their projects.</span>
+		<span>December 2026</span>
+	</div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+	<form method="dialog"><button aria-label="Close">×</button></form>
+	<img alt="">
+	<p></p>
+</dialog>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
