@@ -1,0 +1,14 @@
+services:
+  homelab:
+    image: ghcr.io/vitafortis/homelab:latest
+    # To build from this checkout instead: comment out image and use
+    # build: .
+    container_name: homelab
+    restart: unless-stopped
+    ports:
+      - "3090:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
