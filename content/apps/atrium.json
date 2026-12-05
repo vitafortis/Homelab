@@ -1,0 +1,14 @@
+{
+	"slug": "atrium",
+	"name": "Atrium",
+	"hue": 210,
+	"logo": null,
+	"page": false,
+	"repo": null,
+	"docs": null,
+	"when": "In progress",
+	"tagline": "The front door to everything else.",
+	"problem": "Ten apps means ten bookmarks, and no single place to see the whole lab at a glance.",
+	"fix": "A hub with a glowing tile for every service, plus filters. Helm borrowed its tile design.",
+	"poster": { "title": "Coming soon", "text": "hub·modern, the last piece of the set." }
+}

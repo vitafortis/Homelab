@@ -5,7 +5,7 @@ const cap = box.querySelector('p');
 for (const shot of document.querySelectorAll('.shot')) {
 	shot.addEventListener('click', () => {
 		const img = shot.querySelector('img');
-		big.src = img.currentSrc || img.src;
+		big.src = shot.dataset.full || img.currentSrc || img.src;
 		big.alt = img.alt;
 		cap.textContent = img.alt;
 		box.showModal();

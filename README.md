@@ -17,4 +17,10 @@ To preview without Docker: `python3 -m http.server 8000`.
 
 ## Updating
 
-Screenshots come from each app's `docs/screenshots`, converted to WebP at 1600px or less; logos from each app's `docs/logo.svg`. Edit `index.html`, push, and pull the new image.
+The pages are generated, and the output is committed:
+
+- `content/apps/<slug>.json`: each app's story, features, screenshots and gaps (see `content/SCHEMA.md`).
+- `templates/`: the homepage, the architecture page and the shared network diagram.
+- `node scripts/build.mjs` writes `index.html`, `architecture.html` and `apps/<slug>.html`. No dependencies.
+
+Screenshots are 2x renders of demo data, kept at 2400px and 1200px wide (`srcset` picks one). Nothing in them may show an IP address, a real domain, an email address or anything from the real lab. Logos come from each app's `docs/logo.svg`; Pangolin's and Arcane's are their projects' own.

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Homelab · nmkoester</title>
+<meta name="description" content="How a NAS, a server and a tunnel grew into ten self-hosted apps, the problem each one solves, and how they fit together.">
+<meta property="og:title" content="Homelab · nmkoester">
+<meta property="og:description" content="Ten self-hosted apps, one problem at a time: monitoring, secrets, databases, images, servers and coding agents.">
+<meta property="og:image" content="assets/shots/vigil/overview-1200.webp">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{{root}}assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="{{root}}assets/site.css">
+</head>
+<body>
+
+<!-- @header -->
+
+<main id="top">
+	<section class="hero">
+		<div class="wrap">
+			<p class="eyebrow">A homelab, one problem at a time</p>
+			<h1 style="margin-top:16px">Every app here started as an annoyance.</h1>
+			<p class="sub">It began as a NAS, a server and a tunnel. Each time something in the lab got tedious, risky or hard to see, I built a small tool to fix that one thing. There are ten now, all self-hosted, on one stack and one design system.</p>
+			<nav class="roster" aria-label="The apps">
+				<a class="hue" style="--h:292" href="#lanthorn"><img src="assets/logos/lanthorn.svg" alt="">Lanthorn</a>
+				<a class="hue" style="--h:200" href="#debrief"><img src="assets/logos/debrief.svg" alt="">Debrief</a>
+				<a class="hue" style="--h:255" href="#orbital"><img src="assets/logos/orbital.svg" alt="">Orbital</a>
+				<a class="hue" style="--h:48" href="#traffic"><img src="assets/logos/traffic.svg" alt="">Traffic Viewer</a>
+				<a class="hue" style="--h:255" href="#helm"><img src="assets/logos/helm.svg" alt="">Helm</a>
+				<a class="hue" style="--h:292" href="#saga"><img src="assets/logos/saga.svg" alt="">Saga</a>
+				<a class="hue" style="--h:165" href="#wharf"><img src="assets/logos/wharf.svg" alt="">Wharf</a>
+				<a class="hue" style="--h:335" href="#coffer"><img src="assets/logos/coffer.svg" alt="">Coffer</a>
+				<a class="hue" style="--h:75" href="#vigil"><img src="assets/logos/vigil.svg" alt="">Vigil</a>
+				<a class="hue" style="--h:210" href="#atrium"><span class="ph">A</span>Atrium</a>
+			</nav>
+		</div>
+	</section>
+
+	<!-- ============ WHERE IT STARTED ============ -->
+	<section class="band alt" id="start">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Where it started</p>
+				<h2>Two boxes and a tunnel</h2>
+				<p>The hardware is ordinary. The rule I set from the start: nothing on the home network accepts a connection from outside.</p>
+			</div>
+			<div class="start">
+				<article><span class="kind">Storage</span><h3>Unraid NAS</h3><p>Disks, media and every backup. It's also where the monitoring runs, so it can report when the server goes down.</p></article>
+				<article><span class="kind">Compute</span><h3>HP server</h3><p>The Docker host. <img class="brand-ico" src="{{root}}assets/logos/brands/arcane.svg" alt="">Arcane manages its stacks, and Newt connects it to Pangolin. Almost every app lives here.</p></article>
+				<article><span class="kind">Front door</span><h3><img class="brand-ico" src="{{root}}assets/logos/brands/pangolin.svg" alt="">Pangolin Cloud</h3><p>Public addresses, TLS and single sign-on for every resource, reached through an outbound tunnel. The router forwards nothing.</p></article>
+				<article><span class="kind">The rule</span><h3>One container, one volume</h3><p>Each app is a single image with its data in <code>/data</code>, started with <code>docker compose up -d</code>. Rebuilding a box is boring, which is the point.</p></article>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============ JOURNEY ============ -->
+	<section class="band" id="journey">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">The journey</p>
+				<h2>Ten problems, ten tools</h2>
+				<p>In the order I built them. Each one solves a single problem, and each made the next one easier to build.</p>
+			</div>
+
+			<div class="journey">
+<!-- @journey -->
+			</div>
+		</div>
+	</section>
+
+	<!-- ============ NETWORK ============ -->
+	<section class="band alt" id="network">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Network architecture</p>
+				<h2>Nothing comes in uninvited</h2>
+				<p>Every connection that crosses the home network's edge is opened from the inside. Monitoring runs on a different machine from the apps it watches.</p>
+			</div>
+			<!-- @network -->
+			<p style="margin-top:20px"><a href="architecture.html">The full architecture: trust boundaries, sign-in flows and failure modes →</a></p>
+		</div>
+	</section>
+
+	<!-- ============ FOUNDATIONS ============ -->
+	<section class="band" id="foundations">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Foundations</p>
+				<h2>Built the same way, every time</h2>
+				<p>Building each tool got faster because the decisions were already made. Learn one of these apps and you know how the others work.</p>
+			</div>
+			<div class="stack">
+				<div><h3>One stack</h3><p>SvelteKit, Svelte 5 and Tailwind 4 on Node 24. Helm (Python standard library), Traffic Viewer and Debrief (Postgres and Python workers) are the exceptions.</p></div>
+				<div><h3>No runtime dependencies</h3><p><code>node:sqlite</code>, <code>node:crypto</code>, <code>node:http</code>. ECR signing, X.509 and SMTP are written by hand and tested against <code>openssl</code> and <code>ssh-keygen</code>.</p></div>
+				<div><h3>One way to keep secrets</h3><p>AES-256-GCM under a master key, with the row's id as associated data. Stored credentials are never sent back to the browser.</p></div>
+				<div><h3>One look</h3><p>A shared design system with light and dark themes, a ⌘K palette and layouts that work on a phone. Each app changes only its hue.</p></div>
+				<div><h3>One shape to run</h3><p>The container drops root and keeps everything in one volume. Default ports go up by ten: Lanthorn <code>3030</code>, Saga <code>3040</code>, Orbital <code>3050</code>, Wharf <code>3060</code>, Coffer <code>3070</code>, Vigil <code>3080</code>.</p></div>
+				<div><h3>Same roles everywhere</h3><p>Admin, member and viewer, checked in the request hook and again in every handler. OIDC or proxy headers where the app supports them.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============ SECURITY ============ -->
+	<section class="band alt" id="security">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">For security professionals</p>
+				<h2>A lab that behaves like production</h2>
+				<p>The suite uses the controls I'd ask of a vendor: least privilege, short-lived credentials, encryption with associated data, hashed tokens, audit trails and agents that only connect outward. That makes it a decent practice range and a reasonable baseline for a small team.</p>
+			</div>
+			<div class="sec">
+				<article>
+					<h3>Least privilege by default</h3>
+					<ul>
+						<li><b>Lanthorn</b> runs every query in a read-only transaction that is always rolled back. It also generates the SQL for a least-privilege login.</li>
+						<li><b>Helm</b>: each server's own policy limits what the hub may run, so a compromised hub can do no more than the agents allow.</li>
+						<li><b>Orbital</b> gives sessions short-lived AWS role keys from IAM Identity Center. My own sign-in never reaches a session.</li>
+					</ul>
+				</article>
+				<article>
+					<h3>Secrets and PKI</h3>
+					<ul>
+						<li><b>Coffer</b> issues CAs, X.509 certificates and SSH key pairs (Ed25519, ECDSA, RSA) using <code>node:crypto</code> alone, checked against <code>openssl verify</code> and <code>ssh-keygen</code>.</li>
+						<li>Each version of a secret is sealed with its own id as associated data, so ciphertext moved to another row won't decrypt.</li>
+						<li>Every read through the web app, CLI or extension is logged with the person and token.</li>
+					</ul>
+				</article>
+				<article>
+					<h3>Sharing without a trail</h3>
+					<ul>
+						<li><b>Coffer</b> links keep their key in the URL fragment, which browsers never send. Neither the database nor proxy logs can open them.</li>
+						<li><b>Coffer, Wharf and Saga</b> store only token hashes. A one-time claim is one atomic update, and opening one takes a POST, so chat link previews can't use it up.</li>
+						<li><b>Saga</b> can encrypt on the device, so the server and its backups only ever hold ciphertext.</li>
+					</ul>
+				</article>
+				<article>
+					<h3>Exposure and detection</h3>
+					<ul>
+						<li><b>Traffic Viewer</b> alerts on origin country, time of day, IP and volume for everything behind Pangolin.</li>
+						<li><b>Vigil</b> warns before TLS certificates expire and pings a dead man's switch, so I hear about it if the monitor itself dies.</li>
+						<li>Public pages (status pages, share links) show only what they list. Saga rate-limits code guessing per IP.</li>
+					</ul>
+				</article>
+				<article>
+					<h3>AI agents under control</h3>
+					<ul>
+						<li><b>Orbital</b> runs <code>/security-review</code> on a pull request in a throwaway container. Skills install from their own branch, so the PR under review can't rewrite the skill reviewing it.</li>
+						<li>Model credentials and MCP secrets reach a session as files only that session's user can read.</li>
+						<li><b>Debrief</b> keeps audio and transcripts on my hardware. Only the summary request leaves, and only if I turn it on.</li>
+					</ul>
+				</article>
+				<article>
+					<h3>Supply chain and air gaps</h3>
+					<ul>
+						<li><b>Wharf</b> inventories images across registries, searchable by digest, label or source. Downloads are verified blob by blob.</li>
+						<li>The core apps have no runtime npm dependencies, which leaves much less to audit.</li>
+						<li>Multi-arch images that run as non-root</li>
+					</ul>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============ GAPS ============ -->
+	<section class="band" id="gaps">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Gaps and dependencies</p>
+				<h2>What it leans on, and what's next</h2>
+				<p>An honest list as of December 2026. Some gaps are deliberate; most are just next in line.</p>
+			</div>
+			<div class="legend"><span><i class="sev hi"></i>security or availability</span><span><i class="sev md"></i>friction</span><span><i class="sev lo"></i>cosmetic</span></div>
+			<div class="gaps">
+				<div>
+					<h3 style="margin-bottom:10px">Dependencies</h3>
+					<div>
+						<div class="item"><i class="sev hi"></i><h3>Pangolin</h3><p>The front door and SSO for everything public. Vigil and Traffic Viewer read its API, and <b>access logs need Pangolin Cloud or Enterprise</b>. If Pangolin is down, nothing is reachable from outside.</p></div>
+						<div class="item"><i class="sev hi"></i><h3>The Docker socket</h3><p>Orbital starts containers through it, and Wharf and Lanthorn read from it. <b>Socket access is root on that host</b>, so those three always sit behind SSO.</p></div>
+						<div class="item"><i class="sev hi"></i><h3>One master key per app</h3><p>Each app seals its credentials under its own key. Lose the key and those credentials are gone. Store it apart from the volume backups, or anyone holding a backup can read them.</p></div>
+						<div class="item"><i class="sev md"></i><h3>Arcane 3.x</h3><p>Vigil's container and compose-project monitoring and Lanthorn's discovery both use Arcane's agent API.</p></div>
+						<div class="item"><i class="sev md"></i><h3>Node 24</h3><p>The built-in <code>node:sqlite</code> needs Node 24 or later. The images include it; running from source needs it too.</p></div>
+						<div class="item"><i class="sev md"></i><h3>Outside accounts</h3><p>Orbital needs a model provider and GitHub. Debrief's automatic summaries need an Anthropic key. Linear, Slack and Akiflow are optional.</p></div>
+					</div>
+				</div>
+				<div>
+					<h3 style="margin-bottom:10px">Gaps</h3>
+					<div>
+						<div class="item"><i class="sev hi"></i><h3>SSO isn't everywhere</h3><p>Vigil, Orbital, Lanthorn and Debrief support OIDC. <b>Coffer, Wharf, Helm, Saga and Traffic Viewer</b> rely on local logins or Pangolin's SSO in front of them.</p></div>
+						<div class="item"><i class="sev hi"></i><h3>The same key in several places</h3><p>The Pangolin key is stored in Vigil and Traffic Viewer, and the Arcane key in Vigil and Lanthorn. Coffer deliberately never pushes, and <b>nothing pulls from Coffer yet</b>, so rotating a key means updating every copy.</p></div>
+						<div class="item"><i class="sev md"></i><h3>Alerts set up three times</h3><p>Vigil, Lanthorn and Traffic Viewer each keep their own Slack and ntfy settings. Routing the other two through Vigil would put quiet hours and grouping in one place.</p></div>
+						<div class="item"><i class="sev md"></i><h3>Backups are uneven</h3><p>Saga snapshots and Lanthorn's dumps go to the NAS on a schedule. For the rest, I back up the <code>/data</code> volume myself.</p></div>
+						<div class="item"><i class="sev md"></i><h3>Stack outliers</h3><p>Helm, Traffic Viewer and Debrief look like the rest but are built differently, so changes to the shared pieces don't reach them for free.</p></div>
+						<div class="item"><i class="sev lo"></i><h3>Names and hues</h3><p>Helm lives in the <code>server-control</code> repo. Saga and Lanthorn share violet, and Helm borrows Orbital's blue.</p></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</main>
+
+<!-- @footer -->
+</body>
+</html>

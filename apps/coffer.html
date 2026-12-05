@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coffer · homelab</title>
+<meta name="description" content="Coffer: Secrets for a small team.">
+<meta property="og:title" content="Coffer · homelab">
+<meta property="og:description" content="Coffer: Secrets for a small team.">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="../"><span class="dots" aria-hidden="true"><i style="--h:75"></i><i style="--h:165"></i><i style="--h:255"></i><i style="--h:335"></i></span>homelab</a>
+		<nav aria-label="Sections">
+			<a href="../#journey">The journey</a>
+			<a href="../architecture.html">Architecture</a>
+			<a href="../#security">Security</a>
+			<a href="../#gaps">Gaps</a>
+		</nav>
+	</div>
+</header>
+
+<main class="app-page hue" style="--h:335">
+	<section class="app-hero">
+		<div class="wrap">
+			<a class="back" href="../#coffer">← The journey</a>
+			<div class="app-id">
+				<img class="big" src="../assets/logos/coffer.svg" alt="">
+				<div>
+					<p class="eyebrow">08 · November 2026</p>
+					<h1>Coffer</h1>
+					<p class="tagline">Secrets for a small team.</p>
+				</div>
+			</div>
+			<div class="pf wide">
+				<div><span class="k">Problem</span><p>Passwords and keys for the lab lived in notes and chat history. Handing one to someone meant pasting it somewhere it would stay forever.</p></div>
+				<div><span class="k fix">Fix</span><p>Coffer keeps secrets in projects, environments and folders, with version history. One-time links work for people without an account, and the link's key never reaches the server.</p></div>
+			</div>
+			<div class="links"><a href="https://vitafortis.github.io/coffer/">Docs</a><a href="https://github.com/vitafortis/coffer">github.com/vitafortis/coffer</a></div>
+		</div>
+	</section>
+
+	<section class="wrap hero-shot">
+		<button class="shot" type="button" data-full="../assets/shots/coffer/overview.webp"><img src="../assets/shots/coffer/overview-1200.webp" srcset="../assets/shots/coffer/overview-1200.webp 1200w, ../assets/shots/coffer/overview.webp 2400w" sizes="(max-width: 1120px) 100vw, 1088px" width="2400" height="1500" alt="Coffer: a project's production secrets, with folders and masked values" loading="lazy" decoding="async"><span class="cap">A project's secrets</span></button>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">What it is</p>
+				<h2>Secrets for a small team</h2>
+				<p>Coffer stores and shares secrets for a homelab or a small team. It has a web app, a CLI and a browser extension, and every read is logged. It deliberately doesn't push secrets anywhere: no syncing into clouds, CI or Kubernetes. Things that need a secret fetch it with <code>coffer get</code>, or a person copies it.</p>
+			</div>
+			<div class="feat-grid">
+				<article><h3>Projects, environments, folders</h3><p>Each project has its own environments (Development, Staging and Production by default) and folders like <code>/db/replica</code>. <b>Compare</b> lines a folder up across environments, so a key missing from production stands out.</p></article>
+				<article><h3>Types that change the view</h3><p>Text, password, note, key, certificate and key pair. Certificates show their subject, names, fingerprint and expiry; key pairs show their public key.</p></article>
+				<article><h3>Generators</h3><p>Passwords, random keys, UUIDs, key pairs (Ed25519, ECDSA, RSA, with OpenSSH output) and X.509 certificates: self-signed, a CA, or issued by a CA stored in Coffer.</p></article>
+				<article><h3>Certificates to renew</h3><p>The home page lists every certificate that expires within 30 days.</p></article>
+				<article><h3>History</h3><p>The last 30 values of every secret, who set each one, and one-click restore.</p></article>
+				<article><h3>One-time links</h3><p>Share a stored secret or any text for 1 hour to 30 days and 1 to 10 views. After the last view the link is dead and the stored copy is wiped.</p></article>
+				<article><h3>CLI and browser extension</h3><p>A one-file CLI with no packages (<code>coffer get</code>, <code>set</code>, <code>gen</code>, <code>share</code>) and an extension for Chrome, Edge, Brave and Arc, both signed in with API tokens.</p></article>
+				<article><h3>Activity</h3><p>Every read, change, share and sign-in, with who did it and through which token.</p></article>
+				<article><h3>Find and copy fast</h3><p><b>⌘K</b> finds any secret, <b>⇧↵</b> copies it, and copied values clear from the clipboard after 30 seconds.</p></article>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap">
+			<div class="lede"><p class="eyebrow">Screens</p><h2>A closer look</h2><p>Demo data throughout. Click any screen to see it full size.</p></div>
+			<div class="screens with-phone">
+				<div class="desk">
+					<figure><button class="shot" type="button" data-full="../assets/shots/coffer/projects.webp"><img src="../assets/shots/coffer/projects-1200.webp" srcset="../assets/shots/coffer/projects-1200.webp 1200w, ../assets/shots/coffer/projects.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Coffer: projects and the certificates due for renewal" loading="lazy" decoding="async"><span class="cap">Projects and renewals</span></button><figcaption>Coffer: projects and the certificates due for renewal</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/coffer/certificates.webp"><img src="../assets/shots/coffer/certificates-1200.webp" srcset="../assets/shots/coffer/certificates-1200.webp 1200w, ../assets/shots/coffer/certificates.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Coffer: a folder of TLS certificates and the lab's root CA" loading="lazy" decoding="async"><span class="cap">Certificates and a CA</span></button><figcaption>Coffer: a folder of TLS certificates and the lab's root CA</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/coffer/history.webp"><img src="../assets/shots/coffer/history-1200.webp" srcset="../assets/shots/coffer/history-1200.webp 1200w, ../assets/shots/coffer/history.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Coffer: every version of a password, with restore buttons" loading="lazy" decoding="async"><span class="cap">Version history</span></button><figcaption>Coffer: every version of a password, with restore buttons</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/coffer/share.webp"><img src="../assets/shots/coffer/share-1200.webp" srcset="../assets/shots/coffer/share-1200.webp 1200w, ../assets/shots/coffer/share.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Coffer: an opened one-time link, now used up" loading="lazy" decoding="async"><span class="cap">An opened one-time link</span></button><figcaption>Coffer: an opened one-time link, now used up</figcaption></figure>
+				</div>
+				<div class="phones"><figure><button class="shot tall" type="button" data-full="../assets/shots/coffer/phone.webp"><img src="../assets/shots/coffer/phone-600.webp" srcset="../assets/shots/coffer/phone-600.webp 600w, ../assets/shots/coffer/phone.webp 780w" sizes="300px" width="780" height="1688" alt="Coffer on a phone" loading="lazy" decoding="async"><span class="cap">On a phone</span></button><figcaption>Coffer on a phone</figcaption></figure></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">How it fits</p>
+				<h2>What it talks to</h2>
+				<ul class="conn">
+					<li><b>Nothing outward</b><span>Coffer never pushes secrets to other systems</span></li>
+					<li><b>Coffer CLI</b><span>scripts and people fetch secrets with a token</span></li>
+					<li><b>Browser extension</b><span>find and copy secrets from any tab</span></li>
+					<li><b>Your reverse proxy</b><span>only the one-time link paths need to be public</span></li>
+				</ul>
+				<p class="muted small-note"><a href="../architecture.html">See it on the network diagram →</a></p>
+			</div>
+			<div>
+				<p class="eyebrow">Security</p>
+				<h2>How it keeps things safe</h2>
+				<ul class="ticks">
+					<li>Values are encrypted with AES-256-GCM under a master key, with <code>secret:&lt;id&gt;:&lt;version&gt;</code> as associated data, so ciphertext moved to another row won't decrypt.</li>
+					<li>Lists never decrypt: a secret's row holds only metadata, and every value read is logged.</li>
+					<li>One-time links are <code>/s/&lt;id&gt;#&lt;key&gt;</code>. The key stays in the fragment, which browsers never send, so neither the database nor the master key nor proxy logs can open a link.</li>
+					<li>Opening a link is a POST, so chat apps' link previews can't use it up. The last view wipes the ciphertext in the same update.</li>
+					<li>API tokens are stored only as hashes, can be read-only and expiring, work only on <code>/api/v1</code>, and can't make more tokens.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">Run it</p>
+				<h2>One container</h2>
+				<dl class="facts">
+					<div><dt>Port</dt><dd><code>3070</code></dd></div>
+					<div><dt>Image</dt><dd><code>ghcr.io/vitafortis/coffer</code></dd></div>
+					<div><dt>Source</dt><dd><a href="https://github.com/vitafortis/coffer">github.com/vitafortis/coffer</a></dd></div>
+				</dl>
+				<p class="run-notes">Keep it on the LAN, a VPN or behind your proxy's sign-in. To send links to people outside, expose only the one-time link paths. <b>Back up the master key</b> somewhere other than the database backups.</p>
+			</div>
+			<div>
+				<p class="eyebrow">Gaps</p>
+				<h2>What it doesn't do yet</h2>
+				<ul class="ticks gaps-list">
+					<li>No single sign-on yet: people sign in with local accounts, so it leans on the proxy's SSO in front of it.</li>
+					<li>Lose the master key and the secrets can't be read; anyone holding both the key and a database backup can read them.</li>
+					<li>By design it doesn't sync secrets into other apps, so the Pangolin and Arcane keys stored in Vigil, Lanthorn and the Traffic Viewer are still separate copies.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<nav class="pager wrap" aria-label="Other apps">
+		<a class="hue" style="--h:165" href="wharf.html"><span>← Previous</span><img class="" src="../assets/logos/wharf.svg" alt=""><b>Wharf</b></a>
+		<a class="hue next" style="--h:75" href="vigil.html"><span>Next →</span><img class="" src="../assets/logos/vigil.svg" alt=""><b>Vigil</b></a>
+	</nav>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>Built and run at home. The apps are open source at <a href="https://github.com/vitafortis">github.com/vitafortis</a>. Pangolin and Arcane logos belong to their projects.</span>
+		<span>December 2026</span>
+	</div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+	<form method="dialog"><button aria-label="Close">×</button></form>
+	<img alt="">
+	<p></p>
+</dialog>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbital · homelab</title>
+<meta name="description" content="Orbital: Claude Code sessions on my own hardware.">
+<meta property="og:title" content="Orbital · homelab">
+<meta property="og:description" content="Orbital: Claude Code sessions on my own hardware.">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="../"><span class="dots" aria-hidden="true"><i style="--h:75"></i><i style="--h:165"></i><i style="--h:255"></i><i style="--h:335"></i></span>homelab</a>
+		<nav aria-label="Sections">
+			<a href="../#journey">The journey</a>
+			<a href="../architecture.html">Architecture</a>
+			<a href="../#security">Security</a>
+			<a href="../#gaps">Gaps</a>
+		</nav>
+	</div>
+</header>
+
+<main class="app-page hue" style="--h:255">
+	<section class="app-hero">
+		<div class="wrap">
+			<a class="back" href="../#orbital">← The journey</a>
+			<div class="app-id">
+				<img class="big" src="../assets/logos/orbital.svg" alt="">
+				<div>
+					<p class="eyebrow">03 · October 2026</p>
+					<h1>Orbital</h1>
+					<p class="tagline">Claude Code sessions on my own hardware.</p>
+				</div>
+			</div>
+			<div class="pf wide">
+				<div><span class="k">Problem</span><p>I wanted Claude Code working on my repos while I was away from my desk. I didn't want to leave a laptop open, and I didn't want to give an agent my whole machine.</p></div>
+				<div><span class="k fix">Fix</span><p>Each session runs in its own container on the server, with a terminal in the browser and a reading view built for a phone. Stopping a session removes the container and keeps the repo and the conversation, so it can pick up where it left off.</p></div>
+			</div>
+			<div class="links"><a href="https://github.com/vitafortis/Orbital">github.com/vitafortis/Orbital</a></div>
+		</div>
+	</section>
+
+	<section class="wrap hero-shot">
+		<button class="shot" type="button" data-full="../assets/shots/orbital/overview.webp"><img src="../assets/shots/orbital/overview-1200.webp" srcset="../assets/shots/orbital/overview-1200.webp 1200w, ../assets/shots/orbital/overview.webp 2400w" sizes="(max-width: 1120px) 100vw, 1088px" width="2400" height="1500" alt="Orbital's sessions overview, each card showing the agent's state, last exchange, tasks and screen" loading="lazy" decoding="async"><span class="cap">Every session at a glance</span></button>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">What it is</p>
+				<h2>Claude Code sessions on my own hardware</h2>
+				<p>Orbital starts Claude Code, Codex CLI or Gemini CLI in a fresh container per session, cloned from the repo you pick. You watch and steer it from any browser: a live overview of every session, a full terminal, and a phone-friendly view of the conversation. Linear issues and pull request reviews can start sessions on their own. It's for one person or a small team that wants coding agents running on hardware they control.</p>
+			</div>
+			<div class="feat-grid">
+				<article><h3>One container per session</h3><p>Each session gets its own container named after the repo. Repos, home folders and conversations live in a volume, so containers are disposable.</p></article>
+				<article><h3>Terminals in the browser</h3><p>A full terminal over a WebSocket, with Claude inside tmux so closing the tab doesn't stop it. A <b>Shell</b> tab opens a second terminal in the same container.</p></article>
+				<article><h3>Live overview</h3><p>Every session shows whether the agent is working, needs you, or is idle, with its last prompt and reply, task list, git changes and the end of its screen.</p></article>
+				<article><h3>Stop, resume, relaunch</h3><p>Stopping removes the container and keeps everything else. Starting again picks up the newest conversation, or any earlier one.</p></article>
+				<article><h3>Linear automations</h3><p>Label an issue and a session starts on Linear's branch name for it. Orbital moves the issue to In Progress, comments with a link, and comments again with the pull request.</p></article>
+				<article><h3>Skill sessions</h3><p>Start a session from <code>/code-review</code>, <code>/security-review</code> or your own skills, on a pull request's branch. <b>Review a PR</b> takes two clicks.</p></article>
+				<article><h3>Any model provider</h3><p>A Claude subscription, an API key, Amazon Bedrock, Google Vertex AI, Microsoft Foundry or an LLM gateway. OpenAI and Google models run through Codex CLI and Gemini CLI.</p></article>
+				<article><h3>Profiles per repo</h3><p>Patterns like <code>acme/*</code> pick the account, model and permission mode, so work repos go to one provider and side projects to another.</p></article>
+				<article><h3>AWS through IAM Identity Center</h3><p>Sign Orbital in to AWS SSO once. Sessions get only the roles you give them, as short-lived keys that Orbital renews while they run.</p></article>
+				<article><h3>Remote Control</h3><p>Sessions on a Claude subscription also show up at claude.ai/code and in the Claude app, under the session's name.</p></article>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap">
+			<div class="lede"><p class="eyebrow">Screens</p><h2>A closer look</h2><p>Demo data throughout. Click any screen to see it full size.</p></div>
+			<div class="screens with-phone">
+				<div class="desk">
+					<figure><button class="shot" type="button" data-full="../assets/shots/orbital/session.webp"><img src="../assets/shots/orbital/session-1200.webp" srcset="../assets/shots/orbital/session-1200.webp 1200w, ../assets/shots/orbital/session.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="A Claude Code session's terminal with its summary, tasks, git branch and conversations" loading="lazy" decoding="async"><span class="cap">A session's terminal and panel</span></button><figcaption>A Claude Code session's terminal with its summary, tasks, git branch and conversations</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/orbital/automations.webp"><img src="../assets/shots/orbital/automations-1200.webp" srcset="../assets/shots/orbital/automations-1200.webp 1200w, ../assets/shots/orbital/automations.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Linear automation rules and the issues they picked up" loading="lazy" decoding="async"><span class="cap">Linear rules</span></button><figcaption>Linear automation rules and the issues they picked up</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/orbital/accounts-add.webp"><img src="../assets/shots/orbital/accounts-add-1200.webp" srcset="../assets/shots/orbital/accounts-add-1200.webp 1200w, ../assets/shots/orbital/accounts-add.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Adding a model account: Anthropic, Bedrock, Vertex AI, Foundry, a gateway, ChatGPT and OpenAI" loading="lazy" decoding="async"><span class="cap">Every model provider in one list</span></button><figcaption>Adding a model account: Anthropic, Bedrock, Vertex AI, Foundry, a gateway, ChatGPT and OpenAI</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/orbital/session-codex.webp"><img src="../assets/shots/orbital/session-codex-1200.webp" srcset="../assets/shots/orbital/session-codex-1200.webp 1200w, ../assets/shots/orbital/session-codex.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="A Codex CLI session in the browser terminal" loading="lazy" decoding="async"><span class="cap">Codex CLI in the same kind of container</span></button><figcaption>A Codex CLI session in the browser terminal</figcaption></figure>
+				</div>
+				<div class="phones"><figure><button class="shot tall" type="button" data-full="../assets/shots/orbital/phone-session.webp"><img src="../assets/shots/orbital/phone-session-600.webp" srcset="../assets/shots/orbital/phone-session-600.webp 600w, ../assets/shots/orbital/phone-session.webp 1170w" sizes="300px" width="1170" height="2532" alt="A session's conversation on a phone, with a key bar for Esc, Tab and arrows" loading="lazy" decoding="async"><span class="cap">A session on a phone</span></button><figcaption>A session's conversation on a phone, with a key bar for Esc, Tab and arrows</figcaption></figure><figure><button class="shot tall" type="button" data-full="../assets/shots/orbital/phone-overview.webp"><img src="../assets/shots/orbital/phone-overview-600.webp" srcset="../assets/shots/orbital/phone-overview-600.webp 600w, ../assets/shots/orbital/phone-overview.webp 1170w" sizes="300px" width="1170" height="2532" alt="The sessions overview on a phone" loading="lazy" decoding="async"><span class="cap">The overview on a phone</span></button><figcaption>The sessions overview on a phone</figcaption></figure></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">How it fits</p>
+				<h2>What it talks to</h2>
+				<ul class="conn">
+					<li><b>Docker socket</b><span>create, start and stop one container per session</span></li>
+					<li><b>GitHub</b><span>list repos, clone, push branches and open pull requests</span></li>
+					<li><b>Linear</b><span>poll for labelled issues every minute and comment on them</span></li>
+					<li><b>AWS IAM Identity Center</b><span>turn one SSO sign-in into short-lived role keys for sessions</span></li>
+					<li><b>Model providers</b><span>Anthropic, Bedrock, Vertex AI, Foundry, OpenAI or Google, per account</span></li>
+					<li><b>Notion (optional)</b><span>each person's own Notion, reached through Notion's hosted MCP server</span></li>
+				</ul>
+				<p class="muted small-note"><a href="../architecture.html">See it on the network diagram →</a></p>
+			</div>
+			<div>
+				<p class="eyebrow">Security</p>
+				<h2>How it keeps things safe</h2>
+				<ul class="ticks">
+					<li>Sessions get short-lived AWS role keys as files. The SSO token that could reach every role stays in Orbital.</li>
+					<li>Tokens and keys are sealed with AES-256-GCM and never sent back to the browser.</li>
+					<li>Library skills install from their own branch at each start, so a pull request under review can't change the skill reviewing it.</li>
+					<li>MCP secrets reach a session as a file only that session's user can read.</li>
+					<li>Admin, member and viewer roles. Watching someone else's session attaches tmux read-only.</li>
+					<li>Idle sessions can stop after N hours, and stopped ones can be deleted after N days with their clone and conversations.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">Run it</p>
+				<h2>One container</h2>
+				<dl class="facts">
+					<div><dt>Port</dt><dd><code>3050</code></dd></div>
+					<div><dt>Image</dt><dd><code>ghcr.io/vitafortis/orbital</code></dd></div>
+					<div><dt>Source</dt><dd><a href="https://github.com/vitafortis/Orbital">github.com/vitafortis/Orbital</a></dd></div>
+				</dl>
+				<p class="run-notes">Needs Docker Engine 26 or newer and the real Docker socket. Whoever can sign in can run code on the Docker host, so keep it on the LAN or behind sign-in.</p>
+			</div>
+			<div>
+				<p class="eyebrow">Gaps</p>
+				<h2>What it doesn't do yet</h2>
+				<ul class="ticks gaps-list">
+					<li>It needs the Docker socket, which is root on that host.</li>
+					<li>Summaries, the conversation list, skills and Remote Control are Claude Code features. Codex and Gemini sessions get the terminal and live state only.</li>
+					<li>Remote Control needs a full claude.ai login. Tokens, API keys and cloud providers can't use it.</li>
+					<li>Linear is polled every minute rather than pushed, so a labelled issue can take up to a minute to start.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<nav class="pager wrap" aria-label="Other apps">
+		<a class="hue" style="--h:200" href="debrief.html"><span>← Previous</span><img class="" src="../assets/logos/debrief.svg" alt=""><b>Debrief</b></a>
+		<a class="hue next" style="--h:48" href="traffic.html"><span>Next →</span><img class="" src="../assets/logos/traffic.svg" alt=""><b>Pangolin Traffic Viewer</b></a>
+	</nav>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>Built and run at home. The apps are open source at <a href="https://github.com/vitafortis">github.com/vitafortis</a>. Pangolin and Arcane logos belong to their projects.</span>
+		<span>December 2026</span>
+	</div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+	<form method="dialog"><button aria-label="Close">×</button></form>
+	<img alt="">
+	<p></p>
+</dialog>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

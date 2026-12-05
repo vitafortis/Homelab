@@ -1,0 +1,53 @@
+{
+  "slug": "lanthorn",
+  "name": "Lanthorn",
+  "hue": 292,
+  "logo": "lanthorn.svg",
+  "repo": "https://github.com/vitafortis/lanthorn",
+  "docs": null,
+  "when": "October 2026",
+  "tagline": "A database console for the homelab.",
+  "problem": "Every app I ran kept a database inside a container: Postgres in one, a SQLite file in another, credentials spread across a dozen <code>.env</code> files. Looking inside one meant exec-ing into a container and hoping I didn't break anything.",
+  "fix": "Lanthorn finds the databases itself, in Docker, <code>.env</code>, compose and Terraform files, and Arcane projects. It keeps their credentials encrypted and opens every one of them read-only.",
+  "summary": "Lanthorn is one console for Postgres, MySQL, MariaDB and the SQLite files behind apps like Jellyfin, the *arrs, Vaultwarden and Home Assistant. It imports what it discovers in one click, then lets you browse tables, run queries, read plans and watch server health. Writes are opt-in per connection or unlocked for a few minutes at a time, and every query lands in an audit log. It's built for a homelab where many apps each bring their own database and nobody wants to remember where they all are.",
+  "features": [
+    { "title": "Discovery", "text": "Finds database containers on your Docker hosts, connection strings in app containers, credentials in <code>.env</code>, <code>compose.yaml</code> and Terraform files, and every project Arcane manages. Import them in one click." },
+    { "title": "Read-only by default", "text": "Every query runs in a <code>READ ONLY</code> transaction that is always rolled back. Writes need a read/write connection or a temporary unlock, and destructive statements still ask first." },
+    { "title": "Four engines", "text": "Postgres, MySQL and MariaDB over the network, and SQLite files found in scan folders and container mounts, opened read-only." },
+    { "title": "Query and EXPLAIN", "text": "A SQL editor with schema-aware autocomplete, per-connection history and CSV or JSON export. On Postgres, a visual plan tree that highlights the slowest node and misestimated row counts." },
+    { "title": "Browse and edit", "text": "Filter, sort and page tables, inspect JSON cells, and see columns, indexes, constraints and triggers. With write access, edits are staged and shown as the exact SQL before they apply in one transaction." },
+    { "title": "Health checks and alerts", "text": "Unused and duplicate indexes, bloat, wraparound, long transactions and connection use, each with a suggested fix. Background alerts go to Slack, Discord, ntfy, email and more." },
+    { "title": "Schema history", "text": "Snapshot a schema before an app upgrade, then diff any two snapshots, the live schema or another connection, with a draft migration." },
+    { "title": "Backups", "text": "Scheduled <code>pg_dump</code> and <code>mariadb-dump</code> runs to a folder, NFS or SMB share, SFTP or S3-compatible storage, with retention and restores from the UI." }
+  ],
+  "shots": [
+    { "file": "overview", "alt": "Lanthorn's overview: four database connections with their engine, mode and latency", "caption": "Every connection at a glance", "phone": false },
+    { "file": "query", "alt": "The SQL editor running a query, with results below and a read-only transaction badge", "caption": "Queries run read-only and roll back", "phone": false },
+    { "file": "discover-arcane", "alt": "Databases discovered through Arcane, grouped by compose project", "caption": "Discovered through Arcane", "phone": false },
+    { "file": "discover", "alt": "Database containers found on the Docker host, with reachability and found passwords", "caption": "Discovered in Docker", "phone": false },
+    { "file": "table", "alt": "A table's rows with a JSON cell open in the side panel", "caption": "Browsing a table", "phone": false },
+    { "file": "structure", "alt": "A table's columns, types, defaults and indexes", "caption": "Table structure", "phone": false },
+    { "file": "overview-light", "alt": "The overview in the light theme", "caption": "Light theme", "phone": false }
+  ],
+  "connects": [
+    { "to": "Postgres, MySQL and MariaDB", "why": "the databases you browse and query" },
+    { "to": "Docker hosts", "why": "find database containers and connection strings, and read SQLite files in containers" },
+    { "to": "Arcane API", "why": "find databases in the compose projects Arcane manages" },
+    { "to": "Backup destinations", "why": "scheduled dumps to a folder, NFS/SMB, SFTP or S3" },
+    { "to": "Notification services", "why": "alerts for unreachable databases, long queries, growth and replication lag" },
+    { "to": "Your OIDC provider", "why": "single sign-on, if you set it up" }
+  ],
+  "security": [
+    "Read-only mode is enforced in layers: a read-only session, every request inside <code>BEGIN TRANSACTION READ ONLY … ROLLBACK</code>, one statement per call, and transaction-control statements refused before they reach the server.",
+    "Connection passwords are sealed with AES-256-GCM, bound to their connection id. Discovered secrets never reach the browser.",
+    "<code>DROP</code>, <code>TRUNCATE</code>, and <code>DELETE</code> or <code>UPDATE</code> without a <code>WHERE</code> must be confirmed, and the server enforces it, not just the UI.",
+    "Viewers are forced read-only on the server, and connections they weren't given don't exist as far as they can tell. Every query and change is in the audit log.",
+    "Status API tokens are hashed at rest and only work on the read-only status endpoints."
+  ],
+  "run": { "port": 3030, "image": "ghcr.io/vitafortis/lanthorn", "notes": "One container and one volume. Back up the master key, or set it yourself; without it, stored passwords can't be recovered." },
+  "limits": [
+    "Discovery reaches Docker through its socket, which is root on that host. Keep Lanthorn behind sign-in.",
+    "Some features are Postgres-only, such as the visual EXPLAIN tree and vacuum statistics. MySQL and MariaDB get the server's own plan output.",
+    "Superuser connections are still read-only in Lanthorn, but a dedicated read-only role is the stronger guarantee. Lanthorn generates the SQL for one."
+  ]
+}

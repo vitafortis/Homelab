@@ -1,0 +1,52 @@
+{
+  "slug": "saga",
+  "name": "Saga",
+  "hue": 292,
+  "logo": "saga.svg",
+  "repo": "https://github.com/vitafortis/saga",
+  "docs": null,
+  "when": "November 2026",
+  "tagline": "Paste and file sharing between my own devices.",
+  "problem": "Moving a snippet, a screenshot or a config file from one of my devices to another meant emailing it to myself.",
+  "fix": "Every paste or file gets a short numeric code. On the other device I type the code, scan the QR code or follow the link.",
+  "summary": "Saga is a self-hosted paste and file drop for moving things between your own devices. Pastes and files expire on a schedule you pick, can open only once, and can be encrypted on your device before they leave it. Collections go further: a named set of dotfiles and keys that sets up a new machine with one command.",
+  "features": [
+    { "title": "Pastes", "text": "Plain text with line numbers, wrapping, copy, a raw view and download." },
+    { "title": "Files", "text": "Drag and drop, paste a screenshot from the clipboard, or browse, several at once with progress. Images, video and audio preview in the page, and uploads stream to disk." },
+    { "title": "Expiry and open-once", "text": "10 minutes to 30 days, or never. Delete-after-first-open items take a deliberate click to open, so chat link previews can't use them up." },
+    { "title": "Collections", "text": "Config files, dotfiles and keys, each with a target path and mode. <code>sagacp --install &lt;code&gt;</code> lays them down on a new machine and keeps the files it replaces." },
+    { "title": "Encryption on your device", "text": "Tick <b>Encrypt</b> and the item is encrypted with a password before upload. The format is what <code>openssl enc</code> writes, so you never need Saga to get a file back." },
+    { "title": "NAS backups", "text": "Scheduled snapshots of the database and every file, plus <b>Save to NAS</b> for any item or collection as plain files." },
+    { "title": "Google Drive", "text": "Send an item or collection to Drive through rclone, in the same layout as the NAS copies." },
+    { "title": "sagacp and API keys", "text": "Share and fetch from a terminal through <code>/api/v1</code>, which always takes a key, so it works behind SSO." },
+    { "title": "Recent", "text": "Everything you've shared, with search, text and file filters, thumbnails and view counts." }
+  ],
+  "shots": [
+    { "file": "overview", "alt": "Saga: sharing a compose file as a paste, with expiry and encryption options", "caption": "Share something", "phone": false },
+    { "file": "collection", "alt": "Saga: a 'New laptop' collection of dotfiles with their target paths and an install command", "caption": "A collection for a new machine", "phone": false },
+    { "file": "paste", "alt": "Saga: a shared compose file with line numbers", "caption": "A paste", "phone": false },
+    { "file": "recent", "alt": "Saga: recent pastes and files, some open-once or encrypted", "caption": "Recent, in the light theme", "phone": false },
+    { "file": "phone", "alt": "Saga showing a paste on a phone", "caption": "On a phone", "phone": true }
+  ],
+  "connects": [
+    { "to": "NAS share", "why": "scheduled snapshots and saved copies of items and collections" },
+    { "to": "Google Drive (rclone)", "why": "optional copies of items and collections" },
+    { "to": "Your SSO", "why": "the site sits behind it; only <code>/api/v1/*</code> bypasses it, with an API key" }
+  ],
+  "security": [
+    "Encrypted items are encrypted on the device with AES-256-CBC and PBKDF2-SHA256 (600,000 iterations). The password never reaches Saga, so the server and its backups hold only ciphertext.",
+    "Lookups of codes that don't exist are rate-limited per IP (30 per 10 minutes), which makes guessing codes impractical.",
+    "Opening a delete-after-first-open item takes a POST, so link previews can't burn it.",
+    "<code>/api/v1</code> always requires an API key, even behind SSO. Only that path should bypass the proxy's sign-in."
+  ],
+  "run": {
+    "port": 3040,
+    "image": "ghcr.io/vitafortis/saga",
+    "notes": "Put it behind your SSO and leave <code>SAGA_PASSWORD</code> empty, or set a password of its own. Set <code>SAGA_BACKUP_DIR</code> to a NAS mount to turn on snapshots."
+  },
+  "limits": [
+    "Anyone who can reach Saga and has a code can open that item, so codes should be treated like the links they are.",
+    "Lose an encryption password and the item is gone; nobody, including Saga, can recover it.",
+    "Behind SSO with no password of its own, everyone the IdP lets through can share, see the index and delete."
+  ]
+}

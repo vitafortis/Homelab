@@ -1,0 +1,50 @@
+{
+  "slug": "traffic",
+  "name": "Pangolin Traffic Viewer",
+  "hue": 48,
+  "logo": "traffic.svg",
+  "repo": "https://github.com/vitafortis/Pangolin-traffic-viewer",
+  "docs": null,
+  "when": "October 2026",
+  "tagline": "Who is knocking, and from where.",
+  "problem": "Once services were public through Pangolin, I had no feel for who was actually reaching them: which countries, what hours, and whether one address was hammering a login page.",
+  "fix": "It pulls Pangolin's traffic logs, geolocates them and draws them as arcs on a 3D globe. Alert rules fire on location, time, address and volume.",
+  "summary": "Pangolin Traffic Viewer reads the request, access and connection logs from Pangolin Cloud or a self-hosted Integration API and keeps them in a local SQLite database. The globe shows arcs from each origin to the site it reached, countries shaded by traffic and a live timeline. You can search, filter and group the traffic, and rules tell you when something unusual reaches the lab. It's for anyone who publishes services through Pangolin and wants to see what that exposure looks like.",
+  "features": [
+    { "title": "A live globe", "text": "Arcs from origin to site, countries shaded by traffic, origin dots, an optional density heatmap and live pulses, in light and dark themes." },
+    { "title": "Search, filter and group", "text": "Narrow by time range, verdict, log type, site, resource or origin, or search by host, path, user or agent. The globe, timeline and table all follow, and a side table groups by country or other fields." },
+    { "title": "Everything Pangolin logs", "text": "Request logs with allow or deny and the reason, plus access logs (sign-in attempts) and private-resource connection logs where the Pangolin plan provides them." },
+    { "title": "Alert rules", "text": "Combine location (only from, never from, or the first visit from a new country), a weekly time window in any time zone, verdict, resources, sites, address ranges and text matches, with a count over N minutes." },
+    { "title": "Rule preview", "text": "The rule editor shows how many events from the last 24 hours each rule would have matched before you save it." },
+    { "title": "Where alerts go", "text": "Alerts always show in the app, and webhooks can post them as JSON, Slack or Discord messages." },
+    { "title": "City-level origins", "text": "Pangolin gives a country per request. Add the DB-IP City Lite or GeoLite2 database and origins are placed by city, with lookups done locally." },
+    { "title": "Resilient polling", "text": "Each connection polls every 60 seconds by default, re-reads a two-minute overlap and removes duplicates, so short outages don't lose events. Endpoints a plan doesn't offer are switched off for that connection." }
+  ],
+  "shots": [
+    { "file": "overview", "alt": "The traffic globe in the dark theme, with arcs to two sites, totals and traffic grouped by origin country", "caption": "Traffic globe", "phone": false },
+    { "file": "filtered", "alt": "The globe filtered to traffic from one country", "caption": "Filtered to one country", "phone": false },
+    { "file": "alerts", "alt": "Alert rules for watched countries, repeated denials and after-hours access, with the alerts they fired", "caption": "Alerts", "phone": false },
+    { "file": "overview-light", "alt": "The traffic globe in the light theme", "caption": "Light theme", "phone": false },
+    { "file": "phone", "alt": "The traffic globe on a phone", "caption": "Phone", "phone": true }
+  ],
+  "connects": [
+    { "to": "Pangolin Integration API", "why": "request, access and connection logs, plus the sites and resources they map to" },
+    { "to": "DB-IP or MaxMind city database", "why": "optional, downloaded once and queried locally to place origins by city" },
+    { "to": "Webhooks, Slack, Discord", "why": "optional delivery for fired alerts" }
+  ],
+  "security": [
+    "The Pangolin API key is stored encrypted with AES-256-GCM, using a key derived from <code>APP_SECRET</code>.",
+    "Read-only access is enough: the API key needs read access to logs, sites and resources, nothing more.",
+    "Geolocation runs against a local database, so visitor addresses are never sent to a lookup service.",
+    "Events stay in a local SQLite file for a set number of days (30 by default) and are then deleted.",
+    "The container runs as a non-root user and has a health check."
+  ],
+  "run": { "port": 8787, "image": "ghcr.io/vitafortis/pangolin-traffic-viewer", "notes": "One container and one <code>/data</code> volume. <code>APP_SECRET</code> is required. Set <code>APP_PASSWORD</code> whenever anyone else can reach the port." },
+  "limits": [
+    "Sign-in is one shared password, so it should sit behind Pangolin's SSO.",
+    "Access and connection logs need Pangolin Cloud or Enterprise; other plans give request logs only.",
+    "Sites have no location in Pangolin, so each one is placed on the globe by hand.",
+    "It's built with npm and React rather than the suite's SvelteKit stack.",
+    "Email and PagerDuty alerts, and streaming to a SIEM, are on the roadmap but not built yet."
+  ]
+}

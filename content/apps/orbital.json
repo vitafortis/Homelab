@@ -1,0 +1,57 @@
+{
+	"slug": "orbital",
+	"name": "Orbital",
+	"hue": 255,
+	"logo": "orbital.svg",
+	"repo": "https://github.com/vitafortis/Orbital",
+	"docs": null,
+	"when": "October 2026",
+	"tagline": "Claude Code sessions on my own hardware.",
+	"problem": "I wanted Claude Code working on my repos while I was away from my desk. I didn't want to leave a laptop open, and I didn't want to give an agent my whole machine.",
+	"fix": "Each session runs in its own container on the server, with a terminal in the browser and a reading view built for a phone. Stopping a session removes the container and keeps the repo and the conversation, so it can pick up where it left off.",
+	"summary": "Orbital starts Claude Code, Codex CLI or Gemini CLI in a fresh container per session, cloned from the repo you pick. You watch and steer it from any browser: a live overview of every session, a full terminal, and a phone-friendly view of the conversation. Linear issues and pull request reviews can start sessions on their own. It's for one person or a small team that wants coding agents running on hardware they control.",
+	"features": [
+		{ "title": "One container per session", "text": "Each session gets its own container named after the repo. Repos, home folders and conversations live in a volume, so containers are disposable." },
+		{ "title": "Terminals in the browser", "text": "A full terminal over a WebSocket, with Claude inside tmux so closing the tab doesn't stop it. A <b>Shell</b> tab opens a second terminal in the same container." },
+		{ "title": "Live overview", "text": "Every session shows whether the agent is working, needs you, or is idle, with its last prompt and reply, task list, git changes and the end of its screen." },
+		{ "title": "Stop, resume, relaunch", "text": "Stopping removes the container and keeps everything else. Starting again picks up the newest conversation, or any earlier one." },
+		{ "title": "Linear automations", "text": "Label an issue and a session starts on Linear's branch name for it. Orbital moves the issue to In Progress, comments with a link, and comments again with the pull request." },
+		{ "title": "Skill sessions", "text": "Start a session from <code>/code-review</code>, <code>/security-review</code> or your own skills, on a pull request's branch. <b>Review a PR</b> takes two clicks." },
+		{ "title": "Any model provider", "text": "A Claude subscription, an API key, Amazon Bedrock, Google Vertex AI, Microsoft Foundry or an LLM gateway. OpenAI and Google models run through Codex CLI and Gemini CLI." },
+		{ "title": "Profiles per repo", "text": "Patterns like <code>acme/*</code> pick the account, model and permission mode, so work repos go to one provider and side projects to another." },
+		{ "title": "AWS through IAM Identity Center", "text": "Sign Orbital in to AWS SSO once. Sessions get only the roles you give them, as short-lived keys that Orbital renews while they run." },
+		{ "title": "Remote Control", "text": "Sessions on a Claude subscription also show up at claude.ai/code and in the Claude app, under the session's name." }
+	],
+	"shots": [
+		{ "file": "overview", "alt": "Orbital's sessions overview, each card showing the agent's state, last exchange, tasks and screen", "caption": "Every session at a glance", "phone": false },
+		{ "file": "session", "alt": "A Claude Code session's terminal with its summary, tasks, git branch and conversations", "caption": "A session's terminal and panel", "phone": false },
+		{ "file": "automations", "alt": "Linear automation rules and the issues they picked up", "caption": "Linear rules", "phone": false },
+		{ "file": "accounts-add", "alt": "Adding a model account: Anthropic, Bedrock, Vertex AI, Foundry, a gateway, ChatGPT and OpenAI", "caption": "Every model provider in one list", "phone": false },
+		{ "file": "session-codex", "alt": "A Codex CLI session in the browser terminal", "caption": "Codex CLI in the same kind of container", "phone": false },
+		{ "file": "phone-session", "alt": "A session's conversation on a phone, with a key bar for Esc, Tab and arrows", "caption": "A session on a phone", "phone": true },
+		{ "file": "phone-overview", "alt": "The sessions overview on a phone", "caption": "The overview on a phone", "phone": true }
+	],
+	"connects": [
+		{ "to": "Docker socket", "why": "create, start and stop one container per session" },
+		{ "to": "GitHub", "why": "list repos, clone, push branches and open pull requests" },
+		{ "to": "Linear", "why": "poll for labelled issues every minute and comment on them" },
+		{ "to": "AWS IAM Identity Center", "why": "turn one SSO sign-in into short-lived role keys for sessions" },
+		{ "to": "Model providers", "why": "Anthropic, Bedrock, Vertex AI, Foundry, OpenAI or Google, per account" },
+		{ "to": "Notion (optional)", "why": "each person's own Notion, reached through Notion's hosted MCP server" }
+	],
+	"security": [
+		"Sessions get short-lived AWS role keys as files. The SSO token that could reach every role stays in Orbital.",
+		"Tokens and keys are sealed with AES-256-GCM and never sent back to the browser.",
+		"Library skills install from their own branch at each start, so a pull request under review can't change the skill reviewing it.",
+		"MCP secrets reach a session as a file only that session's user can read.",
+		"Admin, member and viewer roles. Watching someone else's session attaches tmux read-only.",
+		"Idle sessions can stop after N hours, and stopped ones can be deleted after N days with their clone and conversations."
+	],
+	"run": { "port": 3050, "image": "ghcr.io/vitafortis/orbital", "notes": "Needs Docker Engine 26 or newer and the real Docker socket. Whoever can sign in can run code on the Docker host, so keep it on the LAN or behind sign-in." },
+	"limits": [
+		"It needs the Docker socket, which is root on that host.",
+		"Summaries, the conversation list, skills and Remote Control are Claude Code features. Codex and Gemini sessions get the terminal and live state only.",
+		"Remote Control needs a full claude.ai login. Tokens, API keys and cloud providers can't use it.",
+		"Linear is polled every minute rather than pushed, so a labelled issue can take up to a minute to start."
+	]
+}

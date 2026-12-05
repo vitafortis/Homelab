@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Architecture · homelab</title>
+<meta name="description" content="How the homelab is wired: Pangolin Cloud at the edge, AWS IAM Identity Center for cloud access, and two machines at home with no inbound ports.">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<!-- @header -->
+
+<main>
+	<section class="hero compact">
+		<div class="wrap">
+			<p class="eyebrow">Architecture</p>
+			<h1 style="margin-top:14px">Three trust zones, no open doors.</h1>
+			<p class="sub">Pangolin Cloud is the front door, AWS IAM Identity Center hands out cloud access, and two machines at home do the work. Every connection that crosses into the house is opened from the inside.</p>
+		</div>
+	</section>
+
+	<section class="band alt" id="network">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">The network</p>
+				<h2>Who talks to whom</h2>
+				<p>Numbered lines are the only paths across a boundary. Arrows point the way the connection is opened.</p>
+			</div>
+			<!-- @network -->
+		</div>
+	</section>
+
+	<section class="band" id="zones">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Trust zones</p>
+				<h2>What lives where, and what crosses</h2>
+			</div>
+			<div class="zones">
+				<article class="hue" style="--h:30">
+					<p class="eyebrow">Edge</p>
+					<h3><img class="brand-ico" src="assets/logos/brands/pangolin.svg" alt="">Pangolin Cloud</h3>
+					<p>Holds the public addresses, TLS certificates and the sign-in policy for every resource. Nothing reaches an app until Pangolin's single sign-on lets it through.</p>
+					<dl class="facts">
+						<div><dt>Holds</dt><dd>Resources, sites, access rules, request and access logs</dd></div>
+						<div><dt>Crosses in</dt><dd>Requests that passed sign-in, down the Newt tunnel the HP server opened</dd></div>
+						<div><dt>Script access</dt><dd>Only <code>/api/v1/*</code> paths bypass SSO, and those always take an app's own API key</dd></div>
+					</dl>
+				</article>
+				<article class="hue" style="--h:45">
+					<p class="eyebrow">Cloud identity</p>
+					<h3>AWS IAM Identity Center</h3>
+					<p>Orbital signs in once. Each coding session then gets only the roles it was given, as short-lived keys in the standard AWS files, renewed while it runs.</p>
+					<dl class="facts">
+						<div><dt>Holds</dt><dd>Accounts, permission sets, my sign-in</dd></div>
+						<div><dt>Crosses in</dt><dd>Nothing. Orbital fetches role keys outbound.</dd></div>
+						<div><dt>Never leaves</dt><dd>The SSO sign-in itself stays in Orbital and never reaches a session</dd></div>
+					</dl>
+				</article>
+				<article class="hue" style="--h:165">
+					<p class="eyebrow">Home</p>
+					<h3>HP server and Unraid NAS</h3>
+					<p>The HP server runs the apps under <img class="brand-ico" src="assets/logos/brands/arcane.svg" alt="">Arcane. The NAS stores everything and runs Vigil, so monitoring survives the server going down. Neither accepts a connection from outside.</p>
+					<dl class="facts">
+						<div><dt>Holds</dt><dd>App data in <code>/data</code> volumes, each app's master key, backups</dd></div>
+						<div><dt>Crosses out</dt><dd>Newt, model and API calls, alerts, Helm and backup traffic between the two boxes</dd></div>
+						<div><dt>Router</dt><dd>No port forwards</dd></div>
+					</dl>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt" id="signin">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Sign-in</p>
+				<h2>Four ways in, each for one kind of visitor</h2>
+			</div>
+			<div class="flows">
+				<article><h3>People, from anywhere</h3><p>Pangolin's single sign-on in front of each resource. Apps that also speak OIDC (Vigil, Orbital, Lanthorn, Debrief) can use the same identity provider, so roles follow the person.</p></article>
+				<article><h3>Scripts and CLIs</h3><p>Hashed, scoped API tokens on <code>/api/v1</code>: <code>coffer get</code>, <code>sagacp</code>, the Debrief recorder. Only those paths skip the proxy's sign-in.</p></article>
+				<article><h3>Agents</h3><p>Helm agents enrol with a one-hour token, swap it for a per-server key and only dial out. Each server's policy limits what the hub may ask of it.</p></article>
+				<article><h3>Coding sessions</h3><p>Orbital gives each session a GitHub token, short-lived AWS role keys and its MCP secrets as files only that session's user can read.</p></article>
+			</div>
+		</div>
+	</section>
+
+	<section class="band" id="failures">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Failure modes</p>
+				<h2>When something breaks, who tells me</h2>
+				<p>Monitoring sits on a different box from the apps, with a dead man's switch in case it dies too.</p>
+			</div>
+			<div class="table">
+				<table>
+					<thead><tr><th>If this fails</th><th>What stops</th><th>How I hear about it</th></tr></thead>
+					<tbody>
+						<tr><td class="who">HP server</td><td>Every app except Vigil</td><td>Vigil on the NAS: one alert for the host, with every container listed under it</td></tr>
+						<tr><td class="who">Arcane</td><td>Container management, Lanthorn discovery</td><td>Vigil: one alert for Arcane, with every container listed under it</td></tr>
+						<tr><td class="who">Newt tunnel or Pangolin</td><td>Access from outside; the lab still works at home</td><td>Vigil: the site goes down, and the resources behind it are grouped under it</td></tr>
+						<tr><td class="who">Unraid NAS</td><td>Vigil, backups</td><td>The heartbeat service notices Vigil's minute-by-minute pings stopped</td></tr>
+						<tr><td class="who">Home internet</td><td>Everything from outside, all outbound calls</td><td>The heartbeat service again: no pings arrive</td></tr>
+						<tr><td class="who">AWS sign-in expires</td><td>New role keys for Orbital sessions</td><td>Orbital puts "renew AWS sign-in" on my to-do list</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section>
+</main>
+
+<!-- @footer -->
+</body>
+</html>

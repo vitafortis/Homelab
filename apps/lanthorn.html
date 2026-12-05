@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lanthorn · homelab</title>
+<meta name="description" content="Lanthorn: A database console for the homelab.">
+<meta property="og:title" content="Lanthorn · homelab">
+<meta property="og:description" content="Lanthorn: A database console for the homelab.">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="../"><span class="dots" aria-hidden="true"><i style="--h:75"></i><i style="--h:165"></i><i style="--h:255"></i><i style="--h:335"></i></span>homelab</a>
+		<nav aria-label="Sections">
+			<a href="../#journey">The journey</a>
+			<a href="../architecture.html">Architecture</a>
+			<a href="../#security">Security</a>
+			<a href="../#gaps">Gaps</a>
+		</nav>
+	</div>
+</header>
+
+<main class="app-page hue" style="--h:292">
+	<section class="app-hero">
+		<div class="wrap">
+			<a class="back" href="../#lanthorn">← The journey</a>
+			<div class="app-id">
+				<img class="big" src="../assets/logos/lanthorn.svg" alt="">
+				<div>
+					<p class="eyebrow">01 · October 2026</p>
+					<h1>Lanthorn</h1>
+					<p class="tagline">A database console for the homelab.</p>
+				</div>
+			</div>
+			<div class="pf wide">
+				<div><span class="k">Problem</span><p>Every app I ran kept a database inside a container: Postgres in one, a SQLite file in another, credentials spread across a dozen <code>.env</code> files. Looking inside one meant exec-ing into a container and hoping I didn't break anything.</p></div>
+				<div><span class="k fix">Fix</span><p>Lanthorn finds the databases itself, in Docker, <code>.env</code>, compose and Terraform files, and Arcane projects. It keeps their credentials encrypted and opens every one of them read-only.</p></div>
+			</div>
+			<div class="links"><a href="https://github.com/vitafortis/lanthorn">github.com/vitafortis/lanthorn</a></div>
+		</div>
+	</section>
+
+	<section class="wrap hero-shot">
+		<button class="shot" type="button" data-full="../assets/shots/lanthorn/overview.webp"><img src="../assets/shots/lanthorn/overview-1200.webp" srcset="../assets/shots/lanthorn/overview-1200.webp 1200w, ../assets/shots/lanthorn/overview.webp 2400w" sizes="(max-width: 1120px) 100vw, 1088px" width="2400" height="1500" alt="Lanthorn's overview: four database connections with their engine, mode and latency" loading="lazy" decoding="async"><span class="cap">Every connection at a glance</span></button>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">What it is</p>
+				<h2>A database console for the homelab</h2>
+				<p>Lanthorn is one console for Postgres, MySQL, MariaDB and the SQLite files behind apps like Jellyfin, the *arrs, Vaultwarden and Home Assistant. It imports what it discovers in one click, then lets you browse tables, run queries, read plans and watch server health. Writes are opt-in per connection or unlocked for a few minutes at a time, and every query lands in an audit log. It's built for a homelab where many apps each bring their own database and nobody wants to remember where they all are.</p>
+			</div>
+			<div class="feat-grid">
+				<article><h3>Discovery</h3><p>Finds database containers on your Docker hosts, connection strings in app containers, credentials in <code>.env</code>, <code>compose.yaml</code> and Terraform files, and every project Arcane manages. Import them in one click.</p></article>
+				<article><h3>Read-only by default</h3><p>Every query runs in a <code>READ ONLY</code> transaction that is always rolled back. Writes need a read/write connection or a temporary unlock, and destructive statements still ask first.</p></article>
+				<article><h3>Four engines</h3><p>Postgres, MySQL and MariaDB over the network, and SQLite files found in scan folders and container mounts, opened read-only.</p></article>
+				<article><h3>Query and EXPLAIN</h3><p>A SQL editor with schema-aware autocomplete, per-connection history and CSV or JSON export. On Postgres, a visual plan tree that highlights the slowest node and misestimated row counts.</p></article>
+				<article><h3>Browse and edit</h3><p>Filter, sort and page tables, inspect JSON cells, and see columns, indexes, constraints and triggers. With write access, edits are staged and shown as the exact SQL before they apply in one transaction.</p></article>
+				<article><h3>Health checks and alerts</h3><p>Unused and duplicate indexes, bloat, wraparound, long transactions and connection use, each with a suggested fix. Background alerts go to Slack, Discord, ntfy, email and more.</p></article>
+				<article><h3>Schema history</h3><p>Snapshot a schema before an app upgrade, then diff any two snapshots, the live schema or another connection, with a draft migration.</p></article>
+				<article><h3>Backups</h3><p>Scheduled <code>pg_dump</code> and <code>mariadb-dump</code> runs to a folder, NFS or SMB share, SFTP or S3-compatible storage, with retention and restores from the UI.</p></article>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap">
+			<div class="lede"><p class="eyebrow">Screens</p><h2>A closer look</h2><p>Demo data throughout. Click any screen to see it full size.</p></div>
+			<div class="screens">
+				<div class="desk">
+					<figure><button class="shot" type="button" data-full="../assets/shots/lanthorn/query.webp"><img src="../assets/shots/lanthorn/query-1200.webp" srcset="../assets/shots/lanthorn/query-1200.webp 1200w, ../assets/shots/lanthorn/query.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="The SQL editor running a query, with results below and a read-only transaction badge" loading="lazy" decoding="async"><span class="cap">Queries run read-only and roll back</span></button><figcaption>The SQL editor running a query, with results below and a read-only transaction badge</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/lanthorn/discover-arcane.webp"><img src="../assets/shots/lanthorn/discover-arcane-1200.webp" srcset="../assets/shots/lanthorn/discover-arcane-1200.webp 1200w, ../assets/shots/lanthorn/discover-arcane.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Databases discovered through Arcane, grouped by compose project" loading="lazy" decoding="async"><span class="cap">Discovered through Arcane</span></button><figcaption>Databases discovered through Arcane, grouped by compose project</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/lanthorn/discover.webp"><img src="../assets/shots/lanthorn/discover-1200.webp" srcset="../assets/shots/lanthorn/discover-1200.webp 1200w, ../assets/shots/lanthorn/discover.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Database containers found on the Docker host, with reachability and found passwords" loading="lazy" decoding="async"><span class="cap">Discovered in Docker</span></button><figcaption>Database containers found on the Docker host, with reachability and found passwords</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/lanthorn/table.webp"><img src="../assets/shots/lanthorn/table-1200.webp" srcset="../assets/shots/lanthorn/table-1200.webp 1200w, ../assets/shots/lanthorn/table.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="A table's rows with a JSON cell open in the side panel" loading="lazy" decoding="async"><span class="cap">Browsing a table</span></button><figcaption>A table's rows with a JSON cell open in the side panel</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/lanthorn/structure.webp"><img src="../assets/shots/lanthorn/structure-1200.webp" srcset="../assets/shots/lanthorn/structure-1200.webp 1200w, ../assets/shots/lanthorn/structure.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="A table's columns, types, defaults and indexes" loading="lazy" decoding="async"><span class="cap">Table structure</span></button><figcaption>A table's columns, types, defaults and indexes</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/lanthorn/overview-light.webp"><img src="../assets/shots/lanthorn/overview-light-1200.webp" srcset="../assets/shots/lanthorn/overview-light-1200.webp 1200w, ../assets/shots/lanthorn/overview-light.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="The overview in the light theme" loading="lazy" decoding="async"><span class="cap">Light theme</span></button><figcaption>The overview in the light theme</figcaption></figure>
+				</div>
+				
+			</div>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">How it fits</p>
+				<h2>What it talks to</h2>
+				<ul class="conn">
+					<li><b>Postgres, MySQL and MariaDB</b><span>the databases you browse and query</span></li>
+					<li><b>Docker hosts</b><span>find database containers and connection strings, and read SQLite files in containers</span></li>
+					<li><b><img class="brand-ico" src="../assets/logos/brands/arcane.svg" alt="">Arcane API</b><span>find databases in the compose projects Arcane manages</span></li>
+					<li><b>Backup destinations</b><span>scheduled dumps to a folder, NFS/SMB, SFTP or S3</span></li>
+					<li><b>Notification services</b><span>alerts for unreachable databases, long queries, growth and replication lag</span></li>
+					<li><b>Your OIDC provider</b><span>single sign-on, if you set it up</span></li>
+				</ul>
+				<p class="muted small-note"><a href="../architecture.html">See it on the network diagram →</a></p>
+			</div>
+			<div>
+				<p class="eyebrow">Security</p>
+				<h2>How it keeps things safe</h2>
+				<ul class="ticks">
+					<li>Read-only mode is enforced in layers: a read-only session, every request inside <code>BEGIN TRANSACTION READ ONLY … ROLLBACK</code>, one statement per call, and transaction-control statements refused before they reach the server.</li>
+					<li>Connection passwords are sealed with AES-256-GCM, bound to their connection id. Discovered secrets never reach the browser.</li>
+					<li><code>DROP</code>, <code>TRUNCATE</code>, and <code>DELETE</code> or <code>UPDATE</code> without a <code>WHERE</code> must be confirmed, and the server enforces it, not just the UI.</li>
+					<li>Viewers are forced read-only on the server, and connections they weren't given don't exist as far as they can tell. Every query and change is in the audit log.</li>
+					<li>Status API tokens are hashed at rest and only work on the read-only status endpoints.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">Run it</p>
+				<h2>One container</h2>
+				<dl class="facts">
+					<div><dt>Port</dt><dd><code>3030</code></dd></div>
+					<div><dt>Image</dt><dd><code>ghcr.io/vitafortis/lanthorn</code></dd></div>
+					<div><dt>Source</dt><dd><a href="https://github.com/vitafortis/lanthorn">github.com/vitafortis/lanthorn</a></dd></div>
+				</dl>
+				<p class="run-notes">One container and one volume. Back up the master key, or set it yourself; without it, stored passwords can't be recovered.</p>
+			</div>
+			<div>
+				<p class="eyebrow">Gaps</p>
+				<h2>What it doesn't do yet</h2>
+				<ul class="ticks gaps-list">
+					<li>Discovery reaches Docker through its socket, which is root on that host. Keep Lanthorn behind sign-in.</li>
+					<li>Some features are Postgres-only, such as the visual EXPLAIN tree and vacuum statistics. MySQL and MariaDB get the server's own plan output.</li>
+					<li>Superuser connections are still read-only in Lanthorn, but a dedicated read-only role is the stronger guarantee. Lanthorn generates the SQL for one.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<nav class="pager wrap" aria-label="Other apps">
+		<span></span>
+		<a class="hue next" style="--h:200" href="debrief.html"><span>Next →</span><img class="" src="../assets/logos/debrief.svg" alt=""><b>Debrief</b></a>
+	</nav>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>Built and run at home. The apps are open source at <a href="https://github.com/vitafortis">github.com/vitafortis</a>. Pangolin and Arcane logos belong to their projects.</span>
+		<span>December 2026</span>
+	</div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+	<form method="dialog"><button aria-label="Close">×</button></form>
+	<img alt="">
+	<p></p>
+</dialog>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

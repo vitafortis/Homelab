@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Helm · homelab</title>
+<meta name="description" content="Helm: A light control plane for the servers.">
+<meta property="og:title" content="Helm · homelab">
+<meta property="og:description" content="Helm: A light control plane for the servers.">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="../"><span class="dots" aria-hidden="true"><i style="--h:75"></i><i style="--h:165"></i><i style="--h:255"></i><i style="--h:335"></i></span>homelab</a>
+		<nav aria-label="Sections">
+			<a href="../#journey">The journey</a>
+			<a href="../architecture.html">Architecture</a>
+			<a href="../#security">Security</a>
+			<a href="../#gaps">Gaps</a>
+		</nav>
+	</div>
+</header>
+
+<main class="app-page hue" style="--h:255">
+	<section class="app-hero">
+		<div class="wrap">
+			<a class="back" href="../#helm">← The journey</a>
+			<div class="app-id">
+				<img class="big" src="../assets/logos/helm.svg" alt="">
+				<div>
+					<p class="eyebrow">05 · November 2026</p>
+					<h1>Helm</h1>
+					<p class="tagline">A light control plane for the servers.</p>
+				</div>
+			</div>
+			<div class="pf wide">
+				<div><span class="k">Problem</span><p>Small chores like restarting a service, checking a disk or tailing a log meant SSH from whatever device I had nearby. The commands I ran were gone afterwards.</p></div>
+				<div><span class="k fix">Fix</span><p>Saved scripts become one-click actions across servers, next to services, file editing, a console and a full history of every run. Agents dial out to the hub, so no server opens a port.</p></div>
+			</div>
+			<div class="links"><a href="https://github.com/vitafortis/server-control">github.com/vitafortis/server-control</a></div>
+		</div>
+	</section>
+
+	<section class="wrap hero-shot">
+		<button class="shot" type="button" data-full="../assets/shots/helm/overview.webp"><img src="../assets/shots/helm/overview-1200.webp" srcset="../assets/shots/helm/overview-1200.webp 1200w, ../assets/shots/helm/overview.webp 2400w" sizes="(max-width: 1120px) 100vw, 1088px" width="2400" height="1500" alt="Helm's Actions page: saved scripts as tiles grouped into Backups, Diagnostics and Docker" loading="lazy" decoding="async"><span class="cap">Actions</span></button>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">What it is</p>
+				<h2>A light control plane for the servers</h2>
+				<p>Helm is OliveTin plus the useful 10% of Webmin, with a friendlier UI. A hub holds the logins, the action library, the server list and the history. A small agent on each server runs scripts, manages services and edits files, and it connects outward to the hub over HTTPS. It's Python standard library and static files, with no dependencies and no build step.</p>
+			</div>
+			<div class="feat-grid">
+				<article><h3>Actions as tiles</h3><p>Saved bash, sh or python3 scripts shown as one-click tiles. Run one on a server, several, or every server with a tag, with output streaming live in one tab per server.</p></article>
+				<article><h3>Parameters and guard rails</h3><p>Actions can take parameters, ask for confirmation, be marked destructive, or be limited to certain tags. Parameter values reach scripts as environment variables, never pasted into the script text.</p></article>
+				<article><h3>Script editor</h3><p>A full-page editor with highlighting. <b>Check</b> runs <code>bash -n</code>, Python parsing and <code>shellcheck</code> when it's installed, and <b>Test run</b> tries the unsaved script on the selected server.</p></article>
+				<article><h3>Pretty output</h3><p>Output from <code>df</code>, <code>free</code>, <code>uptime</code>, <code>top</code> and column tools like <code>ps</code> or <code>ss</code> shows as meters, cards and tables, with the raw terminal view one click away. Scripts can print <code>::metric</code> lines to draw their own gauges.</p></article>
+				<article><h3>Services</h3><p>systemd units on the selected server: start, stop, restart, reload, enable or disable, with status and logs. Pins are kept per server.</p></article>
+				<article><h3>Safe file edits</h3><p>Browse and edit files inside each server's allowed folders. A save is refused if the file changed since you opened it, the previous version goes to the agent's own backup folder, and the diff lands in History.</p></article>
+				<article><h3>Servers</h3><p>Every machine as a tile glowing by status, with live CPU, memory and disk. <b>Add server</b> gives a one-time install command that's valid for an hour.</p></article>
+				<article><h3>History</h3><p>Every run and file edit, with where it ran, who started it, how long it took and the full output.</p></article>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap">
+			<div class="lede"><p class="eyebrow">Screens</p><h2>A closer look</h2><p>Demo data throughout. Click any screen to see it full size.</p></div>
+			<div class="screens with-phone">
+				<div class="desk">
+					<figure><button class="shot" type="button" data-full="../assets/shots/helm/servers.webp"><img src="../assets/shots/helm/servers-1200.webp" srcset="../assets/shots/helm/servers-1200.webp 1200w, ../assets/shots/helm/servers.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Helm's Servers page: two servers, atlas and vault, online with CPU, memory and disk" loading="lazy" decoding="async"><span class="cap">Servers</span></button><figcaption>Helm's Servers page: two servers, atlas and vault, online with CPU, memory and disk</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/helm/output.webp"><img src="../assets/shots/helm/output-1200.webp" srcset="../assets/shots/helm/output-1200.webp 1200w, ../assets/shots/helm/output.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="The Disk usage action's output in the Pretty view, one bar per mount" loading="lazy" decoding="async"><span class="cap">Pretty output</span></button><figcaption>The Disk usage action's output in the Pretty view, one bar per mount</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/helm/editor.webp"><img src="../assets/shots/helm/editor-1200.webp" srcset="../assets/shots/helm/editor-1200.webp 1200w, ../assets/shots/helm/editor.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="The script editor for an Update a stack action, with its parameters" loading="lazy" decoding="async"><span class="cap">Script editor</span></button><figcaption>The script editor for an Update a stack action, with its parameters</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/helm/history.webp"><img src="../assets/shots/helm/history-1200.webp" srcset="../assets/shots/helm/history-1200.webp 1200w, ../assets/shots/helm/history.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="History: every run with its server, duration and result" loading="lazy" decoding="async"><span class="cap">History</span></button><figcaption>History: every run with its server, duration and result</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/helm/servers-light.webp"><img src="../assets/shots/helm/servers-light-1200.webp" srcset="../assets/shots/helm/servers-light-1200.webp 1200w, ../assets/shots/helm/servers-light.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="The Servers page in the light theme" loading="lazy" decoding="async"><span class="cap">Light theme</span></button><figcaption>The Servers page in the light theme</figcaption></figure>
+				</div>
+				<div class="phones"><figure><button class="shot tall" type="button" data-full="../assets/shots/helm/phone.webp"><img src="../assets/shots/helm/phone-600.webp" srcset="../assets/shots/helm/phone-600.webp 600w, ../assets/shots/helm/phone.webp 780w" sizes="300px" width="780" height="1688" alt="Helm's Actions page on a phone" loading="lazy" decoding="async"><span class="cap">Phone</span></button><figcaption>Helm's Actions page on a phone</figcaption></figure></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">How it fits</p>
+				<h2>What it talks to</h2>
+				<ul class="conn">
+					<li><b>helm-agent on each server</b><span>agents long-poll the hub over HTTPS for jobs and push back output</span></li>
+					<li><b>systemd and journald</b><span>service control and logs on each server, through the agent</span></li>
+					<li><b><img class="brand-ico" src="../assets/logos/brands/pangolin.svg" alt="">Pangolin</b><span>the browser reaches the hub through Pangolin's sign-in; agents can enroll through it too</span></li>
+				</ul>
+				<p class="muted small-note"><a href="../architecture.html">See it on the network diagram →</a></p>
+			</div>
+			<div>
+				<p class="eyebrow">Security</p>
+				<h2>How it keeps things safe</h2>
+				<ul class="ticks">
+					<li>Each server's own policy decides what the hub may do there: scripts, services, file reads, file writes, the folders it can see and a job timeout. The hub can't override it, so a compromised hub can only do what every agent allows.</li>
+					<li>Agents only make outbound requests. Managed servers need no open ports and work behind NAT.</li>
+					<li>Agent keys are stored hashed on the hub. Enrollment tokens are single-use and expire after an hour.</li>
+					<li>Agents use plain http only to private or LAN addresses unless you allow otherwise.</li>
+					<li>Logins use PBKDF2 hashes, per-IP rate limiting, <code>HttpOnly; SameSite=Strict</code> cookies, a required <code>X-Helm</code> header on every state-changing request and a strict CSP.</li>
+					<li>The hub refuses to listen on a non-loopback address without a login, unless you explicitly allow it.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">Run it</p>
+				<h2>One container</h2>
+				<dl class="facts">
+					<div><dt>Port</dt><dd><code>8780</code></dd></div>
+					
+					<div><dt>Source</dt><dd><a href="https://github.com/vitafortis/server-control">github.com/vitafortis/server-control</a></dd></div>
+				</dl>
+				<p class="run-notes">Helm installs as a systemd service rather than a container: <code>deploy/install.sh</code> puts the hub in <code>/opt/helm</code> with its config and data in <code>/etc/helm</code>. Servers join with a one-time <code>curl … | sudo bash</code> command from <b>Add server</b>.</p>
+			</div>
+			<div>
+				<p class="eyebrow">Gaps</p>
+				<h2>What it doesn't do yet</h2>
+				<ul class="ticks gaps-list">
+					<li>Access to the hub is as powerful as root SSH on every managed server, so it needs a login, HTTPS and SSO in front of it.</li>
+					<li>Sign-in is a local password per user. There's no OIDC.</li>
+					<li>It's built differently from the rest of the suite (Python, static files), so shared UI changes have to be ported by hand.</li>
+					<li>The Pretty view splits <code>docker ps</code> on single spaces, so a status like "Up 6 days (healthy)" spills into the next columns.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<nav class="pager wrap" aria-label="Other apps">
+		<a class="hue" style="--h:48" href="traffic.html"><span>← Previous</span><img class="" src="../assets/logos/traffic.svg" alt=""><b>Pangolin Traffic Viewer</b></a>
+		<a class="hue next" style="--h:292" href="saga.html"><span>Next →</span><img class="" src="../assets/logos/saga.svg" alt=""><b>Saga</b></a>
+	</nav>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>Built and run at home. The apps are open source at <a href="https://github.com/vitafortis">github.com/vitafortis</a>. Pangolin and Arcane logos belong to their projects.</span>
+		<span>December 2026</span>
+	</div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+	<form method="dialog"><button aria-label="Close">×</button></form>
+	<img alt="">
+	<p></p>
+</dialog>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

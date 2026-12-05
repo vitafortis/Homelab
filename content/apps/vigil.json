@@ -1,0 +1,49 @@
+{
+	"slug": "vigil",
+	"name": "Vigil",
+	"hue": 75,
+	"logo": "vigil.svg",
+	"repo": "https://github.com/vitafortis/Vigil",
+	"docs": null,
+	"when": "December 2026",
+	"tagline": "Uptime monitoring that finds what to watch.",
+	"problem": "With all of this running, I needed to know when something broke before someone told me. Uptime Kuma meant adding every container by hand, and one dead server sent twenty alerts.",
+	"fix": "Vigil reads Pangolin and Arcane, monitors every site, resource, container and compose project, and knows what depends on what. An outage arrives as one alert that names the root cause.",
+	"summary": "Vigil is a self-hosted uptime monitor for a lab that already runs Pangolin and Arcane. Connect them once and it creates a monitor for every site, resource, Docker host, container and compose project, and keeps that list current as things come and go. It runs on a different machine from what it watches, so it can still send the alert when that machine goes dark.",
+	"features": [
+		{ "title": "Discovers what to watch", "text": "Pangolin sites and resources, Arcane environments, containers and compose projects each become a monitor. Containers are keyed by name, so a recreated container keeps its history." },
+		{ "title": "One alert per outage", "text": "Monitors know what they depend on. When a host or tunnel goes down, you get one message naming it, with everything it took down listed underneath." },
+		{ "title": "Compose projects", "text": "A project rolls up its containers. Some down and some up shows as <b>Partial</b>, with the containers that are down named in the alert." },
+		{ "title": "Checks of your own", "text": "HTTP with status, keyword and JSON checks, TCP, ping and DNS, plus TLS certificate expiry warnings." },
+		{ "title": "12 notification services", "text": "Slack, Discord, Teams, email, ntfy, Gotify, Telegram, Pushover, Matrix, Twilio, Apprise and webhooks, with rules that route by tag, kind or name." },
+		{ "title": "Maintenance windows", "text": "One-off, daily or weekly windows. Checks keep running, alerts wait." },
+		{ "title": "Public status pages", "text": "Show the family what's down. A page lists only the services you pick, without addresses or internal messages." },
+		{ "title": "A dead man's switch", "text": "Vigil pings a heartbeat URL every minute, so you also hear about it when Vigil itself stops." }
+	],
+	"shots": [
+		{ "file": "overview", "alt": "Vigil: every monitor, with compose projects grouping their containers", "caption": "Monitors", "phone": false },
+		{ "file": "project", "alt": "Vigil: a compose project that is partly down", "caption": "A compose project", "phone": false },
+		{ "file": "monitor", "alt": "Vigil: a container's history and what it affects", "caption": "A monitor's history", "phone": false },
+		{ "file": "connections", "alt": "Vigil: the Pangolin and Arcane connections", "caption": "Connections", "phone": false },
+		{ "file": "status-page", "alt": "Vigil: a public status page", "caption": "Status page", "phone": false },
+		{ "file": "channel", "alt": "Vigil: adding a notification channel", "caption": "Notifications", "phone": false },
+		{ "file": "phone", "alt": "Vigil on a phone", "caption": "Phone", "phone": true }
+	],
+	"connects": [
+		{ "to": "Pangolin API", "why": "sites, resources and their health, and each resource's public address" },
+		{ "to": "Arcane API", "why": "Docker hosts, containers and compose projects" },
+		{ "to": "Notification services", "why": "alerts and recoveries, outbound only" },
+		{ "to": "A heartbeat service", "why": "a ping every minute, so a dead Vigil is noticed" }
+	],
+	"security": [
+		"API keys and channel secrets are sealed with AES-256-GCM, with the connection or channel id as associated data, and never sent back to the browser.",
+		"Admin, member and viewer roles, enforced in the request hook and again in each handler.",
+		"Sign in with a local account, any OIDC provider, or your reverse proxy's headers.",
+		"Status pages expose only the monitors they list, never addresses or messages."
+	],
+	"run": { "port": 3080, "image": "ghcr.io/vitafortis/vigil", "notes": "Set <code>VIGIL_SECRET_KEY</code> (<code>openssl rand -hex 32</code>) before adding connections. Run it on a different machine from what it watches." },
+	"limits": [
+		"Discovery needs Pangolin's Integration API and Arcane 3.x.",
+		"Alerts from Lanthorn and Traffic Viewer are still configured in those apps, not routed through Vigil."
+	]
+}

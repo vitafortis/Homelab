@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saga · homelab</title>
+<meta name="description" content="Saga: Paste and file sharing between my own devices.">
+<meta property="og:title" content="Saga · homelab">
+<meta property="og:description" content="Saga: Paste and file sharing between my own devices.">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="../"><span class="dots" aria-hidden="true"><i style="--h:75"></i><i style="--h:165"></i><i style="--h:255"></i><i style="--h:335"></i></span>homelab</a>
+		<nav aria-label="Sections">
+			<a href="../#journey">The journey</a>
+			<a href="../architecture.html">Architecture</a>
+			<a href="../#security">Security</a>
+			<a href="../#gaps">Gaps</a>
+		</nav>
+	</div>
+</header>
+
+<main class="app-page hue" style="--h:292">
+	<section class="app-hero">
+		<div class="wrap">
+			<a class="back" href="../#saga">← The journey</a>
+			<div class="app-id">
+				<img class="big" src="../assets/logos/saga.svg" alt="">
+				<div>
+					<p class="eyebrow">06 · November 2026</p>
+					<h1>Saga</h1>
+					<p class="tagline">Paste and file sharing between my own devices.</p>
+				</div>
+			</div>
+			<div class="pf wide">
+				<div><span class="k">Problem</span><p>Moving a snippet, a screenshot or a config file from one of my devices to another meant emailing it to myself.</p></div>
+				<div><span class="k fix">Fix</span><p>Every paste or file gets a short numeric code. On the other device I type the code, scan the QR code or follow the link.</p></div>
+			</div>
+			<div class="links"><a href="https://github.com/vitafortis/saga">github.com/vitafortis/saga</a></div>
+		</div>
+	</section>
+
+	<section class="wrap hero-shot">
+		<button class="shot" type="button" data-full="../assets/shots/saga/overview.webp"><img src="../assets/shots/saga/overview-1200.webp" srcset="../assets/shots/saga/overview-1200.webp 1200w, ../assets/shots/saga/overview.webp 2400w" sizes="(max-width: 1120px) 100vw, 1088px" width="2400" height="1500" alt="Saga: sharing a compose file as a paste, with expiry and encryption options" loading="lazy" decoding="async"><span class="cap">Share something</span></button>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">What it is</p>
+				<h2>Paste and file sharing between my own devices</h2>
+				<p>Saga is a self-hosted paste and file drop for moving things between your own devices. Pastes and files expire on a schedule you pick, can open only once, and can be encrypted on your device before they leave it. Collections go further: a named set of dotfiles and keys that sets up a new machine with one command.</p>
+			</div>
+			<div class="feat-grid">
+				<article><h3>Pastes</h3><p>Plain text with line numbers, wrapping, copy, a raw view and download.</p></article>
+				<article><h3>Files</h3><p>Drag and drop, paste a screenshot from the clipboard, or browse, several at once with progress. Images, video and audio preview in the page, and uploads stream to disk.</p></article>
+				<article><h3>Expiry and open-once</h3><p>10 minutes to 30 days, or never. Delete-after-first-open items take a deliberate click to open, so chat link previews can't use them up.</p></article>
+				<article><h3>Collections</h3><p>Config files, dotfiles and keys, each with a target path and mode. <code>sagacp --install &lt;code&gt;</code> lays them down on a new machine and keeps the files it replaces.</p></article>
+				<article><h3>Encryption on your device</h3><p>Tick <b>Encrypt</b> and the item is encrypted with a password before upload. The format is what <code>openssl enc</code> writes, so you never need Saga to get a file back.</p></article>
+				<article><h3>NAS backups</h3><p>Scheduled snapshots of the database and every file, plus <b>Save to NAS</b> for any item or collection as plain files.</p></article>
+				<article><h3>Google Drive</h3><p>Send an item or collection to Drive through rclone, in the same layout as the NAS copies.</p></article>
+				<article><h3>sagacp and API keys</h3><p>Share and fetch from a terminal through <code>/api/v1</code>, which always takes a key, so it works behind SSO.</p></article>
+				<article><h3>Recent</h3><p>Everything you've shared, with search, text and file filters, thumbnails and view counts.</p></article>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap">
+			<div class="lede"><p class="eyebrow">Screens</p><h2>A closer look</h2><p>Demo data throughout. Click any screen to see it full size.</p></div>
+			<div class="screens with-phone">
+				<div class="desk">
+					<figure><button class="shot" type="button" data-full="../assets/shots/saga/collection.webp"><img src="../assets/shots/saga/collection-1200.webp" srcset="../assets/shots/saga/collection-1200.webp 1200w, ../assets/shots/saga/collection.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Saga: a 'New laptop' collection of dotfiles with their target paths and an install command" loading="lazy" decoding="async"><span class="cap">A collection for a new machine</span></button><figcaption>Saga: a 'New laptop' collection of dotfiles with their target paths and an install command</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/saga/paste.webp"><img src="../assets/shots/saga/paste-1200.webp" srcset="../assets/shots/saga/paste-1200.webp 1200w, ../assets/shots/saga/paste.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Saga: a shared compose file with line numbers" loading="lazy" decoding="async"><span class="cap">A paste</span></button><figcaption>Saga: a shared compose file with line numbers</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/saga/recent.webp"><img src="../assets/shots/saga/recent-1200.webp" srcset="../assets/shots/saga/recent-1200.webp 1200w, ../assets/shots/saga/recent.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Saga: recent pastes and files, some open-once or encrypted" loading="lazy" decoding="async"><span class="cap">Recent, in the light theme</span></button><figcaption>Saga: recent pastes and files, some open-once or encrypted</figcaption></figure>
+				</div>
+				<div class="phones"><figure><button class="shot tall" type="button" data-full="../assets/shots/saga/phone.webp"><img src="../assets/shots/saga/phone-600.webp" srcset="../assets/shots/saga/phone-600.webp 600w, ../assets/shots/saga/phone.webp 780w" sizes="300px" width="780" height="1688" alt="Saga showing a paste on a phone" loading="lazy" decoding="async"><span class="cap">On a phone</span></button><figcaption>Saga showing a paste on a phone</figcaption></figure></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">How it fits</p>
+				<h2>What it talks to</h2>
+				<ul class="conn">
+					<li><b>NAS share</b><span>scheduled snapshots and saved copies of items and collections</span></li>
+					<li><b>Google Drive (rclone)</b><span>optional copies of items and collections</span></li>
+					<li><b>Your SSO</b><span>the site sits behind it; only &lt;code&gt;/api/v1/*&lt;/code&gt; bypasses it, with an API key</span></li>
+				</ul>
+				<p class="muted small-note"><a href="../architecture.html">See it on the network diagram →</a></p>
+			</div>
+			<div>
+				<p class="eyebrow">Security</p>
+				<h2>How it keeps things safe</h2>
+				<ul class="ticks">
+					<li>Encrypted items are encrypted on the device with AES-256-CBC and PBKDF2-SHA256 (600,000 iterations). The password never reaches Saga, so the server and its backups hold only ciphertext.</li>
+					<li>Lookups of codes that don't exist are rate-limited per IP (30 per 10 minutes), which makes guessing codes impractical.</li>
+					<li>Opening a delete-after-first-open item takes a POST, so link previews can't burn it.</li>
+					<li><code>/api/v1</code> always requires an API key, even behind SSO. Only that path should bypass the proxy's sign-in.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">Run it</p>
+				<h2>One container</h2>
+				<dl class="facts">
+					<div><dt>Port</dt><dd><code>3040</code></dd></div>
+					<div><dt>Image</dt><dd><code>ghcr.io/vitafortis/saga</code></dd></div>
+					<div><dt>Source</dt><dd><a href="https://github.com/vitafortis/saga">github.com/vitafortis/saga</a></dd></div>
+				</dl>
+				<p class="run-notes">Put it behind your SSO and leave <code>SAGA_PASSWORD</code> empty, or set a password of its own. Set <code>SAGA_BACKUP_DIR</code> to a NAS mount to turn on snapshots.</p>
+			</div>
+			<div>
+				<p class="eyebrow">Gaps</p>
+				<h2>What it doesn't do yet</h2>
+				<ul class="ticks gaps-list">
+					<li>Anyone who can reach Saga and has a code can open that item, so codes should be treated like the links they are.</li>
+					<li>Lose an encryption password and the item is gone; nobody, including Saga, can recover it.</li>
+					<li>Behind SSO with no password of its own, everyone the IdP lets through can share, see the index and delete.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<nav class="pager wrap" aria-label="Other apps">
+		<a class="hue" style="--h:255" href="helm.html"><span>← Previous</span><img class="" src="../assets/logos/helm.svg" alt=""><b>Helm</b></a>
+		<a class="hue next" style="--h:165" href="wharf.html"><span>Next →</span><img class="" src="../assets/logos/wharf.svg" alt=""><b>Wharf</b></a>
+	</nav>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>Built and run at home. The apps are open source at <a href="https://github.com/vitafortis">github.com/vitafortis</a>. Pangolin and Arcane logos belong to their projects.</span>
+		<span>December 2026</span>
+	</div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+	<form method="dialog"><button aria-label="Close">×</button></form>
+	<img alt="">
+	<p></p>
+</dialog>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vigil · homelab</title>
+<meta name="description" content="Vigil: Uptime monitoring that finds what to watch.">
+<meta property="og:title" content="Vigil · homelab">
+<meta property="og:description" content="Vigil: Uptime monitoring that finds what to watch.">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="../"><span class="dots" aria-hidden="true"><i style="--h:75"></i><i style="--h:165"></i><i style="--h:255"></i><i style="--h:335"></i></span>homelab</a>
+		<nav aria-label="Sections">
+			<a href="../#journey">The journey</a>
+			<a href="../architecture.html">Architecture</a>
+			<a href="../#security">Security</a>
+			<a href="../#gaps">Gaps</a>
+		</nav>
+	</div>
+</header>
+
+<main class="app-page hue" style="--h:75">
+	<section class="app-hero">
+		<div class="wrap">
+			<a class="back" href="../#vigil">← The journey</a>
+			<div class="app-id">
+				<img class="big" src="../assets/logos/vigil.svg" alt="">
+				<div>
+					<p class="eyebrow">09 · December 2026</p>
+					<h1>Vigil</h1>
+					<p class="tagline">Uptime monitoring that finds what to watch.</p>
+				</div>
+			</div>
+			<div class="pf wide">
+				<div><span class="k">Problem</span><p>With all of this running, I needed to know when something broke before someone told me. Uptime Kuma meant adding every container by hand, and one dead server sent twenty alerts.</p></div>
+				<div><span class="k fix">Fix</span><p>Vigil reads Pangolin and Arcane, monitors every site, resource, container and compose project, and knows what depends on what. An outage arrives as one alert that names the root cause.</p></div>
+			</div>
+			<div class="links"><a href="https://github.com/vitafortis/Vigil">github.com/vitafortis/Vigil</a></div>
+		</div>
+	</section>
+
+	<section class="wrap hero-shot">
+		<button class="shot" type="button" data-full="../assets/shots/vigil/overview.webp"><img src="../assets/shots/vigil/overview-1200.webp" srcset="../assets/shots/vigil/overview-1200.webp 1200w, ../assets/shots/vigil/overview.webp 2400w" sizes="(max-width: 1120px) 100vw, 1088px" width="2400" height="1500" alt="Vigil: every monitor, with compose projects grouping their containers" loading="lazy" decoding="async"><span class="cap">Monitors</span></button>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">What it is</p>
+				<h2>Uptime monitoring that finds what to watch</h2>
+				<p>Vigil is a self-hosted uptime monitor for a lab that already runs Pangolin and Arcane. Connect them once and it creates a monitor for every site, resource, Docker host, container and compose project, and keeps that list current as things come and go. It runs on a different machine from what it watches, so it can still send the alert when that machine goes dark.</p>
+			</div>
+			<div class="feat-grid">
+				<article><h3>Discovers what to watch</h3><p>Pangolin sites and resources, Arcane environments, containers and compose projects each become a monitor. Containers are keyed by name, so a recreated container keeps its history.</p></article>
+				<article><h3>One alert per outage</h3><p>Monitors know what they depend on. When a host or tunnel goes down, you get one message naming it, with everything it took down listed underneath.</p></article>
+				<article><h3>Compose projects</h3><p>A project rolls up its containers. Some down and some up shows as <b>Partial</b>, with the containers that are down named in the alert.</p></article>
+				<article><h3>Checks of your own</h3><p>HTTP with status, keyword and JSON checks, TCP, ping and DNS, plus TLS certificate expiry warnings.</p></article>
+				<article><h3>12 notification services</h3><p>Slack, Discord, Teams, email, ntfy, Gotify, Telegram, Pushover, Matrix, Twilio, Apprise and webhooks, with rules that route by tag, kind or name.</p></article>
+				<article><h3>Maintenance windows</h3><p>One-off, daily or weekly windows. Checks keep running, alerts wait.</p></article>
+				<article><h3>Public status pages</h3><p>Show the family what's down. A page lists only the services you pick, without addresses or internal messages.</p></article>
+				<article><h3>A dead man's switch</h3><p>Vigil pings a heartbeat URL every minute, so you also hear about it when Vigil itself stops.</p></article>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap">
+			<div class="lede"><p class="eyebrow">Screens</p><h2>A closer look</h2><p>Demo data throughout. Click any screen to see it full size.</p></div>
+			<div class="screens with-phone">
+				<div class="desk">
+					<figure><button class="shot" type="button" data-full="../assets/shots/vigil/project.webp"><img src="../assets/shots/vigil/project-1200.webp" srcset="../assets/shots/vigil/project-1200.webp 1200w, ../assets/shots/vigil/project.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Vigil: a compose project that is partly down" loading="lazy" decoding="async"><span class="cap">A compose project</span></button><figcaption>Vigil: a compose project that is partly down</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/vigil/monitor.webp"><img src="../assets/shots/vigil/monitor-1200.webp" srcset="../assets/shots/vigil/monitor-1200.webp 1200w, ../assets/shots/vigil/monitor.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Vigil: a container's history and what it affects" loading="lazy" decoding="async"><span class="cap">A monitor's history</span></button><figcaption>Vigil: a container's history and what it affects</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/vigil/connections.webp"><img src="../assets/shots/vigil/connections-1200.webp" srcset="../assets/shots/vigil/connections-1200.webp 1200w, ../assets/shots/vigil/connections.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Vigil: the Pangolin and Arcane connections" loading="lazy" decoding="async"><span class="cap">Connections</span></button><figcaption>Vigil: the Pangolin and Arcane connections</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/vigil/status-page.webp"><img src="../assets/shots/vigil/status-page-1200.webp" srcset="../assets/shots/vigil/status-page-1200.webp 1200w, ../assets/shots/vigil/status-page.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Vigil: a public status page" loading="lazy" decoding="async"><span class="cap">Status page</span></button><figcaption>Vigil: a public status page</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/vigil/channel.webp"><img src="../assets/shots/vigil/channel-1200.webp" srcset="../assets/shots/vigil/channel-1200.webp 1200w, ../assets/shots/vigil/channel.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Vigil: adding a notification channel" loading="lazy" decoding="async"><span class="cap">Notifications</span></button><figcaption>Vigil: adding a notification channel</figcaption></figure>
+				</div>
+				<div class="phones"><figure><button class="shot tall" type="button" data-full="../assets/shots/vigil/phone.webp"><img src="../assets/shots/vigil/phone-600.webp" srcset="../assets/shots/vigil/phone-600.webp 600w, ../assets/shots/vigil/phone.webp 780w" sizes="300px" width="780" height="1688" alt="Vigil on a phone" loading="lazy" decoding="async"><span class="cap">Phone</span></button><figcaption>Vigil on a phone</figcaption></figure></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">How it fits</p>
+				<h2>What it talks to</h2>
+				<ul class="conn">
+					<li><b><img class="brand-ico" src="../assets/logos/brands/pangolin.svg" alt="">Pangolin API</b><span>sites, resources and their health, and each resource's public address</span></li>
+					<li><b><img class="brand-ico" src="../assets/logos/brands/arcane.svg" alt="">Arcane API</b><span>Docker hosts, containers and compose projects</span></li>
+					<li><b>Notification services</b><span>alerts and recoveries, outbound only</span></li>
+					<li><b>A heartbeat service</b><span>a ping every minute, so a dead Vigil is noticed</span></li>
+				</ul>
+				<p class="muted small-note"><a href="../architecture.html">See it on the network diagram →</a></p>
+			</div>
+			<div>
+				<p class="eyebrow">Security</p>
+				<h2>How it keeps things safe</h2>
+				<ul class="ticks">
+					<li>API keys and channel secrets are sealed with AES-256-GCM, with the connection or channel id as associated data, and never sent back to the browser.</li>
+					<li>Admin, member and viewer roles, enforced in the request hook and again in each handler.</li>
+					<li>Sign in with a local account, any OIDC provider, or your reverse proxy's headers.</li>
+					<li>Status pages expose only the monitors they list, never addresses or messages.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">Run it</p>
+				<h2>One container</h2>
+				<dl class="facts">
+					<div><dt>Port</dt><dd><code>3080</code></dd></div>
+					<div><dt>Image</dt><dd><code>ghcr.io/vitafortis/vigil</code></dd></div>
+					<div><dt>Source</dt><dd><a href="https://github.com/vitafortis/Vigil">github.com/vitafortis/Vigil</a></dd></div>
+				</dl>
+				<p class="run-notes">Set <code>VIGIL_SECRET_KEY</code> (<code>openssl rand -hex 32</code>) before adding connections. Run it on a different machine from what it watches.</p>
+			</div>
+			<div>
+				<p class="eyebrow">Gaps</p>
+				<h2>What it doesn't do yet</h2>
+				<ul class="ticks gaps-list">
+					<li>Discovery needs Pangolin's Integration API and Arcane 3.x.</li>
+					<li>Alerts from Lanthorn and Traffic Viewer are still configured in those apps, not routed through Vigil.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<nav class="pager wrap" aria-label="Other apps">
+		<a class="hue" style="--h:335" href="coffer.html"><span>← Previous</span><img class="" src="../assets/logos/coffer.svg" alt=""><b>Coffer</b></a>
+		<span></span>
+	</nav>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>Built and run at home. The apps are open source at <a href="https://github.com/vitafortis">github.com/vitafortis</a>. Pangolin and Arcane logos belong to their projects.</span>
+		<span>December 2026</span>
+	</div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+	<form method="dialog"><button aria-label="Close">×</button></form>
+	<img alt="">
+	<p></p>
+</dialog>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+	"slug": "wharf",
+	"name": "Wharf",
+	"hue": 165,
+	"logo": "wharf.svg",
+	"repo": "https://github.com/vitafortis/wharf",
+	"docs": null,
+	"when": "November 2026",
+	"tagline": "One index for every container registry.",
+	"problem": "My images were spread across a local registry, ECR, Docker Hub and GitHub Packages. Finding which digest I'd deployed meant opening four different UIs.",
+	"fix": "Wharf syncs every registry into one searchable index of tags and digests. From there I can inspect any image, download it for <code>docker load</code>, or send someone a one-time download link.",
+	"summary": "Wharf keeps one index of the images in all your container registries: a local <code>registry:2</code>, Harbor, Amazon ECR, Docker Hub, GitHub Packages and the Docker host it runs on. You search across all of them by tag, digest, label or platform, and inspect any image without pulling it. Downloads stream as a tar that both <code>docker load</code> and OCI tools read. It's for anyone who builds images in more than one place and wants to find them again.",
+	"features": [
+		{ "title": "Many registries, one index", "text": "Add any number of registries. Wharf syncs their repositories and tags every 30 minutes by default, or when you press <b>Sync</b>." },
+		{ "title": "Every kind of registry", "text": "Anything that speaks the registry API (Harbor, GitLab, Gitea, Quay, Nexus and more), Amazon ECR, Docker Hub, GitHub Packages, and the local Docker host." },
+		{ "title": "Images, then versions", "text": "Each image is listed once with its newest tags. Open it to see its versions, with tags on the same digest sharing a row." },
+		{ "title": "Search", "text": "By repository, tag, digest, image ID, label, platform or registry: <code>tag:v1.*</code>, <code>arch:arm64</code>, <code>-tag:latest</code>. <code>⌘K</code> finds images from anywhere." },
+		{ "title": "Inspect", "text": "Every platform of a multi-platform image: size, build date, entrypoint and command, environment, labels, ports, history, layers and the raw manifest." },
+		{ "title": "Download", "text": "One platform of any image as a tar for <code>docker load</code>. Wharf streams it from the registry and checks every blob against its digest on the way." },
+		{ "title": "Share links", "text": "A download link that works without signing in, until it expires, runs out of downloads, or you revoke it. Pin it to today's digest or let it follow the tag." },
+		{ "title": "Delete tags", "text": "Admins can delete tags on registries that allow it: the registry API, ECR and the Docker host." }
+	],
+	"shots": [
+		{ "file": "overview", "alt": "Wharf's image list across two registries, with tags, versions, platforms, sizes and update times", "caption": "Every image across every registry", "phone": false },
+		{ "file": "image", "alt": "An image's details: pull command, digest, platforms, entrypoint, ports, labels and environment", "caption": "Inspect an image without pulling it", "phone": false },
+		{ "file": "search", "alt": "Search results for arch:arm64 -tag:latest in the Tags view", "caption": "Search by platform, tag and more", "phone": false },
+		{ "file": "versions", "alt": "One image's versions, with tags on the same digest sharing a row", "caption": "Versions of one image", "phone": false },
+		{ "file": "links", "alt": "Active share links with their download counts and expiry", "caption": "Share links", "phone": false },
+		{ "file": "overview-light", "alt": "The image list in the light theme", "caption": "Light theme", "phone": false },
+		{ "file": "share-phone", "alt": "A share link opened on a phone, with the image's details and a download button", "caption": "What a share link's recipient sees", "phone": true }
+	],
+	"connects": [
+		{ "to": "Registry API", "why": "list repositories and tags, and read manifests and configs" },
+		{ "to": "Amazon ECR", "why": "list and delete images with signed requests, no AWS SDK" },
+		{ "to": "Docker Hub", "why": "list your namespaces through Hub's API, so syncing doesn't spend pull limits" },
+		{ "to": "GitHub Packages", "why": "list a user's or organization's container packages on ghcr.io" },
+		{ "to": "Docker socket (optional)", "why": "index, export and delete the images on the Docker host" }
+	],
+	"security": [
+		"Registry passwords, tokens and AWS keys are sealed with AES-256-GCM and never sent back to the browser.",
+		"Share links store only a hash of their token, and a one-time link can't be downloaded twice, even by two requests at once.",
+		"Every blob is checked against its digest while it streams, so a download can't be swapped in transit.",
+		"Only <code>/l/…</code> needs to be reachable from outside. Everything else asks for a sign-in.",
+		"Admins manage registries, deletes and people. Members search, download and make share links."
+	],
+	"run": { "port": 3060, "image": "ghcr.io/vitafortis/wharf", "notes": "One container and one volume. Mount the Docker socket only if you want the Docker host registry." },
+	"limits": [
+		"Sign-in is local accounts only, with no SSO of its own. Put it behind your proxy's sign-in.",
+		"The Docker host registry needs the Docker socket, which is root on that host.",
+		"ECR covers one account and region per registry entry."
+	]
+}

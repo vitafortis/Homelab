@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Debrief · homelab</title>
+<meta name="description" content="Debrief: Meeting transcripts with no bot in the call.">
+<meta property="og:title" content="Debrief · homelab">
+<meta property="og:description" content="Debrief: Meeting transcripts with no bot in the call.">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="../"><span class="dots" aria-hidden="true"><i style="--h:75"></i><i style="--h:165"></i><i style="--h:255"></i><i style="--h:335"></i></span>homelab</a>
+		<nav aria-label="Sections">
+			<a href="../#journey">The journey</a>
+			<a href="../architecture.html">Architecture</a>
+			<a href="../#security">Security</a>
+			<a href="../#gaps">Gaps</a>
+		</nav>
+	</div>
+</header>
+
+<main class="app-page hue" style="--h:200">
+	<section class="app-hero">
+		<div class="wrap">
+			<a class="back" href="../#debrief">← The journey</a>
+			<div class="app-id">
+				<img class="big" src="../assets/logos/debrief.svg" alt="">
+				<div>
+					<p class="eyebrow">02 · October 2026</p>
+					<h1>Debrief</h1>
+					<p class="tagline">Meeting transcripts with no bot in the call.</p>
+				</div>
+			</div>
+			<div class="pf wide">
+				<div><span class="k">Problem</span><p>Meeting notes either didn't happen, or they meant inviting a bot into every call and sending the audio to someone else's cloud.</p></div>
+				<div><span class="k fix">Fix</span><p>A small recorder on my desktop notices when a meeting starts and streams the audio to my server. Debrief transcribes it, matches it to the calendar event, and has Claude write a summary and the action items, which I approve before they go anywhere.</p></div>
+			</div>
+			<div class="links"><a href="https://vitafortis.github.io/debrief/">Docs</a><a href="https://github.com/vitafortis/debrief">github.com/vitafortis/debrief</a></div>
+		</div>
+	</section>
+
+	<section class="wrap hero-shot">
+		<button class="shot" type="button" data-full="../assets/shots/debrief/meeting.webp"><img src="../assets/shots/debrief/meeting-1200.webp" srcset="../assets/shots/debrief/meeting-1200.webp 1200w, ../assets/shots/debrief/meeting.webp 2400w" sizes="(max-width: 1120px) 100vw, 1088px" width="2400" height="1500" alt="A meeting with its calendar event, attendees, summary and action items beside the transcript" loading="lazy" decoding="async"><span class="cap">A recording with its summary and transcript</span></button>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">What it is</p>
+				<h2>Meeting transcripts with no bot in the call</h2>
+				<p>Debrief is a self-hosted meeting archive. The Debrief Recorder runs on a Mac or Windows PC and records your microphone and the computer's audio, so nothing joins the call. On the server, faster-whisper transcribes each recording, calendar sync works out which meeting it was, and Claude pulls out a summary and action items. You get a searchable archive of every meeting, with the audio kept on your own server, a NAS folder or S3.</p>
+			</div>
+			<div class="feat-grid">
+				<article><h3>A recorder, not a bot</h3><p>The recorder sits in the menu bar or tray. When an app takes the microphone it asks, records straight away or ignores it, per app. It captures your microphone and the call's audio on separate channels.</p></article>
+				<article><h3>Streams as you talk</h3><p>Audio goes up in chunks during the meeting with an API key, so it works away from home. It's written to disk first, so a dropped connection just resumes.</p></article>
+				<article><h3>Local transcription</h3><p>faster-whisper transcribes on your server. Your side and the call's side are transcribed separately, and pyannote can tell the other speakers apart.</p></article>
+				<article><h3>Calendar matching</h3><p>Each transcript links to the Google Calendar or ICS event it overlaps, so joining late or leaving early still matches.</p></article>
+				<article><h3>Summaries and action items</h3><p>With an Anthropic API key, Claude summarizes each meeting and finds its action items. They're posted to Slack and wait for your review.</p></article>
+				<article><h3>Tasks you approve</h3><p>Review action items in bulk, edit them, then send them to Akiflow or Linear, by context such as work or side.</p></article>
+				<article><h3>Search</h3><p>Full-text search over every transcript, showing who said each matching line and when.</p></article>
+				<article><h3>Claude over MCP</h3><p>An MCP server lets Claude search and read your meetings, and save or send tasks, with a bearer API key.</p></article>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap">
+			<div class="lede"><p class="eyebrow">Screens</p><h2>A closer look</h2><p>Demo data throughout. Click any screen to see it full size.</p></div>
+			<div class="screens">
+				<div class="desk">
+					<figure><button class="shot" type="button" data-full="../assets/shots/debrief/dashboard.webp"><img src="../assets/shots/debrief/dashboard-1200.webp" srcset="../assets/shots/debrief/dashboard-1200.webp 1200w, ../assets/shots/debrief/dashboard.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="The dashboard: today's meetings, tasks to review and the transcription queue" loading="lazy" decoding="async"><span class="cap">Today at a glance</span></button><figcaption>The dashboard: today's meetings, tasks to review and the transcription queue</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/debrief/tasks.webp"><img src="../assets/shots/debrief/tasks-1200.webp" srcset="../assets/shots/debrief/tasks-1200.webp 1200w, ../assets/shots/debrief/tasks.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Action items grouped by meeting, each with Approve and Send" loading="lazy" decoding="async"><span class="cap">Action items to review</span></button><figcaption>Action items grouped by meeting, each with Approve and Send</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/debrief/calendar.webp"><img src="../assets/shots/debrief/calendar-1200.webp" srcset="../assets/shots/debrief/calendar-1200.webp 1200w, ../assets/shots/debrief/calendar.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="A week calendar showing which meetings are recorded, transcribing or ready" loading="lazy" decoding="async"><span class="cap">Calendar</span></button><figcaption>A week calendar showing which meetings are recorded, transcribing or ready</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/debrief/search.webp"><img src="../assets/shots/debrief/search-1200.webp" srcset="../assets/shots/debrief/search-1200.webp 1200w, ../assets/shots/debrief/search.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Search results across transcripts, with matching words highlighted" loading="lazy" decoding="async"><span class="cap">Search every transcript</span></button><figcaption>Search results across transcripts, with matching words highlighted</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/debrief/recorder.webp"><img src="../assets/shots/debrief/recorder-1200.webp" srcset="../assets/shots/debrief/recorder-1200.webp 1120w, ../assets/shots/debrief/recorder.webp 1120w" sizes="(max-width: 900px) 100vw, 520px" width="1120" height="690" alt="The Debrief Recorder recording a call, with recent uploads below" loading="lazy" decoding="async"><span class="cap">The desktop recorder</span></button><figcaption>The Debrief Recorder recording a call, with recent uploads below</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/debrief/recorder-prompt.webp"><img src="../assets/shots/debrief/recorder-prompt-1200.webp" srcset="../assets/shots/debrief/recorder-prompt-1200.webp 760w, ../assets/shots/debrief/recorder-prompt.webp 760w" sizes="(max-width: 900px) 100vw, 520px" width="760" height="392" alt="The recorder asking whether to record a meeting app that took the microphone" loading="lazy" decoding="async"><span class="cap">Asks before it records</span></button><figcaption>The recorder asking whether to record a meeting app that took the microphone</figcaption></figure>
+				</div>
+				
+			</div>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">How it fits</p>
+				<h2>What it talks to</h2>
+				<ul class="conn">
+					<li><b>Debrief Recorder</b><span>desktops stream meeting audio to the server with an API key</span></li>
+					<li><b>Google Calendar or ICS feeds</b><span>match each recording to its meeting, with title and attendees</span></li>
+					<li><b>Anthropic API</b><span>summaries and action items, if you add a key</span></li>
+					<li><b>Slack</b><span>post the summary and action items to a channel</span></li>
+					<li><b>Linear and Akiflow</b><span>send approved tasks</span></li>
+					<li><b>NAS folder or S3</b><span>archive recordings, transcripts and notes</span></li>
+					<li><b>MCP clients</b><span>let Claude search and read meetings</span></li>
+				</ul>
+				<p class="muted small-note"><a href="../architecture.html">See it on the network diagram →</a></p>
+			</div>
+			<div>
+				<p class="eyebrow">Security</p>
+				<h2>How it keeps things safe</h2>
+				<ul class="ticks">
+					<li>No bot joins the call. Audio is recorded on your own computer and sent only to your own server.</li>
+					<li>Transcription runs on your server with faster-whisper. Only the summary request goes to Anthropic, and only if you add a key.</li>
+					<li>The recorder upload API and the MCP server each check their own API keys, so they can stay outside forward auth while the rest of the app sits behind it.</li>
+					<li>Sign in with a password or any OpenID Connect provider, such as Authentik.</li>
+					<li>Secrets saved in Settings, like API keys, tokens and webhooks, are never shown again.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">Run it</p>
+				<h2>One container</h2>
+				<dl class="facts">
+					<div><dt>Port</dt><dd><code>3000</code></dd></div>
+					<div><dt>Image</dt><dd><code>ghcr.io/vitafortis/debrief-web</code></dd></div>
+					<div><dt>Source</dt><dd><a href="https://github.com/vitafortis/debrief">github.com/vitafortis/debrief</a></dd></div>
+				</dl>
+				<p class="run-notes">Five services in one compose file: web, transcriber, calendar sync, the MCP server (port 3001) and Postgres. Keep Postgres on the server's own disk.</p>
+			</div>
+			<div>
+				<p class="eyebrow">Gaps</p>
+				<h2>What it doesn't do yet</h2>
+				<ul class="ticks gaps-list">
+					<li>Transcription is CPU-bound: on CPU, <code>large-v3</code> takes about 5–10 minutes per hour of audio on 16 cores, and 20–40 minutes on 4 cores. A GPU is optional.</li>
+					<li>Automatic summaries need an Anthropic API key. Without one, you ask Claude through MCP instead.</li>
+					<li>Unlike the rest of the suite, it runs several services with Postgres and Python workers.</li>
+					<li>The recorder needs macOS 14.2 or later, or Windows 10 or 11.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<nav class="pager wrap" aria-label="Other apps">
+		<a class="hue" style="--h:292" href="lanthorn.html"><span>← Previous</span><img class="" src="../assets/logos/lanthorn.svg" alt=""><b>Lanthorn</b></a>
+		<a class="hue next" style="--h:255" href="orbital.html"><span>Next →</span><img class="" src="../assets/logos/orbital.svg" alt=""><b>Orbital</b></a>
+	</nav>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>Built and run at home. The apps are open source at <a href="https://github.com/vitafortis">github.com/vitafortis</a>. Pangolin and Arcane logos belong to their projects.</span>
+		<span>December 2026</span>
+	</div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+	<form method="dialog"><button aria-label="Close">×</button></form>
+	<img alt="">
+	<p></p>
+</dialog>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "slug": "helm",
+  "name": "Helm",
+  "hue": 255,
+  "logo": "helm.svg",
+  "repo": "https://github.com/vitafortis/server-control",
+  "docs": null,
+  "when": "November 2026",
+  "tagline": "A light control plane for the servers.",
+  "problem": "Small chores like restarting a service, checking a disk or tailing a log meant SSH from whatever device I had nearby. The commands I ran were gone afterwards.",
+  "fix": "Saved scripts become one-click actions across servers, next to services, file editing, a console and a full history of every run. Agents dial out to the hub, so no server opens a port.",
+  "summary": "Helm is OliveTin plus the useful 10% of Webmin, with a friendlier UI. A hub holds the logins, the action library, the server list and the history. A small agent on each server runs scripts, manages services and edits files, and it connects outward to the hub over HTTPS. It's Python standard library and static files, with no dependencies and no build step.",
+  "features": [
+    { "title": "Actions as tiles", "text": "Saved bash, sh or python3 scripts shown as one-click tiles. Run one on a server, several, or every server with a tag, with output streaming live in one tab per server." },
+    { "title": "Parameters and guard rails", "text": "Actions can take parameters, ask for confirmation, be marked destructive, or be limited to certain tags. Parameter values reach scripts as environment variables, never pasted into the script text." },
+    { "title": "Script editor", "text": "A full-page editor with highlighting. <b>Check</b> runs <code>bash -n</code>, Python parsing and <code>shellcheck</code> when it's installed, and <b>Test run</b> tries the unsaved script on the selected server." },
+    { "title": "Pretty output", "text": "Output from <code>df</code>, <code>free</code>, <code>uptime</code>, <code>top</code> and column tools like <code>ps</code> or <code>ss</code> shows as meters, cards and tables, with the raw terminal view one click away. Scripts can print <code>::metric</code> lines to draw their own gauges." },
+    { "title": "Services", "text": "systemd units on the selected server: start, stop, restart, reload, enable or disable, with status and logs. Pins are kept per server." },
+    { "title": "Safe file edits", "text": "Browse and edit files inside each server's allowed folders. A save is refused if the file changed since you opened it, the previous version goes to the agent's own backup folder, and the diff lands in History." },
+    { "title": "Servers", "text": "Every machine as a tile glowing by status, with live CPU, memory and disk. <b>Add server</b> gives a one-time install command that's valid for an hour." },
+    { "title": "History", "text": "Every run and file edit, with where it ran, who started it, how long it took and the full output." }
+  ],
+  "shots": [
+    { "file": "overview", "alt": "Helm's Actions page: saved scripts as tiles grouped into Backups, Diagnostics and Docker", "caption": "Actions", "phone": false },
+    { "file": "servers", "alt": "Helm's Servers page: two servers, atlas and vault, online with CPU, memory and disk", "caption": "Servers", "phone": false },
+    { "file": "output", "alt": "The Disk usage action's output in the Pretty view, one bar per mount", "caption": "Pretty output", "phone": false },
+    { "file": "editor", "alt": "The script editor for an Update a stack action, with its parameters", "caption": "Script editor", "phone": false },
+    { "file": "history", "alt": "History: every run with its server, duration and result", "caption": "History", "phone": false },
+    { "file": "servers-light", "alt": "The Servers page in the light theme", "caption": "Light theme", "phone": false },
+    { "file": "phone", "alt": "Helm's Actions page on a phone", "caption": "Phone", "phone": true }
+  ],
+  "connects": [
+    { "to": "helm-agent on each server", "why": "agents long-poll the hub over HTTPS for jobs and push back output" },
+    { "to": "systemd and journald", "why": "service control and logs on each server, through the agent" },
+    { "to": "Pangolin", "why": "the browser reaches the hub through Pangolin's sign-in; agents can enroll through it too" }
+  ],
+  "security": [
+    "Each server's own policy decides what the hub may do there: scripts, services, file reads, file writes, the folders it can see and a job timeout. The hub can't override it, so a compromised hub can only do what every agent allows.",
+    "Agents only make outbound requests. Managed servers need no open ports and work behind NAT.",
+    "Agent keys are stored hashed on the hub. Enrollment tokens are single-use and expire after an hour.",
+    "Agents use plain http only to private or LAN addresses unless you allow otherwise.",
+    "Logins use PBKDF2 hashes, per-IP rate limiting, <code>HttpOnly; SameSite=Strict</code> cookies, a required <code>X-Helm</code> header on every state-changing request and a strict CSP.",
+    "The hub refuses to listen on a non-loopback address without a login, unless you explicitly allow it."
+  ],
+  "run": { "port": 8780, "image": null, "notes": "Helm installs as a systemd service rather than a container: <code>deploy/install.sh</code> puts the hub in <code>/opt/helm</code> with its config and data in <code>/etc/helm</code>. Servers join with a one-time <code>curl … | sudo bash</code> command from <b>Add server</b>." },
+  "limits": [
+    "Access to the hub is as powerful as root SSH on every managed server, so it needs a login, HTTPS and SSO in front of it.",
+    "Sign-in is a local password per user. There's no OIDC.",
+    "It's built differently from the rest of the suite (Python, static files), so shared UI changes have to be ported by hand.",
+    "The Pretty view splits <code>docker ps</code> on single spaces, so a status like \"Up 6 days (healthy)\" spills into the next columns."
+  ]
+}

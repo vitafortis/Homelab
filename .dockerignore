@@ -3,3 +3,6 @@
 README.md
 compose.yaml
 Dockerfile
+content
+templates
+scripts

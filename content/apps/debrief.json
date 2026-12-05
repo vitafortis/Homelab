@@ -1,0 +1,55 @@
+{
+  "slug": "debrief",
+  "name": "Debrief",
+  "hue": 200,
+  "logo": "debrief.svg",
+  "repo": "https://github.com/vitafortis/debrief",
+  "docs": "https://vitafortis.github.io/debrief/",
+  "when": "October 2026",
+  "tagline": "Meeting transcripts with no bot in the call.",
+  "problem": "Meeting notes either didn't happen, or they meant inviting a bot into every call and sending the audio to someone else's cloud.",
+  "fix": "A small recorder on my desktop notices when a meeting starts and streams the audio to my server. Debrief transcribes it, matches it to the calendar event, and has Claude write a summary and the action items, which I approve before they go anywhere.",
+  "summary": "Debrief is a self-hosted meeting archive. The Debrief Recorder runs on a Mac or Windows PC and records your microphone and the computer's audio, so nothing joins the call. On the server, faster-whisper transcribes each recording, calendar sync works out which meeting it was, and Claude pulls out a summary and action items. You get a searchable archive of every meeting, with the audio kept on your own server, a NAS folder or S3.",
+  "features": [
+    { "title": "A recorder, not a bot", "text": "The recorder sits in the menu bar or tray. When an app takes the microphone it asks, records straight away or ignores it, per app. It captures your microphone and the call's audio on separate channels." },
+    { "title": "Streams as you talk", "text": "Audio goes up in chunks during the meeting with an API key, so it works away from home. It's written to disk first, so a dropped connection just resumes." },
+    { "title": "Local transcription", "text": "faster-whisper transcribes on your server. Your side and the call's side are transcribed separately, and pyannote can tell the other speakers apart." },
+    { "title": "Calendar matching", "text": "Each transcript links to the Google Calendar or ICS event it overlaps, so joining late or leaving early still matches." },
+    { "title": "Summaries and action items", "text": "With an Anthropic API key, Claude summarizes each meeting and finds its action items. They're posted to Slack and wait for your review." },
+    { "title": "Tasks you approve", "text": "Review action items in bulk, edit them, then send them to Akiflow or Linear, by context such as work or side." },
+    { "title": "Search", "text": "Full-text search over every transcript, showing who said each matching line and when." },
+    { "title": "Claude over MCP", "text": "An MCP server lets Claude search and read your meetings, and save or send tasks, with a bearer API key." }
+  ],
+  "shots": [
+    { "file": "meeting", "alt": "A meeting with its calendar event, attendees, summary and action items beside the transcript", "caption": "A recording with its summary and transcript", "phone": false },
+    { "file": "dashboard", "alt": "The dashboard: today's meetings, tasks to review and the transcription queue", "caption": "Today at a glance", "phone": false },
+    { "file": "tasks", "alt": "Action items grouped by meeting, each with Approve and Send", "caption": "Action items to review", "phone": false },
+    { "file": "calendar", "alt": "A week calendar showing which meetings are recorded, transcribing or ready", "caption": "Calendar", "phone": false },
+    { "file": "search", "alt": "Search results across transcripts, with matching words highlighted", "caption": "Search every transcript", "phone": false },
+    { "file": "recorder", "alt": "The Debrief Recorder recording a call, with recent uploads below", "caption": "The desktop recorder", "phone": false },
+    { "file": "recorder-prompt", "alt": "The recorder asking whether to record a meeting app that took the microphone", "caption": "Asks before it records", "phone": false }
+  ],
+  "connects": [
+    { "to": "Debrief Recorder", "why": "desktops stream meeting audio to the server with an API key" },
+    { "to": "Google Calendar or ICS feeds", "why": "match each recording to its meeting, with title and attendees" },
+    { "to": "Anthropic API", "why": "summaries and action items, if you add a key" },
+    { "to": "Slack", "why": "post the summary and action items to a channel" },
+    { "to": "Linear and Akiflow", "why": "send approved tasks" },
+    { "to": "NAS folder or S3", "why": "archive recordings, transcripts and notes" },
+    { "to": "MCP clients", "why": "let Claude search and read meetings" }
+  ],
+  "security": [
+    "No bot joins the call. Audio is recorded on your own computer and sent only to your own server.",
+    "Transcription runs on your server with faster-whisper. Only the summary request goes to Anthropic, and only if you add a key.",
+    "The recorder upload API and the MCP server each check their own API keys, so they can stay outside forward auth while the rest of the app sits behind it.",
+    "Sign in with a password or any OpenID Connect provider, such as Authentik.",
+    "Secrets saved in Settings, like API keys, tokens and webhooks, are never shown again."
+  ],
+  "run": { "port": 3000, "image": "ghcr.io/vitafortis/debrief-web", "notes": "Five services in one compose file: web, transcriber, calendar sync, the MCP server (port 3001) and Postgres. Keep Postgres on the server's own disk." },
+  "limits": [
+    "Transcription is CPU-bound: on CPU, <code>large-v3</code> takes about 5–10 minutes per hour of audio on 16 cores, and 20–40 minutes on 4 cores. A GPU is optional.",
+    "Automatic summaries need an Anthropic API key. Without one, you ask Claude through MCP instead.",
+    "Unlike the rest of the suite, it runs several services with Postgres and Python workers.",
+    "The recorder needs macOS 14.2 or later, or Windows 10 or 11."
+  ]
+}

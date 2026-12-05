@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pangolin Traffic Viewer · homelab</title>
+<meta name="description" content="Pangolin Traffic Viewer: Who is knocking, and from where.">
+<meta property="og:title" content="Pangolin Traffic Viewer · homelab">
+<meta property="og:description" content="Pangolin Traffic Viewer: Who is knocking, and from where.">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="../"><span class="dots" aria-hidden="true"><i style="--h:75"></i><i style="--h:165"></i><i style="--h:255"></i><i style="--h:335"></i></span>homelab</a>
+		<nav aria-label="Sections">
+			<a href="../#journey">The journey</a>
+			<a href="../architecture.html">Architecture</a>
+			<a href="../#security">Security</a>
+			<a href="../#gaps">Gaps</a>
+		</nav>
+	</div>
+</header>
+
+<main class="app-page hue" style="--h:48">
+	<section class="app-hero">
+		<div class="wrap">
+			<a class="back" href="../#traffic">← The journey</a>
+			<div class="app-id">
+				<img class="big" src="../assets/logos/traffic.svg" alt="">
+				<div>
+					<p class="eyebrow">04 · October 2026</p>
+					<h1>Pangolin Traffic Viewer</h1>
+					<p class="tagline">Who is knocking, and from where.</p>
+				</div>
+			</div>
+			<div class="pf wide">
+				<div><span class="k">Problem</span><p>Once services were public through Pangolin, I had no feel for who was actually reaching them: which countries, what hours, and whether one address was hammering a login page.</p></div>
+				<div><span class="k fix">Fix</span><p>It pulls Pangolin's traffic logs, geolocates them and draws them as arcs on a 3D globe. Alert rules fire on location, time, address and volume.</p></div>
+			</div>
+			<div class="links"><a href="https://github.com/vitafortis/Pangolin-traffic-viewer">github.com/vitafortis/Pangolin-traffic-viewer</a></div>
+		</div>
+	</section>
+
+	<section class="wrap hero-shot">
+		<button class="shot" type="button" data-full="../assets/shots/traffic/overview.webp"><img src="../assets/shots/traffic/overview-1200.webp" srcset="../assets/shots/traffic/overview-1200.webp 1200w, ../assets/shots/traffic/overview.webp 2400w" sizes="(max-width: 1120px) 100vw, 1088px" width="2400" height="1500" alt="The traffic globe in the dark theme, with arcs to two sites, totals and traffic grouped by origin country" loading="lazy" decoding="async"><span class="cap">Traffic globe</span></button>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">What it is</p>
+				<h2>Who is knocking, and from where</h2>
+				<p>Pangolin Traffic Viewer reads the request, access and connection logs from Pangolin Cloud or a self-hosted Integration API and keeps them in a local SQLite database. The globe shows arcs from each origin to the site it reached, countries shaded by traffic and a live timeline. You can search, filter and group the traffic, and rules tell you when something unusual reaches the lab. It's for anyone who publishes services through Pangolin and wants to see what that exposure looks like.</p>
+			</div>
+			<div class="feat-grid">
+				<article><h3>A live globe</h3><p>Arcs from origin to site, countries shaded by traffic, origin dots, an optional density heatmap and live pulses, in light and dark themes.</p></article>
+				<article><h3>Search, filter and group</h3><p>Narrow by time range, verdict, log type, site, resource or origin, or search by host, path, user or agent. The globe, timeline and table all follow, and a side table groups by country or other fields.</p></article>
+				<article><h3>Everything Pangolin logs</h3><p>Request logs with allow or deny and the reason, plus access logs (sign-in attempts) and private-resource connection logs where the Pangolin plan provides them.</p></article>
+				<article><h3>Alert rules</h3><p>Combine location (only from, never from, or the first visit from a new country), a weekly time window in any time zone, verdict, resources, sites, address ranges and text matches, with a count over N minutes.</p></article>
+				<article><h3>Rule preview</h3><p>The rule editor shows how many events from the last 24 hours each rule would have matched before you save it.</p></article>
+				<article><h3>Where alerts go</h3><p>Alerts always show in the app, and webhooks can post them as JSON, Slack or Discord messages.</p></article>
+				<article><h3>City-level origins</h3><p>Pangolin gives a country per request. Add the DB-IP City Lite or GeoLite2 database and origins are placed by city, with lookups done locally.</p></article>
+				<article><h3>Resilient polling</h3><p>Each connection polls every 60 seconds by default, re-reads a two-minute overlap and removes duplicates, so short outages don't lose events. Endpoints a plan doesn't offer are switched off for that connection.</p></article>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap">
+			<div class="lede"><p class="eyebrow">Screens</p><h2>A closer look</h2><p>Demo data throughout. Click any screen to see it full size.</p></div>
+			<div class="screens with-phone">
+				<div class="desk">
+					<figure><button class="shot" type="button" data-full="../assets/shots/traffic/filtered.webp"><img src="../assets/shots/traffic/filtered-1200.webp" srcset="../assets/shots/traffic/filtered-1200.webp 1200w, ../assets/shots/traffic/filtered.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="The globe filtered to traffic from one country" loading="lazy" decoding="async"><span class="cap">Filtered to one country</span></button><figcaption>The globe filtered to traffic from one country</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/traffic/alerts.webp"><img src="../assets/shots/traffic/alerts-1200.webp" srcset="../assets/shots/traffic/alerts-1200.webp 1200w, ../assets/shots/traffic/alerts.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Alert rules for watched countries, repeated denials and after-hours access, with the alerts they fired" loading="lazy" decoding="async"><span class="cap">Alerts</span></button><figcaption>Alert rules for watched countries, repeated denials and after-hours access, with the alerts they fired</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/traffic/overview-light.webp"><img src="../assets/shots/traffic/overview-light-1200.webp" srcset="../assets/shots/traffic/overview-light-1200.webp 1200w, ../assets/shots/traffic/overview-light.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="The traffic globe in the light theme" loading="lazy" decoding="async"><span class="cap">Light theme</span></button><figcaption>The traffic globe in the light theme</figcaption></figure>
+				</div>
+				<div class="phones"><figure><button class="shot tall" type="button" data-full="../assets/shots/traffic/phone.webp"><img src="../assets/shots/traffic/phone-600.webp" srcset="../assets/shots/traffic/phone-600.webp 600w, ../assets/shots/traffic/phone.webp 780w" sizes="300px" width="780" height="1688" alt="The traffic globe on a phone" loading="lazy" decoding="async"><span class="cap">Phone</span></button><figcaption>The traffic globe on a phone</figcaption></figure></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">How it fits</p>
+				<h2>What it talks to</h2>
+				<ul class="conn">
+					<li><b><img class="brand-ico" src="../assets/logos/brands/pangolin.svg" alt="">Pangolin Integration API</b><span>request, access and connection logs, plus the sites and resources they map to</span></li>
+					<li><b>DB-IP or MaxMind city database</b><span>optional, downloaded once and queried locally to place origins by city</span></li>
+					<li><b>Webhooks, Slack, Discord</b><span>optional delivery for fired alerts</span></li>
+				</ul>
+				<p class="muted small-note"><a href="../architecture.html">See it on the network diagram →</a></p>
+			</div>
+			<div>
+				<p class="eyebrow">Security</p>
+				<h2>How it keeps things safe</h2>
+				<ul class="ticks">
+					<li>The Pangolin API key is stored encrypted with AES-256-GCM, using a key derived from <code>APP_SECRET</code>.</li>
+					<li>Read-only access is enough: the API key needs read access to logs, sites and resources, nothing more.</li>
+					<li>Geolocation runs against a local database, so visitor addresses are never sent to a lookup service.</li>
+					<li>Events stay in a local SQLite file for a set number of days (30 by default) and are then deleted.</li>
+					<li>The container runs as a non-root user and has a health check.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">Run it</p>
+				<h2>One container</h2>
+				<dl class="facts">
+					<div><dt>Port</dt><dd><code>8787</code></dd></div>
+					<div><dt>Image</dt><dd><code>ghcr.io/vitafortis/pangolin-traffic-viewer</code></dd></div>
+					<div><dt>Source</dt><dd><a href="https://github.com/vitafortis/Pangolin-traffic-viewer">github.com/vitafortis/Pangolin-traffic-viewer</a></dd></div>
+				</dl>
+				<p class="run-notes">One container and one <code>/data</code> volume. <code>APP_SECRET</code> is required. Set <code>APP_PASSWORD</code> whenever anyone else can reach the port.</p>
+			</div>
+			<div>
+				<p class="eyebrow">Gaps</p>
+				<h2>What it doesn't do yet</h2>
+				<ul class="ticks gaps-list">
+					<li>Sign-in is one shared password, so it should sit behind Pangolin's SSO.</li>
+					<li>Access and connection logs need Pangolin Cloud or Enterprise; other plans give request logs only.</li>
+					<li>Sites have no location in Pangolin, so each one is placed on the globe by hand.</li>
+					<li>It's built with npm and React rather than the suite's SvelteKit stack.</li>
+					<li>Email and PagerDuty alerts, and streaming to a SIEM, are on the roadmap but not built yet.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<nav class="pager wrap" aria-label="Other apps">
+		<a class="hue" style="--h:255" href="orbital.html"><span>← Previous</span><img class="" src="../assets/logos/orbital.svg" alt=""><b>Orbital</b></a>
+		<a class="hue next" style="--h:255" href="helm.html"><span>Next →</span><img class="" src="../assets/logos/helm.svg" alt=""><b>Helm</b></a>
+	</nav>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>Built and run at home. The apps are open source at <a href="https://github.com/vitafortis">github.com/vitafortis</a>. Pangolin and Arcane logos belong to their projects.</span>
+		<span>December 2026</span>
+	</div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+	<form method="dialog"><button aria-label="Close">×</button></form>
+	<img alt="">
+	<p></p>
+</dialog>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wharf · homelab</title>
+<meta name="description" content="Wharf: One index for every container registry.">
+<meta property="og:title" content="Wharf · homelab">
+<meta property="og:description" content="Wharf: One index for every container registry.">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="../"><span class="dots" aria-hidden="true"><i style="--h:75"></i><i style="--h:165"></i><i style="--h:255"></i><i style="--h:335"></i></span>homelab</a>
+		<nav aria-label="Sections">
+			<a href="../#journey">The journey</a>
+			<a href="../architecture.html">Architecture</a>
+			<a href="../#security">Security</a>
+			<a href="../#gaps">Gaps</a>
+		</nav>
+	</div>
+</header>
+
+<main class="app-page hue" style="--h:165">
+	<section class="app-hero">
+		<div class="wrap">
+			<a class="back" href="../#wharf">← The journey</a>
+			<div class="app-id">
+				<img class="big" src="../assets/logos/wharf.svg" alt="">
+				<div>
+					<p class="eyebrow">07 · November 2026</p>
+					<h1>Wharf</h1>
+					<p class="tagline">One index for every container registry.</p>
+				</div>
+			</div>
+			<div class="pf wide">
+				<div><span class="k">Problem</span><p>My images were spread across a local registry, ECR, Docker Hub and GitHub Packages. Finding which digest I'd deployed meant opening four different UIs.</p></div>
+				<div><span class="k fix">Fix</span><p>Wharf syncs every registry into one searchable index of tags and digests. From there I can inspect any image, download it for <code>docker load</code>, or send someone a one-time download link.</p></div>
+			</div>
+			<div class="links"><a href="https://github.com/vitafortis/wharf">github.com/vitafortis/wharf</a></div>
+		</div>
+	</section>
+
+	<section class="wrap hero-shot">
+		<button class="shot" type="button" data-full="../assets/shots/wharf/overview.webp"><img src="../assets/shots/wharf/overview-1200.webp" srcset="../assets/shots/wharf/overview-1200.webp 1200w, ../assets/shots/wharf/overview.webp 2400w" sizes="(max-width: 1120px) 100vw, 1088px" width="2400" height="1500" alt="Wharf's image list across two registries, with tags, versions, platforms, sizes and update times" loading="lazy" decoding="async"><span class="cap">Every image across every registry</span></button>
+	</section>
+
+	<section class="band">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">What it is</p>
+				<h2>One index for every container registry</h2>
+				<p>Wharf keeps one index of the images in all your container registries: a local <code>registry:2</code>, Harbor, Amazon ECR, Docker Hub, GitHub Packages and the Docker host it runs on. You search across all of them by tag, digest, label or platform, and inspect any image without pulling it. Downloads stream as a tar that both <code>docker load</code> and OCI tools read. It's for anyone who builds images in more than one place and wants to find them again.</p>
+			</div>
+			<div class="feat-grid">
+				<article><h3>Many registries, one index</h3><p>Add any number of registries. Wharf syncs their repositories and tags every 30 minutes by default, or when you press <b>Sync</b>.</p></article>
+				<article><h3>Every kind of registry</h3><p>Anything that speaks the registry API (Harbor, GitLab, Gitea, Quay, Nexus and more), Amazon ECR, Docker Hub, GitHub Packages, and the local Docker host.</p></article>
+				<article><h3>Images, then versions</h3><p>Each image is listed once with its newest tags. Open it to see its versions, with tags on the same digest sharing a row.</p></article>
+				<article><h3>Search</h3><p>By repository, tag, digest, image ID, label, platform or registry: <code>tag:v1.*</code>, <code>arch:arm64</code>, <code>-tag:latest</code>. <code>⌘K</code> finds images from anywhere.</p></article>
+				<article><h3>Inspect</h3><p>Every platform of a multi-platform image: size, build date, entrypoint and command, environment, labels, ports, history, layers and the raw manifest.</p></article>
+				<article><h3>Download</h3><p>One platform of any image as a tar for <code>docker load</code>. Wharf streams it from the registry and checks every blob against its digest on the way.</p></article>
+				<article><h3>Share links</h3><p>A download link that works without signing in, until it expires, runs out of downloads, or you revoke it. Pin it to today's digest or let it follow the tag.</p></article>
+				<article><h3>Delete tags</h3><p>Admins can delete tags on registries that allow it: the registry API, ECR and the Docker host.</p></article>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap">
+			<div class="lede"><p class="eyebrow">Screens</p><h2>A closer look</h2><p>Demo data throughout. Click any screen to see it full size.</p></div>
+			<div class="screens with-phone">
+				<div class="desk">
+					<figure><button class="shot" type="button" data-full="../assets/shots/wharf/image.webp"><img src="../assets/shots/wharf/image-1200.webp" srcset="../assets/shots/wharf/image-1200.webp 1200w, ../assets/shots/wharf/image.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="An image's details: pull command, digest, platforms, entrypoint, ports, labels and environment" loading="lazy" decoding="async"><span class="cap">Inspect an image without pulling it</span></button><figcaption>An image's details: pull command, digest, platforms, entrypoint, ports, labels and environment</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/wharf/search.webp"><img src="../assets/shots/wharf/search-1200.webp" srcset="../assets/shots/wharf/search-1200.webp 1200w, ../assets/shots/wharf/search.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Search results for arch:arm64 -tag:latest in the Tags view" loading="lazy" decoding="async"><span class="cap">Search by platform, tag and more</span></button><figcaption>Search results for arch:arm64 -tag:latest in the Tags view</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/wharf/versions.webp"><img src="../assets/shots/wharf/versions-1200.webp" srcset="../assets/shots/wharf/versions-1200.webp 1200w, ../assets/shots/wharf/versions.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="One image's versions, with tags on the same digest sharing a row" loading="lazy" decoding="async"><span class="cap">Versions of one image</span></button><figcaption>One image's versions, with tags on the same digest sharing a row</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/wharf/links.webp"><img src="../assets/shots/wharf/links-1200.webp" srcset="../assets/shots/wharf/links-1200.webp 1200w, ../assets/shots/wharf/links.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="Active share links with their download counts and expiry" loading="lazy" decoding="async"><span class="cap">Share links</span></button><figcaption>Active share links with their download counts and expiry</figcaption></figure>
+					<figure><button class="shot" type="button" data-full="../assets/shots/wharf/overview-light.webp"><img src="../assets/shots/wharf/overview-light-1200.webp" srcset="../assets/shots/wharf/overview-light-1200.webp 1200w, ../assets/shots/wharf/overview-light.webp 2400w" sizes="(max-width: 900px) 100vw, 520px" width="2400" height="1500" alt="The image list in the light theme" loading="lazy" decoding="async"><span class="cap">Light theme</span></button><figcaption>The image list in the light theme</figcaption></figure>
+				</div>
+				<div class="phones"><figure><button class="shot tall" type="button" data-full="../assets/shots/wharf/share-phone.webp"><img src="../assets/shots/wharf/share-phone-600.webp" srcset="../assets/shots/wharf/share-phone-600.webp 600w, ../assets/shots/wharf/share-phone.webp 780w" sizes="300px" width="780" height="1688" alt="A share link opened on a phone, with the image's details and a download button" loading="lazy" decoding="async"><span class="cap">What a share link's recipient sees</span></button><figcaption>A share link opened on a phone, with the image's details and a download button</figcaption></figure></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">How it fits</p>
+				<h2>What it talks to</h2>
+				<ul class="conn">
+					<li><b>Registry API</b><span>list repositories and tags, and read manifests and configs</span></li>
+					<li><b>Amazon ECR</b><span>list and delete images with signed requests, no AWS SDK</span></li>
+					<li><b>Docker Hub</b><span>list your namespaces through Hub's API, so syncing doesn't spend pull limits</span></li>
+					<li><b>GitHub Packages</b><span>list a user's or organization's container packages on ghcr.io</span></li>
+					<li><b>Docker socket (optional)</b><span>index, export and delete the images on the Docker host</span></li>
+				</ul>
+				<p class="muted small-note"><a href="../architecture.html">See it on the network diagram →</a></p>
+			</div>
+			<div>
+				<p class="eyebrow">Security</p>
+				<h2>How it keeps things safe</h2>
+				<ul class="ticks">
+					<li>Registry passwords, tokens and AWS keys are sealed with AES-256-GCM and never sent back to the browser.</li>
+					<li>Share links store only a hash of their token, and a one-time link can't be downloaded twice, even by two requests at once.</li>
+					<li>Every blob is checked against its digest while it streams, so a download can't be swapped in transit.</li>
+					<li>Only <code>/l/…</code> needs to be reachable from outside. Everything else asks for a sign-in.</li>
+					<li>Admins manage registries, deletes and people. Members search, download and make share links.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt">
+		<div class="wrap two">
+			<div>
+				<p class="eyebrow">Run it</p>
+				<h2>One container</h2>
+				<dl class="facts">
+					<div><dt>Port</dt><dd><code>3060</code></dd></div>
+					<div><dt>Image</dt><dd><code>ghcr.io/vitafortis/wharf</code></dd></div>
+					<div><dt>Source</dt><dd><a href="https://github.com/vitafortis/wharf">github.com/vitafortis/wharf</a></dd></div>
+				</dl>
+				<p class="run-notes">One container and one volume. Mount the Docker socket only if you want the Docker host registry.</p>
+			</div>
+			<div>
+				<p class="eyebrow">Gaps</p>
+				<h2>What it doesn't do yet</h2>
+				<ul class="ticks gaps-list">
+					<li>Sign-in is local accounts only, with no SSO of its own. Put it behind your proxy's sign-in.</li>
+					<li>The Docker host registry needs the Docker socket, which is root on that host.</li>
+					<li>ECR covers one account and region per registry entry.</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<nav class="pager wrap" aria-label="Other apps">
+		<a class="hue" style="--h:292" href="saga.html"><span>← Previous</span><img class="" src="../assets/logos/saga.svg" alt=""><b>Saga</b></a>
+		<a class="hue next" style="--h:335" href="coffer.html"><span>Next →</span><img class="" src="../assets/logos/coffer.svg" alt=""><b>Coffer</b></a>
+	</nav>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>Built and run at home. The apps are open source at <a href="https://github.com/vitafortis">github.com/vitafortis</a>. Pangolin and Arcane logos belong to their projects.</span>
+		<span>December 2026</span>
+	</div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+	<form method="dialog"><button aria-label="Close">×</button></form>
+	<img alt="">
+	<p></p>
+</dialog>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

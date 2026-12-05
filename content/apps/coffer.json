@@ -1,0 +1,55 @@
+{
+  "slug": "coffer",
+  "name": "Coffer",
+  "hue": 335,
+  "logo": "coffer.svg",
+  "repo": "https://github.com/vitafortis/coffer",
+  "docs": "https://vitafortis.github.io/coffer/",
+  "when": "November 2026",
+  "tagline": "Secrets for a small team.",
+  "problem": "Passwords and keys for the lab lived in notes and chat history. Handing one to someone meant pasting it somewhere it would stay forever.",
+  "fix": "Coffer keeps secrets in projects, environments and folders, with version history. One-time links work for people without an account, and the link's key never reaches the server.",
+  "summary": "Coffer stores and shares secrets for a homelab or a small team. It has a web app, a CLI and a browser extension, and every read is logged. It deliberately doesn't push secrets anywhere: no syncing into clouds, CI or Kubernetes. Things that need a secret fetch it with <code>coffer get</code>, or a person copies it.",
+  "features": [
+    { "title": "Projects, environments, folders", "text": "Each project has its own environments (Development, Staging and Production by default) and folders like <code>/db/replica</code>. <b>Compare</b> lines a folder up across environments, so a key missing from production stands out." },
+    { "title": "Types that change the view", "text": "Text, password, note, key, certificate and key pair. Certificates show their subject, names, fingerprint and expiry; key pairs show their public key." },
+    { "title": "Generators", "text": "Passwords, random keys, UUIDs, key pairs (Ed25519, ECDSA, RSA, with OpenSSH output) and X.509 certificates: self-signed, a CA, or issued by a CA stored in Coffer." },
+    { "title": "Certificates to renew", "text": "The home page lists every certificate that expires within 30 days." },
+    { "title": "History", "text": "The last 30 values of every secret, who set each one, and one-click restore." },
+    { "title": "One-time links", "text": "Share a stored secret or any text for 1 hour to 30 days and 1 to 10 views. After the last view the link is dead and the stored copy is wiped." },
+    { "title": "CLI and browser extension", "text": "A one-file CLI with no packages (<code>coffer get</code>, <code>set</code>, <code>gen</code>, <code>share</code>) and an extension for Chrome, Edge, Brave and Arc, both signed in with API tokens." },
+    { "title": "Activity", "text": "Every read, change, share and sign-in, with who did it and through which token." },
+    { "title": "Find and copy fast", "text": "<b>⌘K</b> finds any secret, <b>⇧↵</b> copies it, and copied values clear from the clipboard after 30 seconds." }
+  ],
+  "shots": [
+    { "file": "overview", "alt": "Coffer: a project's production secrets, with folders and masked values", "caption": "A project's secrets", "phone": false },
+    { "file": "projects", "alt": "Coffer: projects and the certificates due for renewal", "caption": "Projects and renewals", "phone": false },
+    { "file": "certificates", "alt": "Coffer: a folder of TLS certificates and the lab's root CA", "caption": "Certificates and a CA", "phone": false },
+    { "file": "history", "alt": "Coffer: every version of a password, with restore buttons", "caption": "Version history", "phone": false },
+    { "file": "share", "alt": "Coffer: an opened one-time link, now used up", "caption": "An opened one-time link", "phone": false },
+    { "file": "phone", "alt": "Coffer on a phone", "caption": "On a phone", "phone": true }
+  ],
+  "connects": [
+    { "to": "Nothing outward", "why": "Coffer never pushes secrets to other systems" },
+    { "to": "Coffer CLI", "why": "scripts and people fetch secrets with a token" },
+    { "to": "Browser extension", "why": "find and copy secrets from any tab" },
+    { "to": "Your reverse proxy", "why": "only the one-time link paths need to be public" }
+  ],
+  "security": [
+    "Values are encrypted with AES-256-GCM under a master key, with <code>secret:&lt;id&gt;:&lt;version&gt;</code> as associated data, so ciphertext moved to another row won't decrypt.",
+    "Lists never decrypt: a secret's row holds only metadata, and every value read is logged.",
+    "One-time links are <code>/s/&lt;id&gt;#&lt;key&gt;</code>. The key stays in the fragment, which browsers never send, so neither the database nor the master key nor proxy logs can open a link.",
+    "Opening a link is a POST, so chat apps' link previews can't use it up. The last view wipes the ciphertext in the same update.",
+    "API tokens are stored only as hashes, can be read-only and expiring, work only on <code>/api/v1</code>, and can't make more tokens."
+  ],
+  "run": {
+    "port": 3070,
+    "image": "ghcr.io/vitafortis/coffer",
+    "notes": "Keep it on the LAN, a VPN or behind your proxy's sign-in. To send links to people outside, expose only the one-time link paths. <b>Back up the master key</b> somewhere other than the database backups."
+  },
+  "limits": [
+    "No single sign-on yet: people sign in with local accounts, so it leans on the proxy's SSO in front of it.",
+    "Lose the master key and the secrets can't be read; anyone holding both the key and a database backup can read them.",
+    "By design it doesn't sync secrets into other apps, so the Pangolin and Arcane keys stored in Vigil, Lanthorn and the Traffic Viewer are still separate copies."
+  ]
+}
