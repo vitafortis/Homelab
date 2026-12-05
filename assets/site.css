@@ -337,3 +337,17 @@ dialog.lightbox button { position: fixed; top: max(14px, env(safe-area-inset-top
 .table td.who { font-weight: 600; white-space: nowrap; }
 .table td:not(.who) { color: var(--muted); }
 .table td:first-child { color: var(--fg); }
+.gates { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.gates article { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.g-head { display: flex; align-items: center; gap: 10px; }
+.g-head .brand-ico { width: 28px; height: 28px; margin: 0; border-radius: 6px; }
+.g-head h3 { font-size: 1.05rem; }
+.when-chip { margin-left: auto; font: 500 0.68rem/1 var(--mono); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; white-space: nowrap; }
+.gates .what { font: 500 0.7rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.gates p:not(.what):not(.where) { font-size: 0.9rem; color: var(--muted); }
+.where { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.where span { font: 500 0.72rem/1 var(--mono); padding: 5px 7px; border-radius: 6px; }
+.where .on { color: var(--ok); background: color-mix(in oklch, var(--ok) 14%, transparent); }
+.where .next { color: var(--warn); background: color-mix(in oklch, var(--warn) 14%, transparent); }
+.pipeline .logos { flex-wrap: wrap; }
+.pipeline code { white-space: normal; overflow-wrap: anywhere; }

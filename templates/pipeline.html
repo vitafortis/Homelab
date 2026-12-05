@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Automation · homelab</title>
-<meta name="description" content="How a change gets from an idea to a running container: Linear, Orbital, GitHub Actions, GHCR, Arcane and Vigil.">
+<title>Pipeline · homelab</title>
+<meta name="description" content="How a change gets from an issue to a running container: Linear, Orbital, GitHub Actions, security gates (Socket, Semgrep, DryRun, GitGuardian, Trivy), GHCR, Arcane and Vigil.">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -20,9 +20,9 @@
 <main>
 	<section class="hero compact">
 		<div class="wrap">
-			<p class="eyebrow">Automation</p>
+			<p class="eyebrow">Delivery pipeline</p>
 			<h1 style="margin-top:14px">From an issue to a running container.</h1>
-			<p class="sub">A change starts as a Linear issue or a prompt from my phone. Claude writes it in an Orbital session, and GitHub Actions checks and builds it. Arcane rolls it out at home and Vigil watches it come back up. I review and merge; the rest runs on its own.</p>
+			<p class="sub">A change starts as a Linear issue or a prompt from my phone. Claude writes it in an Orbital session. GitHub Actions and five security gates check it, and the image is scanned before it ships. Arcane rolls it out at home and Vigil watches it come back up. I review and merge; the rest runs on its own.</p>
 		</div>
 	</section>
 
@@ -49,10 +49,10 @@
 					<code>gh pr create</code>
 				</li>
 				<li class="stage">
-					<div class="logos">{{brand:githubactions}}{{brand:github}}</div>
+					<div class="logos">{{brand:githubactions}}<img class="brand-ico" src="assets/logos/brands/socket.svg" alt=""><img class="brand-ico" src="assets/logos/brands/semgrep.svg" alt=""><img class="brand-ico" src="assets/logos/brands/dryrun.png" alt=""></div>
 					<p class="eyebrow">3 · Check</p>
-					<h3>CI on every pull request</h3>
-					<p>Type checks, tests and a production build run, and the Dockerfile is built (not pushed). Orbital can start a <code>/code-review</code> or <code>/security-review</code> session on the same PR.</p>
+					<h3>CI and security gates</h3>
+					<p>Type checks, tests and a build run in Actions. Socket vets new packages, Semgrep and DryRun look for flaws in the code, and GitGuardian looks for secrets. Orbital can add a <code>/security-review</code> session.</p>
 					<code>pnpm check · test · build</code>
 				</li>
 				<li class="stage me">
@@ -63,10 +63,10 @@
 					<code>squash and merge</code>
 				</li>
 				<li class="stage">
-					<div class="logos">{{brand:githubactions}}{{brand:docker}}</div>
+					<div class="logos">{{brand:githubactions}}{{brand:docker}}<img class="brand-ico" src="assets/logos/brands/trivy.svg" alt=""></div>
 					<p class="eyebrow">5 · Release</p>
-					<h3>Multi-arch image to GHCR</h3>
-					<p>A push to <code>main</code> builds amd64 and arm64 images with Buildx and pushes them to GitHub's container registry as <code>:latest</code> and a version tag. Docs sites publish to GitHub Pages the same way.</p>
+					<h3>Scanned, multi-arch image to GHCR</h3>
+					<p>A push to <code>main</code> builds amd64 and arm64 images with Buildx and pushes them to GitHub's container registry as <code>:latest</code> and a version tag. Trivy scans images and dependencies for known vulnerabilities.</p>
 					<code>ghcr.io/vitafortis/&lt;app&gt;</code>
 				</li>
 				<li class="stage">
@@ -80,7 +80,25 @@
 		</div>
 	</section>
 
-	<section class="band" id="workflows">
+	<section class="band" id="gates">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Security gates</p>
+				<h2>Five tools, each looking for something different</h2>
+				<p>Each one catches a different kind of problem. They run as GitHub Apps on the repos and report back as checks on the pull request, next to CI.</p>
+			</div>
+			<div class="gates">
+				<article><div class="g-head"><img class="brand-ico" src="assets/logos/brands/socket.svg" alt=""><h3>Socket</h3><span class="when-chip">every PR · main</span></div><p class="what">Supply chain</p><p>Vets every new or updated dependency for malware, typosquats, install scripts and risky permissions, and alerts on the pull request. A project report on <code>main</code> tracks the whole tree.</p><p class="where"><span class="on">All vitafortis repos</span></p></article>
+				<article><div class="g-head"><img class="brand-ico" src="assets/logos/brands/semgrep.svg" alt=""><h3>Semgrep</h3><span class="when-chip">every PR</span></div><p class="what">Static analysis</p><p>Scans the code for insecure patterns with security rules, such as injection, unsafe deserialization and weak crypto, and flags new findings on the lines the pull request changed.</p><p class="where"><span class="on">Armistice-Group repos</span><span class="next">vitafortis next</span></p></article>
+				<article><div class="g-head"><img class="brand-ico" src="assets/logos/brands/dryrun.png" alt=""><h3>DryRun Security</h3><span class="when-chip">every PR</span></div><p class="what">AI code review</p><p>Reads each pull request in context and runs separate analyzers for cross-site scripting, SQL injection, SSRF, IDOR, mass assignment and secrets.</p><p class="where"><span class="on">vitafortis and Armistice-Group repos</span></p></article>
+				<article><div class="g-head"><img class="brand-ico" src="assets/logos/brands/gitguardian.svg" alt=""><h3>GitGuardian</h3><span class="when-chip">every PR</span></div><p class="what">Secrets</p><p>Catches API keys, tokens and private keys in commits before they're merged, with checks on each pull request.</p><p class="where"><span class="on">Armistice-Group repos</span></p></article>
+				<article><div class="g-head"><img class="brand-ico" src="assets/logos/brands/trivy.svg" alt=""><h3>Trivy</h3><span class="when-chip">images · deps</span></div><p class="what">Vulnerabilities</p><p>Scans container images and dependencies for known CVEs and misconfigurations, so a vulnerable base image or package shows up before it's deployed.</p><p class="where"><span class="on">Armistice-Group repos</span><span class="next">vitafortis next</span></p></article>
+			</div>
+			<p class="muted small-note">Semgrep and Trivy are connected to the Armistice-Group organization today and are being added to the vitafortis repos.</p>
+		</div>
+	</section>
+
+	<section class="band alt" id="workflows">
 		<div class="wrap">
 			<div class="lede">
 				<p class="eyebrow">{{brand:githubactions}}GitHub Actions</p>
@@ -104,7 +122,7 @@
 		</div>
 	</section>
 
-	<section class="band alt" id="scheduled">
+	<section class="band" id="scheduled">
 		<div class="wrap">
 			<div class="lede">
 				<p class="eyebrow">Inside the apps</p>
@@ -124,7 +142,7 @@
 		</div>
 	</section>
 
-	<section class="band" id="next">
+	<section class="band alt" id="next">
 		<div class="wrap">
 			<div class="lede">
 				<p class="eyebrow">What's missing</p>

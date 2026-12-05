@@ -21,7 +21,7 @@
 		<nav aria-label="Sections">
 			<a href="#journey">The journey</a>
 			<a href="architecture.html">Architecture</a>
-			<a href="automation.html">Automation</a>
+			<a href="pipeline.html">Pipeline</a>
 			<a href="analysis.html">Analysis</a>
 		</nav>
 	</div>
@@ -91,6 +91,8 @@
 						<li><b>Frozen lockfiles</b> and checks, tests and a build on every pull request.</li>
 						<li><b>Least-privilege workflow tokens</b>: <code>contents: read</code>, plus <code>packages: write</code> only where images are pushed.</li>
 						<li><b>Fork pull requests</b> never run on the self-hosted runner.</li>
+						<li><b>Security gates on pull requests</b>: <img class="brand-ico" src="assets/logos/brands/socket.svg" alt="">Socket for dependencies, <img class="brand-ico" src="assets/logos/brands/semgrep.svg" alt="">Semgrep and <img class="brand-ico" src="assets/logos/brands/dryrun.png" alt="">DryRun for code, <img class="brand-ico" src="assets/logos/brands/gitguardian.svg" alt="">GitGuardian for secrets.</li>
+						<li><b><img class="brand-ico" src="assets/logos/brands/trivy.svg" alt="">Trivy</b> scans images and dependencies for known CVEs.</li>
 					</ul>
 				</article>
 				<article>
@@ -147,7 +149,7 @@
 					<thead><tr><th>Risk</th><th>Rating</th><th>What's in place</th><th>Next step</th></tr></thead>
 					<tbody>
 						<tr id="r2"><td><b>R2 · Prompt injection in agent sessions</b><span>Issue text, repo files or web pages steer an Orbital session that holds a GitHub token and AWS role keys.</span></td><td><span class="rate hi">High</span></td><td>One container per session, scoped tokens, short-lived AWS keys, skills pinned to their own branch, merging stays manual</td><td>An egress allowlist for session containers; read-only GitHub tokens and no AWS roles unless the repo needs them</td></tr>
-						<tr id="r3"><td><b>R3 · CI supply chain</b><span>A compromised action tag, base image or the self-hosted runner taints a release image.</span></td><td><span class="rate hi">High</span></td><td>Frozen lockfiles, few dependencies, least-privilege workflow tokens, fork PRs on GitHub-hosted runners</td><td>Pin actions by SHA, make the runner ephemeral, sign images with cosign and publish an SBOM</td></tr>
+						<tr id="r3"><td><b>R3 · CI supply chain</b><span>A compromised action tag, base image or the self-hosted runner taints a release image.</span></td><td><span class="rate hi">High</span></td><td>Frozen lockfiles, few dependencies, least-privilege workflow tokens, fork PRs on GitHub-hosted runners, Socket on every dependency change, Trivy on images</td><td>Pin actions by SHA, make the runner ephemeral, sign images with cosign and publish an SBOM</td></tr>
 						<tr id="r1"><td><b>R1 · Docker socket is root</b><span>Orbital, Wharf and Lanthorn talk to the Docker socket; a flaw in any of them is root on the HP server.</span></td><td><span class="rate md">Medium</span></td><td>All three behind SSO, with roles; Orbital sessions in their own containers</td><td>A read-only socket proxy for Wharf and Lanthorn; rootless Docker or a separate host for Orbital sessions</td></tr>
 						<tr id="r4"><td><b>R4 · SSO bypass rules drift</b><span>A Pangolin rule wider than <code>/api/v1/*</code> exposes an app's unauthenticated web API.</span></td><td><span class="rate md">Medium</span></td><td>Bypasses limited to key-protected paths, documented per app</td><td>A Vigil HTTP check per resource that expects the sign-in page</td></tr>
 						<tr id="r5"><td><b>R5 · Master keys travel with backups</b><span>Anyone holding a volume backup plus its key can read every stored credential.</span></td><td><span class="rate md">Medium</span></td><td>Keys can come from the environment instead of <code>/data</code></td><td>Keys in Coffer and offline; encrypt the NAS backup share</td></tr>
@@ -155,8 +157,8 @@
 						<tr id="r9"><td><b>R9 · Sensitive data on the NAS</b><span>Meeting audio, transcripts and secrets in backups.</span></td><td><span class="rate md">Medium</span></td><td>Data stays on my hardware; Saga items can be client-encrypted</td><td>Retention limits for Debrief audio; encrypted shares</td></tr>
 						<tr id="r6"><td><b>R6 · The same API key in several apps</b><span>Pangolin's key lives in Vigil and Traffic Viewer, Arcane's in Vigil and Lanthorn.</span></td><td><span class="rate md">Medium</span></td><td>Sealed separately in each app</td><td>One scoped, read-only key per app, on a rotation schedule</td></tr>
 						<tr id="r10"><td><b>R10 · Single points of failure</b><span>The HP server, Pangolin Cloud and the home connection.</span></td><td><span class="rate md">Medium</span></td><td>Monitoring on the NAS, a heartbeat outside the house</td><td>A written restore runbook, and a restore drill twice a year</td></tr>
-						<tr id="r11"><td><b>R11 · Leaks through docs and screenshots</b><span>Public repos show real names, addresses or tokens. This review found some.</span></td><td><span class="rate md">Medium</span></td><td>Demo data for new screenshots</td><td>Replace the leaking images; generate screenshots in CI from demo data only</td></tr>
-						<tr id="r12"><td><b>R12 · Unpatched images and dependencies</b><span>Base images and dev dependencies age between manual updates.</span></td><td><span class="rate md">Medium</span></td><td>Few dependencies to begin with</td><td>Renovate, with CI as the gate</td></tr>
+						<tr id="r11"><td><b>R11 · Leaks through docs and screenshots</b><span>Public repos show real names, addresses or tokens. This review found some.</span></td><td><span class="rate md">Medium</span></td><td>Demo data for new screenshots; GitGuardian catches secrets in commits, but not in images</td><td>Replace the leaking images; generate screenshots in CI from demo data only</td></tr>
+						<tr id="r12"><td><b>R12 · Unpatched images and dependencies</b><span>Base images and dev dependencies age between manual updates.</span></td><td><span class="rate md">Medium</span></td><td>Few dependencies to begin with; Trivy flags known CVEs</td><td>Renovate to act on what Trivy finds, with CI as the gate</td></tr>
 						<tr id="r7"><td><b>R7 · Local logins without MFA</b><span>Coffer, Wharf, Helm, Saga and Traffic Viewer rely on their own passwords behind SSO.</span></td><td><span class="rate lo">Low</span></td><td>Pangolin SSO in front of all of them</td><td>OIDC through Authentik, starting with Coffer</td></tr>
 						<tr id="r13"><td><b>R13 · Data sent to model providers</b><span>Debrief summaries and Orbital sessions send text to Anthropic or another provider.</span></td><td><span class="rate lo">Low</span></td><td>Opt-in per app; audio and full transcripts stay home</td><td>Note per app what leaves, and keep a local-model option open</td></tr>
 					</tbody>
@@ -184,7 +186,7 @@
 					<h2>What isn't yet</h2>
 					<ul class="ticks gaps-list">
 						<li>AI agents hold real credentials and can read untrusted text.</li>
-						<li>The build pipeline trusts tags, a long-lived runner and unsigned images.</li>
+						<li>The build pipeline trusts tags, a long-lived runner and unsigned images, and Semgrep and Trivy don't cover the vitafortis repos yet.</li>
 						<li>Half the apps don't speak OIDC.</li>
 						<li>Keys, backups and restores have no written process.</li>
 						<li>Public screenshots weren't reviewed until now.</li>
@@ -203,7 +205,7 @@
 			</div>
 			<ol class="plan">
 				<li><h3>Replace the leaking screenshots</h3><p>Re-shoot the Orbital, Debrief and open-PR images that show real names or addresses. It takes an afternoon and closes R11 today.</p><span>R11</span></li>
-				<li><h3>Lock down the build</h3><p>Pin every action by SHA, make the self-hosted runner ephemeral, add Renovate, and sign images. Covers R3 and R12.</p><span>R3 · R12</span></li>
+				<li><h3>Lock down the build</h3><p>Finish rolling Semgrep and Trivy out to the vitafortis repos, pin every action by SHA, make the self-hosted runner ephemeral, add Renovate, and sign images.</p><span>R3 · R12</span></li>
 				<li><h3>Fence in agent sessions</h3><p>Default Orbital sessions to read-only tokens and no AWS roles, and give their containers an egress allowlist.</p><span>R2</span></li>
 				<li><h3>OIDC through Authentik everywhere</h3><p>Start with Coffer, since it holds secrets, then Wharf and Helm.</p><span>R7</span></li>
 				<li><h3>Take the socket away</h3><p>Put a read-only Docker socket proxy in front of Wharf and Lanthorn, and move Orbital sessions to rootless Docker.</p><span>R1</span></li>

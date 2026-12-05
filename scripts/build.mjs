@@ -67,7 +67,7 @@ function header(root) {
 		<nav aria-label="Sections">
 			<a href="${root}#journey">The journey</a>
 			<a href="${root}architecture.html">Architecture</a>
-			<a href="${root}automation.html">Automation</a>
+			<a href="${root}pipeline.html">Pipeline</a>
 			<a href="${root}analysis.html">Analysis</a>
 		</nav>
 	</div>
@@ -280,6 +280,6 @@ ${footer(root)}
 
 /* ---------- architecture ---------- */
 
-for (const name of ['architecture', 'automation', 'analysis']) writeFileSync(`${name}.html`, fill(read(`templates/${name}.html`), ''));
+for (const name of ['architecture', 'pipeline', 'analysis']) writeFileSync(`${name}.html`, fill(read(`templates/${name}.html`), ''));
 
-console.log(`built index.html, architecture.html, automation.html, analysis.html and ${withPage.length} app pages`);
+console.log(`built index.html, architecture.html, pipeline.html, analysis.html and ${withPage.length} app pages`);
