@@ -9,6 +9,7 @@
   "tagline": "A database console for the homelab.",
   "problem": "Every app I ran kept a database inside a container: Postgres in one, a SQLite file in another, credentials spread across a dozen <code>.env</code> files. Looking inside one meant exec-ing into a container and hoping I didn't break anything.",
   "fix": "Lanthorn finds the databases itself, in Docker, <code>.env</code>, compose and Terraform files, and Arcane projects. It keeps their credentials encrypted and opens every one of them read-only.",
+  "need": "One console that finds every database across my containers and opens them read-only, without publishing a single database port.",
   "summary": "Lanthorn is one console for Postgres, MySQL, MariaDB and the SQLite files behind apps like Jellyfin, the *arrs, Vaultwarden and Home Assistant. It imports what it discovers in one click, then lets you browse tables, run queries, read plans and watch server health. Writes are opt-in per connection or unlocked for a few minutes at a time, and every query lands in an audit log. It's built for a homelab where many apps each bring their own database and nobody wants to remember where they all are.",
   "features": [
     { "title": "Discovery", "text": "Finds database containers on your Docker hosts, connection strings in app containers, credentials in <code>.env</code>, <code>compose.yaml</code> and Terraform files, and every project Arcane manages. Import them in one click." },

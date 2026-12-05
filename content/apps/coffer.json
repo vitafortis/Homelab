@@ -9,6 +9,7 @@
   "tagline": "Secrets for a small team.",
   "problem": "Passwords and keys for the lab lived in notes and chat history. Handing one to someone meant pasting it somewhere it would stay forever.",
   "fix": "Coffer keeps secrets in projects, environments and folders, with version history. One-time links work for people without an account, and the link's key never reaches the server.",
+  "need": "Secrets I host myself, with one-time links whose key never reaches the server.",
   "summary": "Coffer stores and shares secrets for a homelab or a small team. It has a web app, a CLI and a browser extension, and every read is logged. It deliberately doesn't push secrets anywhere: no syncing into clouds, CI or Kubernetes. Things that need a secret fetch it with <code>coffer get</code>, or a person copies it.",
   "features": [
     { "title": "Projects, environments, folders", "text": "Each project has its own environments (Development, Staging and Production by default) and folders like <code>/db/replica</code>. <b>Compare</b> lines a folder up across environments, so a key missing from production stands out." },

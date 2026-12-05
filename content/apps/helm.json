@@ -9,6 +9,7 @@
   "tagline": "A light control plane for the servers.",
   "problem": "Small chores like restarting a service, checking a disk or tailing a log meant SSH from whatever device I had nearby. The commands I ran were gone afterwards.",
   "fix": "Saved scripts become one-click actions across servers, next to services, file editing, a console and a full history of every run. Agents dial out to the hub, so no server opens a port.",
+  "need": "One-click chores with a history of every run, where servers dial out to a hub instead of each opening a port.",
   "summary": "Helm is OliveTin plus the useful 10% of Webmin, with a friendlier UI. A hub holds the logins, the action library, the server list and the history. A small agent on each server runs scripts, manages services and edits files, and it connects outward to the hub over HTTPS. It's Python standard library and static files, with no dependencies and no build step.",
   "features": [
     { "title": "Actions as tiles", "text": "Saved bash, sh or python3 scripts shown as one-click tiles. Run one on a server, several, or every server with a tag, with output streaming live in one tab per server." },

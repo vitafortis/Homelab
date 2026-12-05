@@ -9,6 +9,7 @@
 	"tagline": "One index for every container registry.",
 	"problem": "My images were spread across a local registry, ECR, Docker Hub and GitHub Packages. Finding which digest I'd deployed meant opening four different UIs.",
 	"fix": "Wharf syncs every registry into one searchable index of tags and digests. From there I can inspect any image, download it for <code>docker load</code>, or send someone a one-time download link.",
+	"need": "One searchable index over a local registry, ECR, Docker Hub and GitHub Packages.",
 	"summary": "Wharf keeps one index of the images in all your container registries: a local <code>registry:2</code>, Harbor, Amazon ECR, Docker Hub, GitHub Packages and the Docker host it runs on. You search across all of them by tag, digest, label or platform, and inspect any image without pulling it. Downloads stream as a tar that both <code>docker load</code> and OCI tools read. It's for anyone who builds images in more than one place and wants to find them again.",
 	"features": [
 		{ "title": "Many registries, one index", "text": "Add any number of registries. Wharf syncs their repositories and tags every 30 minutes by default, or when you press <b>Sync</b>." },

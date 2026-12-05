@@ -9,6 +9,7 @@
   "tagline": "Meeting transcripts with no bot in the call.",
   "problem": "Meeting notes either didn't happen, or they meant inviting a bot into every call and sending the audio to someone else's cloud.",
   "fix": "A small recorder on my desktop notices when a meeting starts and streams the audio to my server. Debrief transcribes it, matches it to the calendar event, and has Claude write a summary and the action items, which I approve before they go anywhere.",
+  "need": "Transcripts and summaries with no bot in the call, and the audio kept on my own server.",
   "summary": "Debrief is a self-hosted meeting archive. The Debrief Recorder runs on a Mac or Windows PC and records your microphone and the computer's audio, so nothing joins the call. On the server, faster-whisper transcribes each recording, calendar sync works out which meeting it was, and Claude pulls out a summary and action items. You get a searchable archive of every meeting, with the audio kept on your own server, a NAS folder or S3.",
   "features": [
     { "title": "A recorder, not a bot", "text": "The recorder sits in the menu bar or tray. When an app takes the microphone it asks, records straight away or ignores it, per app. It captures your microphone and the call's audio on separate channels." },

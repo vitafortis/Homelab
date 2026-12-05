@@ -407,3 +407,20 @@ dialog.lightbox button { position: fixed; top: max(14px, env(safe-area-inset-top
 .diagram .tl { font-size: 11.5px; fill: var(--muted); }
 .diagram.lab svg { min-width: 640px; }
 .hero .kpis { max-width: 64rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+
+/* case study: the problem list */
+.problems { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.problems li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 8px 24px; align-items: center; padding: 14px 18px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
+.problems li > a { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: center; color: var(--fg); text-decoration: none; }
+.problems li > a > img, .problems li > a > .ph { width: 36px; height: 36px; }
+.problems li > a:hover b { color: oklch(var(--hl) var(--hc) var(--h)); }
+.problems b { display: block; font-weight: 600; }
+.problems .tagline { display: block; color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
+.problems p { margin: 0; }
+.problems .k { display: inline-block; margin-right: 10px; font: 500 0.68rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 720px) { .problems li { grid-template-columns: minmax(0, 1fr); } }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; counter-reset: rule; }
+.rules article { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; counter-increment: rule; }
+.rules article::before { content: counter(rule, decimal-leading-zero); font: 500 0.72rem/1 var(--mono); color: var(--muted); letter-spacing: 0.08em; }
+.rules h3 { margin: 10px 0 6px; }
+.rules p { margin: 0; color: var(--muted); }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Case study · homelab</title>
-<meta name="description" content="How ten homelab apps were built with Claude Code agents: how the work was split, the numbers, what made it work and what went wrong.">
+<meta name="description" content="The challenge: solve my own problems on my own infrastructure without taking on more risk. Ten problems with no off-the-shelf answer, and how AI-assisted engineering made building ten tools practical for one person.">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -21,24 +21,51 @@
 	<section class="hero compact">
 		<div class="wrap">
 			<p class="eyebrow">Case study</p>
-			<h1 style="margin-top:14px">One person, ten apps, and an agent doing most of the typing.</h1>
-			<p class="sub">From October to December 2026 I built the homelab's tools with Claude Code. This page covers how the work was split, what the repos show, the conventions and guardrails that made it work, and what went wrong.</p>
+			<h1 style="margin-top:14px">Solve my own problems, on my own hardware, without taking on more risk.</h1>
+			<p class="sub">That was the challenge. Each app here answers a problem I couldn&rsquo;t find a public solution for, or not one that kept my data at home and my network closed. Building ten tools alone wasn&rsquo;t realistic until AI agents did most of the typing, so the agents had to follow the same rules as everything else.</p>
 			<div class="kpis">
+				<div><b>10</b><span>problems without an off-the-shelf fix</span></div>
+				<div><b>0</b><span>inbound ports at home</span></div>
 				<div><b>{{n:commits}}</b><span>commits on main</span></div>
 				<div><b>{{n:share}}%</b><span>carry a Claude co-author trailer</span></div>
-				<div><b>{{n:merged}} / {{n:prs}}</b><span>pull requests merged</span></div>
-				<div><b>~{{n:median}} min</b><span>median from opened to merged</span></div>
 				<div><b>58 days</b><span>from the first repo to this site</span></div>
 			</div>
+		</div>
+	</section>
+
+	<section class="band" id="challenge">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">The challenge</p>
+				<h2>Four rules for every fix</h2>
+				<p>A homelab is easy to grow and easy to expose. Every new service is another login, another port, another place for data to leak. So nothing got added unless it kept to these.</p>
+			</div>
+			<div class="rules">
+				<article><h3>It runs on my hardware</h3><p>My data stays on my disks. Where an outside service can&rsquo;t be avoided, like the model behind Claude, it gets only what the job needs.</p></article>
+				<article><h3>No new way in</h3><p>Nothing at home listens on the internet. The tunnel dials out, and single sign-on sits in front of every app.</p></article>
+				<article><h3>The least access that works</h3><p>Read-only where reading is enough, tokens scoped to one job, cloud keys that expire.</p></article>
+				<article><h3>Boring to run</h3><p>One container, one volume, one compose file. If a fix is hard to rebuild, it becomes the next problem.</p></article>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt" id="problems">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">The problems</p>
+				<h2>Ten gaps, ten tools</h2>
+				<p>What I needed in each case, and couldn&rsquo;t find off the shelf within those rules. Open one for the full story, screenshots and its own gaps.</p>
+			</div>
+			<!-- @problems -->
 		</div>
 	</section>
 
 	<section class="band" id="split">
 		<div class="wrap">
 			<div class="lede">
-				<p class="eyebrow">Who does what</p>
-				<h2>I own the what and the merge</h2>
-				<p>The agent does most of the building. I decide what gets built and whether it ships, and automation checks everything in between.</p>
+				<p class="eyebrow">Why AI-assisted engineering</p>
+				<h2>An agent made ten tools practical for one person</h2>
+				<p>Each gap was small, but ten bespoke apps is more code than one person writes in a few months of evenings. Claude Code did most of the building. I kept the parts that decide risk: what gets built, the rules it follows, and whether it ships.</p>
 			</div>
 			<div class="split">
 				<article class="me"><span class="kind">Me</span><h3>Direction and judgment</h3><ul><li>Pick the problem worth solving</li><li>Write the issue and the acceptance bar</li><li>Set conventions: stack, theme, security rules</li><li>Read the diff, try the build, merge or send it back</li><li>Hold the keys: tokens, master keys, AWS roles</li></ul></article>
@@ -64,10 +91,10 @@
 	</section>
 
 	<!-- ============ CONVENTIONS ============ -->
-	<section class="band alt" id="conventions">
+	<section class="band" id="conventions">
 		<div class="wrap">
 			<div class="lede">
-				<p class="eyebrow">What made it work</p>
+				<p class="eyebrow">Building fast without drifting</p>
 				<h2>Decisions made once, written down</h2>
 				<p>The agent is fastest when it doesn't have to choose. Every app uses the same stack, the same secret handling, the same look and the same way to run, and the repos with a <code>CLAUDE.md</code> spell these out for the session. Each app took less steering than the one before.</p>
 			</div>
@@ -82,12 +109,12 @@
 		</div>
 	</section>
 
-	<section class="band" id="guardrails">
+	<section class="band alt" id="guardrails">
 		<div class="wrap">
 			<div class="lede">
-				<p class="eyebrow">Guardrails</p>
-				<h2>Trust the checks, not the agent</h2>
-				<p>The agent is capable and sometimes confidently wrong. These limit what a bad change, or a bad prompt, can do.</p>
+				<p class="eyebrow">Keeping risk flat</p>
+				<h2>The agent follows the rules too</h2>
+				<p>An agent with access to my repos and my lab is itself a new risk. It&rsquo;s capable and sometimes confidently wrong, so these limit what a bad change, or a bad prompt, can do.</p>
 			</div>
 			<div class="sum-cards">
 				<article><h3>A box per session</h3><p>Orbital runs each session in its own container with a GitHub token scoped to the repo. Model and MCP credentials arrive as files only that session can read.</p></article>
@@ -100,12 +127,12 @@
 		</div>
 	</section>
 
-	<section class="band alt" id="wrong">
+	<section class="band" id="wrong">
 		<div class="wrap">
 			<div class="lede">
 				<p class="eyebrow">What went wrong</p>
-				<h2>The mistakes were mine to catch</h2>
-				<p>None of these were the model being bad at code. They're places where speed got ahead of review.</p>
+				<h2>Where exposure crept in anyway</h2>
+				<p>The goal was no new risk, and these are the places I missed it. None were the model being bad at code. They&rsquo;re places where speed got ahead of review.</p>
 			</div>
 			<div class="wrong-list">
 				<div class="item"><i class="sev hi"></i><h3>Screenshots leaked real details</h3><p>READMEs showed internal addresses, real account names and once a generated private key. An audit found them in seven repos. They're replaced with demo-data shots, but the old images stay in git history.</p></div>
@@ -118,13 +145,14 @@
 		</div>
 	</section>
 
-	<section class="band" id="lessons">
+	<section class="band alt" id="lessons">
 		<div class="wrap">
 			<div class="lede">
 				<p class="eyebrow">Lessons</p>
-				<h2>What I'd tell a team trying this</h2>
+				<h2>What I&rsquo;d tell anyone trying this</h2>
 			</div>
 			<ol class="lessons">
+				<li><b>Set the rules before the first app.</b> <span>Decide what you won&rsquo;t accept, such as open ports, data held elsewhere or broad tokens, and judge every fix against it. It&rsquo;s easier to say no to a shortcut that way.</span></li>
 				<li><b>Write the conventions down first.</b> <span>A <code>CLAUDE.md</code> with the stack, the checks to run and the security rules costs an hour and saves steering on every task.</span></li>
 				<li><b>Keep merge rights human.</b> <span>Let agents branch, commit and open pull requests, and make merging a decision someone owns.</span></li>
 				<li><b>Put gates where reviewers get tired.</b> <span>Supply chain, static analysis, secrets and image scans catch what a quick read misses.</span></li>

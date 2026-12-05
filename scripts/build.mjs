@@ -223,9 +223,15 @@ const appGrid = (root) =>
 ${apps.map((a) => `\t\t\t\t<a class="app-card hue" style="--h:${a.hue}" href="${root}apps/${a.slug}.html">${logo(a, root)}<span><b>${esc(a.name)}</b><span class="tagline">${esc(a.tagline)}</span></span><span class="when">${esc(a.when)}</span></a>`).join('\n')}
 			</div>`;
 
+const problemList = (root) =>
+	`<ol class="problems">
+${apps.map((a) => `\t\t\t\t<li class="hue" style="--h:${a.hue}"><a href="${root}apps/${a.slug}.html">${logo(a, root)}<span><b>${esc(a.name)}</b><span class="tagline">${esc(a.tagline)}</span></span></a><p><span class="k">Needed</span>${a.need}</p></li>`).join("\n")}
+			</ol>`;
+
 const renderPage = (name) =>
 	numbers(fill(read(`templates/${name}.html`), ''))
 		.replace('<!-- @apps -->', appGrid(''))
+		.replace('<!-- @problems -->', problemList(''))
 		.replace('<!-- @commits -->', commitChart())
 		.replace('<!-- @timeline -->', timeline())
 		.replace('<!-- @journey -->', apps.map((a) => chapter(a, '')).join('\n\n'));

@@ -14,6 +14,7 @@ fields marked (html), which may use <code>, <b> and <a href> only.
   "tagline": "A database console for the homelab.",
   "problem": "(html) 1–3 sentences, first person, the annoyance that started it",
   "fix": "(html) 1–3 sentences, what it does about it",
+  "need": "(html) one sentence, what I needed that I couldn’t find off the shelf (shown on the case study)",
   "summary": "(html) one paragraph, 3–5 sentences, what it is and who it's for",
   "features": [ { "title": "Read-only by default", "text": "(html) 1–2 sentences" } ],   // 6–10
   "shots": [                                // 4–8, best first; first is the hero

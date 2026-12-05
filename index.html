@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Homelab · nmkoester</title>
-<meta name="description" content="A case study in AI-assisted engineering: ten self-hosted homelab apps built with Claude Code agents, the pipeline around them, the architecture and an honest security review.">
+<meta name="description" content="Solving my own problems on my own infrastructure without taking on more risk: ten self-hosted apps for gaps with no off-the-shelf answer, built with AI agents.">
 <meta property="og:title" content="Homelab · nmkoester">
-<meta property="og:description" content="Ten self-hosted apps built with AI agents in two months: how the work was split, the pipeline that checks it and what went wrong.">
+<meta property="og:description" content="Ten problems I couldn&rsquo;t find a public solution for, solved on my own hardware with no new way in, and built with AI agents.">
 <meta property="og:image" content="assets/shots/vigil/overview-1200.webp">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
@@ -34,11 +34,11 @@
 <main id="top">
 	<section class="hero">
 		<div class="wrap">
-			<p class="eyebrow">A case study in AI-assisted engineering</p>
-			<h1 style="margin-top:16px">Ten self-hosted apps, built with AI agents.</h1>
-			<p class="sub">In two months a NAS, a server and a tunnel turned into ten tools, each fixing one annoyance in my homelab. Claude Code wrote most of the code, in sessions on my own hardware. I chose the problems, set the rules, and reviewed and merged every pull request.</p>
+			<p class="eyebrow">A case study in self-hosting with AI agents</p>
+			<h1 style="margin-top:16px">My own problems, solved on my own hardware.</h1>
+			<p class="sub">The challenge: fix the problems I kept hitting without taking on more risk. No data handed to someone else&rsquo;s cloud, no ports open at home. When I couldn&rsquo;t find a public solution that fit, I built one. That came to ten apps in two months, with Claude Code doing most of the typing and me deciding what ships.</p>
 			<div class="kpis">
-				<div><b>10</b><span>apps, all self-hosted</span></div>
+				<div><b>10</b><span>problems without an off-the-shelf fix</span></div>
 				<div><b>424</b><span>commits across 11 repos</span></div>
 				<div><b>71%</b><span>of commits credit Claude</span></div>
 				<div><b>101</b><span>pull requests merged</span></div>
@@ -55,8 +55,8 @@
 		<div class="wrap">
 			<div class="lede">
 				<p class="eyebrow">The apps</p>
-				<h2>Ten problems, ten tools</h2>
-				<p>Each one solves a single problem. Open one for its features, screenshots, security notes and gaps.</p>
+				<h2>Ten gaps, ten tools</h2>
+				<p>Each one fills a gap I couldn&rsquo;t fill with something off the shelf without opening the network or giving my data away. Open one for its features, screenshots, security notes and limits.</p>
 			</div>
 			<div class="app-grid">
 				<a class="app-card hue" style="--h:292" href="apps/lanthorn.html"><img class="" src="assets/logos/lanthorn.svg" alt=""><span><b>Lanthorn</b><span class="tagline">A database console for the homelab.</span></span><span class="when">October 2026</span></a>
@@ -149,7 +149,7 @@
 		<div class="wrap">
 			<div class="lede">
 				<p class="eyebrow">How it gets built</p>
-				<h2>An agent writes it, gates check it, I merge it</h2>
+				<h2>AI agents build it, inside the same rules</h2>
 				<p>A labelled issue starts a Claude Code session. CI and five security tools check its pull request, and app code reaches <code>main</code> only when I merge it. After that, it builds, deploys and is watched without me.</p>
 			</div>
 			<figure class="diagram sdlc" style="margin:0">
@@ -206,7 +206,7 @@
 				</svg>
 			</figure>
 
-			<p class="more-link"><a href="case-study.html">What worked and what didn't →</a> <a href="pipeline.html">Every stage, gate and workflow →</a></p>
+			<p class="more-link"><a href="case-study.html">The challenge, the rules and what went wrong →</a> <a href="pipeline.html">Every stage, gate and workflow →</a></p>
 		</div>
 	</section>
 
