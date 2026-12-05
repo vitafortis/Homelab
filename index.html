@@ -185,7 +185,14 @@
 							</ul>
 							<div class="links"><a href="https://github.com/vitafortis/Pangolin-traffic-viewer">github.com/vitafortis/Pangolin-traffic-viewer</a></div>
 						</div>
-						<div class="poster"><div><img src="assets/logos/traffic.svg" alt=""><p class="big">A globe of everyone reaching the lab</p><p>Arcs from each visitor's origin to the site, countries shaded by volume.</p></div></div>
+						<div class="gallery">
+							<button class="shot" type="button"><img src="assets/shots/traffic-globe.webp" alt="Traffic Viewer: requests arcing across a 3D globe" width="1600" height="1000" loading="lazy"><span class="cap">Globe</span></button>
+							<div class="thumbs">
+								<button class="shot" type="button"><img src="assets/shots/traffic-filtered.webp" alt="Traffic Viewer: traffic filtered to one country" width="1600" height="1000" loading="lazy"><span class="cap">Filtered</span></button>
+								<button class="shot" type="button"><img src="assets/shots/traffic-alerts.webp" alt="Traffic Viewer: alert rules and what they fired" width="1600" height="1000" loading="lazy"><span class="cap">Alerts</span></button>
+								<button class="shot tall" type="button"><img src="assets/shots/traffic-phone.webp" alt="Traffic Viewer on a phone" width="600" height="1298" loading="lazy"><span class="cap">Phone</span></button>
+							</div>
+						</div>
 					</div>
 				</article>
 
@@ -574,7 +581,7 @@
 						<div class="item"><i class="sev md"></i><h3>Alerts set up three times</h3><p>Vigil, Lanthorn and Traffic Viewer each keep their own Slack and ntfy settings. Routing the other two through Vigil would put quiet hours and grouping in one place.</p></div>
 						<div class="item"><i class="sev md"></i><h3>Backups are uneven</h3><p>Saga snapshots and Lanthorn's dumps go to the NAS on a schedule. For the rest, I back up the <code>/data</code> volume myself.</p></div>
 						<div class="item"><i class="sev md"></i><h3>Stack outliers</h3><p>Helm, Traffic Viewer and Debrief look like the rest but are built differently, so changes to the shared pieces don't reach them for free.</p></div>
-						<div class="item"><i class="sev lo"></i><h3>Names and hues</h3><p>Lanthorn's README still says pg·modern, and Helm lives in the <code>server-control</code> repo. Saga and Lanthorn share violet, and Helm borrows Orbital's blue.</p></div>
+						<div class="item"><i class="sev lo"></i><h3>Names and hues</h3><p>Helm lives in the <code>server-control</code> repo. Saga and Lanthorn share violet, and Helm borrows Orbital's blue.</p></div>
 					</div>
 				</div>
 			</div>
