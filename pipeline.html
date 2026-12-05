@@ -36,6 +36,70 @@
 		</div>
 	</section>
 
+	<section class="band" id="sdlc">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">The lifecycle</p>
+				<h2>Who does each step</h2>
+				<p>Each lane is a person or a system. I write the issue and merge the pull request. Everything else is started by the step before it, and when something fails it loops back.</p>
+			</div>
+			<figure class="diagram sdlc" style="margin:0">
+				<svg viewBox="0 0 1100 536" role="img" aria-labelledby="sdlc-t sdlc-d">
+					<title id="sdlc-t">How a change ships</title>
+					<desc id="sdlc-d">Swimlanes for me, Orbital, GitHub and the homelab. I write a labelled Linear issue; an Orbital rule starts a Claude Code session, which opens a pull request. GitHub Actions CI, Socket, Semgrep, DryRun and GitGuardian check it; findings go back to the session. I review and merge. Actions builds the image, Trivy scans it and it is pushed to GHCR. Arcane deploys it on the HP server and Vigil watches it; if it fails I get an alert, which becomes a new issue.</desc>
+					<defs><marker id="sdlc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" style="fill: var(--fg); opacity: 0.75"/></marker></defs>
+					<text class="lbl" x="180" y="20" text-anchor="middle">Plan</text>
+					<text class="lbl" x="300" y="20" text-anchor="middle">Code</text>
+					<text class="lbl" x="420" y="20" text-anchor="middle">Verify</text>
+					<text class="lbl" x="540" y="20" text-anchor="middle">Review</text>
+					<text class="lbl" x="660" y="20" text-anchor="middle">Build</text>
+					<text class="lbl" x="780" y="20" text-anchor="middle">Release</text>
+					<text class="lbl" x="900" y="20" text-anchor="middle">Deploy</text>
+					<text class="lbl" x="1020" y="20" text-anchor="middle">Operate</text>
+					<g transform="translate(0 16)">
+					<rect class="lane" x="10" y="56" width="1080" height="90" rx="12"/><text class="tt" x="26" y="98">Me</text><text class="small" x="26" y="118">plan · merge</text>
+					<rect class="lane" x="10" y="156" width="1080" height="90" rx="12"/><text class="tt" x="26" y="198">Orbital</text><text class="small" x="26" y="218">on the HP server</text>
+					<rect class="lane" x="10" y="256" width="1080" height="90" rx="12"/><text class="tt" x="26" y="298">GitHub</text><text class="small" x="26" y="318">Actions · apps</text>
+					<rect class="lane" x="10" y="356" width="1080" height="90" rx="12"/><text class="tt" x="26" y="398">Homelab</text><text class="small" x="26" y="418">Arcane · Vigil</text>
+					<g><rect class="box" x="128" y="66" width="104" height="70" rx="10"/><image href="assets/logos/brands/linear.svg" x="137" y="75" width="15" height="15"/><text class="app-t" x="138" y="108" style="font-weight:600">Issue</text><text class="small" x="138" y="125" style="font-size:11px">with a label</text></g>
+					<g><rect class="box" x="128" y="166" width="104" height="70" rx="10"/><image href="assets/logos//orbital.svg" x="137" y="175" width="15" height="15"/><text class="app-t" x="138" y="208" style="font-weight:600">Rule fires</text><text class="small" x="138" y="225" style="font-size:11px">starts a session</text></g>
+					<g><rect class="box" x="248" y="166" width="104" height="70" rx="10"/><image href="assets/logos/brands/claude.svg" x="257" y="175" width="15" height="15"/><text class="app-t" x="258" y="208" style="font-weight:600">Claude Code</text><text class="small" x="258" y="225" style="font-size:11px">opens a PR</text></g>
+					<g><rect class="box" x="368" y="266" width="104" height="70" rx="10"/><image href="assets/logos/brands/githubactions.svg" x="377" y="275" width="15" height="15"/><image href="assets/logos/brands/socket.svg" x="395" y="275" width="15" height="15"/><image href="assets/logos/brands/semgrep.svg" x="413" y="275" width="15" height="15"/><image href="assets/logos/brands/dryrun.png" x="431" y="275" width="15" height="15"/><image href="assets/logos/brands/gitguardian.svg" x="449" y="275" width="15" height="15"/><text class="app-t" x="378" y="308" style="font-weight:600">PR checks</text><text class="small" x="378" y="325" style="font-size:11px">CI and 4 gates</text></g>
+					<g><rect class="box" x="488" y="66" width="104" height="70" rx="10"/><image href="assets/logos/brands/github.svg" x="497" y="75" width="15" height="15"/><text class="app-t" x="498" y="108" style="font-weight:600">Review</text><text class="small" x="498" y="125" style="font-size:11px">squash, merge</text></g>
+					<g><rect class="box" x="608" y="266" width="104" height="70" rx="10"/><image href="assets/logos/brands/githubactions.svg" x="617" y="275" width="15" height="15"/><image href="assets/logos/brands/docker.svg" x="635" y="275" width="15" height="15"/><image href="assets/logos/brands/trivy.svg" x="653" y="275" width="15" height="15"/><text class="app-t" x="618" y="308" style="font-weight:600">Build, scan</text><text class="small" x="618" y="325" style="font-size:11px">Buildx · Trivy</text></g>
+					<g><rect class="box" x="728" y="266" width="104" height="70" rx="10"/><image href="assets/logos/brands/github.svg" x="737" y="275" width="15" height="15"/><text class="app-t" x="738" y="308" style="font-weight:600">GHCR</text><text class="small" x="738" y="325" style="font-size:11px">:latest + tag</text></g>
+					<g><rect class="box" x="848" y="366" width="104" height="70" rx="10"/><image href="assets/logos/brands/arcane.svg" x="857" y="375" width="15" height="15"/><text class="app-t" x="858" y="408" style="font-weight:600">Deploy</text><text class="small" x="858" y="425" style="font-size:11px">Arcane recreates</text></g>
+					<g><rect class="box" x="968" y="366" width="104" height="70" rx="10"/><image href="assets/logos//vigil.svg" x="977" y="375" width="15" height="15"/><text class="app-t" x="978" y="408" style="font-weight:600">Watch</text><text class="small" x="978" y="425" style="font-size:11px">Vigil checks it</text></g>
+					<g><rect class="box" x="968" y="66" width="104" height="70" rx="10"/><image href="assets/logos/brands/ntfy.svg" x="977" y="75" width="15" height="15"/><image href="assets/logos/brands/slack.svg" x="995" y="75" width="15" height="15"/><text class="app-t" x="978" y="108" style="font-weight:600">Alert</text><text class="small" x="978" y="125" style="font-size:11px">only if it fails</text></g>
+					<path class="wire" d="M180 136V164" marker-end="url(#sdlc-arrow)"/>
+					<path class="wire" d="M232 201H246" marker-end="url(#sdlc-arrow)"/>
+					<path class="wire" d="M300 236V301H366" marker-end="url(#sdlc-arrow)"/>
+					<text class="wl" x="294" y="290" text-anchor="end">pull request</text>
+					<path class="wire dash" d="M420 266V218H354" marker-end="url(#sdlc-arrow)"/>
+					<text class="wl" x="426" y="238">findings</text>
+					<path class="wire" d="M472 291H540V138" marker-end="url(#sdlc-arrow)"/>
+					<text class="wl" x="480" y="284">all green</text>
+					<path class="wire" d="M592 101H660V264" marker-end="url(#sdlc-arrow)"/>
+					<text class="wl" x="598" y="94">merge to main</text>
+					<path class="wire" d="M712 301H726" marker-end="url(#sdlc-arrow)"/>
+					<path class="wire" d="M832 301H900V364" marker-end="url(#sdlc-arrow)"/>
+					<text class="wl" x="840" y="294">new image</text>
+					<path class="wire" d="M952 401H966" marker-end="url(#sdlc-arrow)"/>
+					<path class="wire dash" d="M1020 366V138" marker-end="url(#sdlc-arrow)"/>
+					<text class="wl" x="1026" y="256">down or</text>
+					<text class="wl" x="1026" y="270">unhealthy</text>
+					<path class="wire dash" d="M1020 66V44H180V64" marker-end="url(#sdlc-arrow)"/>
+					<text class="wl" x="600" y="39" text-anchor="middle">the alert becomes a new issue</text>
+					<path class="wire" d="M24 486H64"/><text class="small" x="74" y="490">runs on its own</text>
+					<path class="wire dash" d="M214 486H254"/><text class="small" x="264" y="490">only when something fails</text>
+					<rect class="lane" x="450" y="476" width="20" height="20" rx="5"/><text class="small" x="480" y="490">a lane is who, or what, does the step</text>
+					</g>
+				</svg>
+			</figure>
+
+		</div>
+	</section>
+
 	<section class="band alt" id="pipeline">
 		<div class="wrap">
 			<div class="lede">

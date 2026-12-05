@@ -150,6 +150,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .diagram .wire.dash { stroke-dasharray: 5 4; }
 .diagram .num circle { fill: var(--fg); }
 .diagram .num text { fill: var(--bg); font: 600 11px var(--mono); }
+.diagram .lane { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
+.diagram .wl { font-family: var(--mono); font-size: 10.5px; fill: var(--muted); }
 .diagram .accent { fill: oklch(var(--hl) var(--hc) var(--h) / var(--soft)); stroke: oklch(var(--hl) var(--hc) var(--h) / 0.6); stroke-width: 1.2; }
 .wires { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px 28px; margin-top: 22px; padding: 0; list-style: none; counter-reset: w; }
 .wires li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; font-size: 0.9rem; }

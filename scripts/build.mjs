@@ -117,7 +117,8 @@ const fill = (tpl, root) =>
 		.replaceAll('{{root}}', root)
 		.replace('<!-- @header -->', header(root))
 		.replace('<!-- @footer -->', footer(root))
-		.replace('<!-- @network -->', read('templates/network.html').replaceAll('{{root}}', root));
+		.replace('<!-- @network -->', read('templates/network.html').replaceAll('{{root}}', root))
+		.replace('<!-- @sdlc -->', read('templates/sdlc.html').replaceAll('{{root}}', root));
 
 /* ---------- homepage ---------- */
 
