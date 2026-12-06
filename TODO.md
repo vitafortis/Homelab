@@ -6,6 +6,8 @@ Parked on 6 December 2026 to get back to Vigil. Nothing here is served: `design/
 
 The case study still leans too hard on AI and reads defensively. Target audience: **security peers**.
 
+New direction (6 Dec): a discussion of AI-assisted engineering and build vs. buy (when SaaS is right, the tradeoffs). The working draft is in `design/narrative.md`.
+
 - [ ] Write the "why" in my own words (what pushed me to self-host this way). Everything below hangs off it.
 - [ ] Rewrite `templates/case-study.html` and the homepage hero to this outline:
   1. Hero: the why. Self-hosting usually trades convenience for exposure; I wanted both.
