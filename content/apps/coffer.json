@@ -7,9 +7,9 @@
   "docs": "https://vitafortis.github.io/coffer/",
   "when": "November 2026",
   "tagline": "Secrets for a small team.",
-  "problem": "Passwords and keys for the lab lived in notes and chat history. Handing one to someone meant pasting it somewhere it would stay forever.",
+  "problem": "Passwords and keys for the lab lived in notes and chat history. A password manager didn't have proper fields for them, and an enterprise secrets tool was a lot to host for what I needed.",
   "fix": "Coffer keeps secrets in projects, environments and folders, with version history. One-time links work for people without an account, and the link's key never reaches the server.",
-  "need": "Secrets I host myself, with one-time links whose key never reaches the server.",
+  "need": "Secrets on my own server with proper fields, without forcing them into a password manager or running an enterprise tool for simple needs.",
   "summary": "Coffer stores and shares secrets for a homelab or a small team. It has a web app, a CLI and a browser extension, and every read is logged. It deliberately doesn't push secrets anywhere: no syncing into clouds, CI or Kubernetes. Things that need a secret fetch it with <code>coffer get</code>, or a person copies it.",
   "features": [
     { "title": "Projects, environments, folders", "text": "Each project has its own environments (Development, Staging and Production by default) and folders like <code>/db/replica</code>. <b>Compare</b> lines a folder up across environments, so a key missing from production stands out." },

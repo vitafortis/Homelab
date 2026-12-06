@@ -7,9 +7,9 @@
 	"docs": null,
 	"when": "October 2026",
 	"tagline": "Claude Code sessions on my own hardware.",
-	"problem": "I wanted Claude Code working on my repos while I was away from my desk. I didn't want to leave a laptop open, and I didn't want to give an agent my whole machine.",
+	"problem": "I wanted Claude Code working on my repos from my phone, often while I was holding my infant. If the laptop died or got closed, everything stopped until I got back to it, and I didn't want to give an agent my whole machine anyway.",
 	"fix": "Each session runs in its own container on the server, with a terminal in the browser and a reading view built for a phone. Stopping a session removes the container and keeps the repo and the conversation, so it can pick up where it left off.",
-	"need": "Agents that keep working while I’m away, each boxed in its own container, instead of an open laptop holding all my keys.",
+	"need": "Claude Code sessions I can run from my phone, each in its own container, that keep going when my laptop is closed.",
 	"summary": "Orbital starts Claude Code, Codex CLI or Gemini CLI in a fresh container per session, cloned from the repo you pick. You watch and steer it from any browser: a live overview of every session, a full terminal, and a phone-friendly view of the conversation. Linear issues and pull request reviews can start sessions on their own. It's for one person or a small team that wants coding agents running on hardware they control.",
 	"features": [
 		{ "title": "One container per session", "text": "Each session gets its own container named after the repo. Repos, home folders and conversations live in a volume, so containers are disposable." },

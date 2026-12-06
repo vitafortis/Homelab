@@ -7,9 +7,9 @@
 	"docs": null,
 	"when": "December 2026",
 	"tagline": "Uptime monitoring that finds what to watch.",
-	"problem": "With all of this running, I needed to know when something broke before someone told me. Uptime Kuma meant adding every container by hand, and one dead server sent twenty alerts.",
+	"problem": "With all of this running, I needed to know when something broke before someone told me. I tried Uptime Kuma and Peekaping. Both meant adding every container by hand, one dead server sent twenty alerts, and neither looked like the rest of my tools.",
 	"fix": "Vigil reads Pangolin and Arcane, monitors every site, resource, container and compose project, and knows what depends on what. An outage arrives as one alert that names the root cause.",
-	"need": "Monitoring that finds what to watch from Pangolin and Arcane, and sends one alert per outage instead of twenty.",
+	"need": "Monitors that set themselves up from what Pangolin and Arcane already know, one alert per outage, and a UI that matches everything else.",
 	"summary": "Vigil is a self-hosted uptime monitor for a lab that already runs Pangolin and Arcane. Connect them once and it creates a monitor for every site, resource, Docker host, container and compose project, and keeps that list current as things come and go. It runs on a different machine from what it watches, so it can still send the alert when that machine goes dark.",
 	"features": [
 		{ "title": "Discovers what to watch", "text": "Pangolin sites and resources, Arcane environments, containers and compose projects each become a monitor. Containers are keyed by name, so a recreated container keeps its history." },

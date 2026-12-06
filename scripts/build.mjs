@@ -114,6 +114,7 @@ function head(root, title, description) {
 
 const fill = (tpl, root) =>
 	tpl
+		.replace('<!-- @buy -->', read('templates/buy.html'))
 		.replace(/\{\{brand:([a-z]+)\}\}/g, (_, b) => `<img class="brand-ico" src="${root}assets/logos/brands/${b}.svg" alt="">`)
 		.replaceAll('{{root}}', root)
 		.replace('<!-- @header -->', header(root))

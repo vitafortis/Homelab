@@ -6,17 +6,17 @@ Parked on 6 December 2026 to get back to Vigil. Nothing here is served: `design/
 
 The case study still leans too hard on AI and reads defensively. Target audience: **security peers**.
 
-New direction (6 Dec): a discussion of AI-assisted engineering and build vs. buy (when SaaS is right, the tradeoffs). The working draft is in `design/narrative.md`.
+Working copy of the story: the "Homelab narrative" doc (https://claude.ai/artifact/BVhyRu5s2NbukB2j88NyaN). Focus is architecture and risk; the apps come second.
 
-- [ ] Write the "why" in my own words (what pushed me to self-host this way). Everything below hangs off it.
-- [ ] Rewrite `templates/case-study.html` and the homepage hero to this outline:
+- [x] Write the "why" in my own words (what pushed me to self-host this way). Everything below hangs off it.
+- [x] Rewrite `templates/case-study.html` and the homepage hero to this outline:
   1. Hero: the why. Self-hosting usually trades convenience for exposure; I wanted both.
   2. Threat model: what's protected, from whom, and the four rules.
   3. Ten gaps: each problem, and the control the app adds or the exposure it removes (`need` in `content/apps/*.json`).
   4. Architecture and controls: the lab diagram and the security summary.
   5. How it's built: one section. Claude Code is part of the toolchain, under the same controls. Numbers become a side note.
   6. Known gaps: a short ranked backlog with fixes, replacing "What went wrong".
-- [ ] Re-check every `need` line; name alternatives I actually evaluated where I can.
+- [x] Re-check every `need` line; name alternatives I actually evaluated where I can.
 
 ## Logos
 

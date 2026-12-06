@@ -7,9 +7,9 @@
   "docs": null,
   "when": "November 2026",
   "tagline": "Paste and file sharing between my own devices.",
-  "problem": "Moving a snippet, a screenshot or a config file from one of my devices to another meant emailing it to myself.",
+  "problem": "I didn't trust ad-supported paste sites for one-off sharing, and uploading to a cloud drive just to move a file across my own network was overhead I didn't want. Setting up a new machine meant emailing scripts to myself.",
   "fix": "Every paste or file gets a short numeric code. On the other device I type the code, scan the QR code or follow the link.",
-  "need": "A drop box between my own devices that doesn’t send my files through someone else’s service.",
+  "need": "Quick sharing between my own machines with no ad-supported site or cloud upload in the middle, and a CLI for pushing scripts and files onto a new machine.",
   "summary": "Saga is a self-hosted paste and file drop for moving things between your own devices. Pastes and files expire on a schedule you pick, can open only once, and can be encrypted on your device before they leave it. Collections go further: a named set of dotfiles and keys that sets up a new machine with one command.",
   "features": [
     { "title": "Pastes", "text": "Plain text with line numbers, wrapping, copy, a raw view and download." },

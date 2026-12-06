@@ -9,7 +9,7 @@
 	"tagline": "One page with every service behind Pangolin.",
 	"problem": "Every service I put behind Pangolin got its own subdomain, and I kept forgetting which one was which. A dashboard I had to edit by hand was always out of date.",
 	"fix": "Atrium asks Pangolin which web services exist and shows them as tiles with icons and up/down status. Add a resource in Pangolin and it appears on the page. There's no list to keep up to date.",
-	"need": "A start page that builds itself from Pangolin, so it never drifts and never needs editing.",
+	"need": "A start page that builds itself from what's already in Pangolin, so I never register a tile by hand.",
 	"summary": "Atrium is a start page for a lab that runs behind Pangolin. It reads your resources through a read-only API key every minute, keeps the ones you can open in a browser, and groups them by their Pangolin label. It has no port of its own, so Pangolin's single sign-on is the only way to reach it, and every tile still opens through Pangolin.",
 	"features": [
 		{ "title": "Finds services on its own", "text": "Every enabled HTTP resource with a hostname becomes a tile. Raw TCP, UDP and SSH resources, wildcards and anything labelled <code>hidden</code> stay off the page." },

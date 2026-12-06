@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Case study · homelab</title>
-<meta name="description" content="The challenge: solve my own problems on my own infrastructure without taking on more risk. Ten problems with no off-the-shelf answer, and how AI-assisted engineering made building ten tools practical for one person.">
+<meta name="description" content="Building tools to fit my workflow with Claude Code, without making my homelab easier to break into: the rules, what I pay someone else to run, the architecture, how the agent is kept in check, and the risks still open.">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -32,78 +32,242 @@
 	<section class="hero compact">
 		<div class="wrap">
 			<p class="eyebrow">Case study</p>
-			<h1 style="margin-top:14px">Solve my own problems, on my own hardware, without taking on more risk.</h1>
-			<p class="sub">That was the challenge. Each app here answers a problem I couldn&rsquo;t find a public solution for, or not one that kept my data at home and my network closed. Building ten tools alone wasn&rsquo;t realistic until AI agents did most of the typing, so the agents had to follow the same rules as everything else.</p>
+			<h1 style="margin-top:14px">Tools that fit how I work, without a bigger attack surface.</h1>
+			<p class="sub">Most of my gripes with existing tools came down to cost, missing features or how they looked. So I used Claude Code to build tools that fit how I work, instead of changing how I work to fit the tools. The rule the whole way was that none of it could make my homelab easier to break into than it already was.</p>
 			<div class="kpis">
-				<div><b>10</b><span>problems without an off-the-shelf fix</span></div>
 				<div><b>0</b><span>inbound ports at home</span></div>
-				<div><b>424</b><span>commits on main</span></div>
-				<div><b>71%</b><span>carry a Claude co-author trailer</span></div>
-				<div><b>58 days</b><span>from the first repo to this site</span></div>
+				<div><b>13</b><span>risks tracked</span></div>
+				<div><b class="bad">2</b><span>rated high</span></div>
+				<div><b>10</b><span>apps built in 58 days</span></div>
 			</div>
 		</div>
 	</section>
 
-	<section class="band" id="challenge">
+	<section class="band" id="start">
 		<div class="wrap">
 			<div class="lede">
-				<p class="eyebrow">The challenge</p>
-				<h2>Four rules for every fix</h2>
-				<p>A homelab is easy to grow and easy to expose. Every new service is another login, another port, another place for data to leak. So nothing got added unless it kept to these.</p>
+				<p class="eyebrow">How it started</p>
+				<h2>It started with databases</h2>
+				<p>Every app I ran kept its own database in a container, and looking inside one meant adding a connection string by hand. I wanted something that found them and connected on its own. That became <a href="apps/lanthorn.html">Lanthorn</a>, and it grew from there.</p>
+				<p>The one I use most came from a smaller moment. I wanted to keep Claude Code working from my phone, often while holding my infant. If the laptop died or got closed, everything stopped until I got back to it. <a href="apps/orbital.html">Orbital</a> runs each session in its own container on my server, so I can steer it from anywhere and the agent never gets my whole machine.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt" id="rules">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Threat model</p>
+				<h2>What I&rsquo;m protecting, and the rules</h2>
+				<p>What&rsquo;s at stake is my data, my home network and the credentials that reach my cloud accounts. The threats I plan for are internet scanning, a breached vendor, a bad dependency or build step, and an agent following an instruction it shouldn&rsquo;t. Every new tool, mine or someone else&rsquo;s, has to keep to these four rules.</p>
 			</div>
 			<div class="rules">
-				<article><h3>It runs on my hardware</h3><p>My data stays on my disks. Where an outside service can&rsquo;t be avoided, like the model behind Claude, it gets only what the job needs.</p></article>
+				<article><h3>Data stays on my hardware</h3><p>Where an outside service can&rsquo;t be avoided, like the model behind Claude, it gets only what the job needs.</p></article>
 				<article><h3>No new way in</h3><p>Nothing at home listens on the internet. The tunnel dials out, and single sign-on sits in front of every app.</p></article>
-				<article><h3>The least access that works</h3><p>Read-only where reading is enough, tokens scoped to one job, cloud keys that expire.</p></article>
-				<article><h3>Boring to run</h3><p>One container, one volume, one compose file. If a fix is hard to rebuild, it becomes the next problem.</p></article>
+				<article><h3>Least access that works</h3><p>Read-only where reading is enough, tokens scoped to one job, and cloud keys that expire.</p></article>
+				<article><h3>Easy to rebuild</h3><p>One container, one volume and one compose file per app. If something is hard to rebuild, I fix that first.</p></article>
 			</div>
 		</div>
 	</section>
 
-	<section class="band alt" id="problems">
+	<section class="band" id="buy">
 		<div class="wrap">
 			<div class="lede">
-				<p class="eyebrow">The problems</p>
-				<h2>Ten gaps, ten tools</h2>
-				<p>What I needed in each case, and couldn&rsquo;t find off the shelf within those rules. Open one for the full story, screenshots and its own gaps.</p>
+				<p class="eyebrow">Build, run or pay for it</p>
+				<h2>What I didn&rsquo;t build</h2>
+				<p>Building was never the default. Where a tool already does the job, has good support and keeps getting better, I run it as is. Beszel, Arcane and Scanopy are good examples. I built only where nothing fit.</p>
+				<p>Anything whose failure would stop me hearing about a failure, I pay someone else to run. That&rsquo;s why the edge is Pangolin Cloud and not self-hosted Pangolin. I don&rsquo;t want to maintain that infrastructure, the price is reasonable, and disaster recovery and uptime are their job. I could run it in the same AWS VPC as my identity provider, but I didn&rsquo;t want to manage something that critical myself. Alerts go to Slack and email goes through Resend for the same reason.</p>
+			</div>
+			<div class="table buy-table">
+				<table>
+					<thead><tr><th>Need</th><th>What I use</th><th>Run by</th><th>Why I kept it</th></tr></thead>
+					<tbody>
+						<tr><td>Public edge, TLS, SSO</td><td class="who"><img class="brand-ico" src="assets/logos/brands/pangolin.svg" alt="">Pangolin Cloud</td><td>Paid service</td><td>Too critical to run myself. No upkeep, a fair price, and disaster recovery is their job. The tunnel dials out, so nothing at home is open.</td></tr>
+						<tr><td>Alerts</td><td class="who"><img class="brand-ico" src="assets/logos/brands/slack.svg" alt="">Slack</td><td>Paid service</td><td>If the lab is down, the alert still has to get out.</td></tr>
+						<tr><td>Email</td><td class="who">Resend</td><td>Paid service</td><td>Same reason. I don&rsquo;t want to run mail delivery for alerts that have to arrive.</td></tr>
+						<tr><td>The model</td><td class="who"><img class="brand-ico" src="assets/logos/brands/claude.svg" alt="">Claude</td><td>Paid service</td><td>I can&rsquo;t self-host it. Each session sees one repo.</td></tr>
+						<tr><td>Source control, CI</td><td class="who"><img class="brand-ico" src="assets/logos/brands/github.svg" alt="">GitHub</td><td>Paid service</td><td>Mature, and the security checks run there.</td></tr>
+						<tr><td>Issue tracking</td><td class="who"><img class="brand-ico" src="assets/logos/brands/linear.svg" alt="">Linear</td><td>Paid service</td><td>Low sensitivity. Orbital polls it from inside, so there are no webhooks.</td></tr>
+						<tr><td>Identity provider</td><td class="who"><img class="brand-ico" src="assets/logos/brands/authentik.svg" alt="">Authentik</td><td>Me, in AWS</td><td>Too central to hand over, and not something to write myself.</td></tr>
+						<tr><td>Container management</td><td class="who"><img class="brand-ico" src="assets/logos/brands/arcane.svg" alt="">Arcane</td><td>Me, at home</td><td>Great features and active support. My apps build on its API.</td></tr>
+						<tr><td>Server monitoring</td><td class="who">Beszel</td><td>Me, at home</td><td>Does the job well and keeps improving.</td></tr>
+						<tr><td>Network discovery</td><td class="who">Scanopy</td><td>Me, at home</td><td>Does the job well and keeps improving.</td></tr>
+						<tr><td>Storage and backups</td><td class="who"><img class="brand-ico" src="assets/logos/brands/unraid.svg" alt="">Unraid</td><td>Me, at home</td><td>Mature, and it&rsquo;s where the backups live.</td></tr>
+						<tr><td>Uptime monitoring</td><td class="who"><img class="brand-ico" src="assets/logos/vigil.svg" alt="">Vigil</td><td>Built</td><td>I tried Uptime Kuma and Peekaping. Both needed every monitor added by hand, and neither matched the rest. Vigil&rsquo;s alerts still go out through Slack and Resend.</td></tr>
+						<tr><td>Everything else</td><td class="who">Nine more apps</td><td>Built</td><td>Where nothing fit how I work. Each one is below.</td></tr>
+					</tbody>
+				</table>
+			</div>
+
+		</div>
+	</section>
+
+	<section class="band alt" id="architecture">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Architecture</p>
+				<h2>How it fits together</h2>
+				<p>Two machines at home and a tunnel. Every connection across the edge of the home network is opened from the inside. Monitoring runs on the NAS, a different machine from the apps it watches, so it can still report when the server goes down.</p>
+			</div>
+			<figure class="diagram lab" style="margin:0">
+				<svg viewBox="0 0 1000 300" role="img" aria-labelledby="lab-t lab-d">
+					<title id="lab-t">The lab in one picture</title>
+					<desc id="lab-d">Visitors reach Pangolin Cloud over HTTPS and sign in. The home network opens an outbound tunnel to Pangolin, so nothing comes in uninvited. The HP server runs nine of the apps under Arcane; the Unraid NAS runs Vigil and holds the backups. Orbital gets short-lived AWS keys through IAM Identity Center and Authentik.</desc>
+					<defs><marker id="lab-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" style="fill: var(--fg); opacity: 0.75"/></marker></defs>
+
+					<rect class="box" x="20" y="60" width="160" height="78" rx="12"/>
+					<text class="tt" x="40" y="94">Visitors</text>
+					<text class="small" x="40" y="116">family, friends, me</text>
+
+					<rect class="box" x="250" y="50" width="210" height="98" rx="12"/>
+					<image href="assets/logos/brands/pangolin.svg" x="268" y="66" width="24" height="25"/>
+					<text class="tt" x="300" y="84">Pangolin Cloud</text>
+					<text class="small" x="270" y="112">TLS and single sign-on</text>
+					<text class="small" x="270" y="130">in front of every app</text>
+
+					<rect class="box" x="250" y="196" width="210" height="80" rx="12"/>
+					<image href="assets/logos/brands/amazonwebservices.svg" x="268" y="210" width="26" height="22"/>
+					<image href="assets/logos/brands/authentik.svg" x="300" y="213" width="16" height="16"/>
+					<text class="tt" x="324" y="227">AWS</text>
+					<text class="small" x="270" y="256">short-lived keys via SSO</text>
+
+					<rect class="zone" x="520" y="16" width="464" height="272" rx="18"/>
+					<text class="lbl" x="540" y="276">Home · no inbound ports</text>
+
+					<rect class="box" x="540" y="36" width="266" height="214" rx="14"/>
+					<image href="assets/logos/brands/hp.svg" x="558" y="52" width="18" height="18"/>
+					<text class="tt" x="584" y="67">HP server</text>
+					<image href="assets/logos/brands/arcane.svg" x="558" y="80" width="15" height="14"/>
+					<text class="small" x="580" y="92">Arcane · Docker · Newt</text>
+					<image href="assets/logos/lanthorn.svg" x="560" y="112" width="34" height="34"/>
+					<image href="assets/logos/atrium.svg" x="608" y="112" width="34" height="34"/>
+					<image href="assets/logos/debrief.svg" x="656" y="112" width="34" height="34"/>
+					<image href="assets/logos/orbital.svg" x="704" y="112" width="34" height="34"/>
+					<image href="assets/logos/traffic.svg" x="752" y="112" width="34" height="34"/>
+					<image href="assets/logos/helm.svg" x="560" y="160" width="34" height="34"/>
+					<image href="assets/logos/saga.svg" x="608" y="160" width="34" height="34"/>
+					<image href="assets/logos/wharf.svg" x="656" y="160" width="34" height="34"/>
+					<image href="assets/logos/coffer.svg" x="704" y="160" width="34" height="34"/>
+					<text class="small" x="560" y="226">nine apps, one container each</text>
+
+					<rect class="box" x="822" y="36" width="144" height="214" rx="14"/>
+					<image href="assets/logos/brands/unraid.svg" x="838" y="54" width="26" height="16"/>
+					<text class="tt" x="870" y="67">NAS</text>
+					<image href="assets/logos/vigil.svg" x="840" y="112" width="34" height="34"/>
+					<text class="app-t" x="882" y="134">Vigil</text>
+					<text class="small" x="840" y="178">watches the</text>
+					<text class="small" x="840" y="194">server from</text>
+					<text class="small" x="840" y="210">outside it</text>
+					<text class="small" x="840" y="236">+ every backup</text>
+
+					<path class="wire" d="M180 99H248" marker-end="url(#lab-arrow)"/>
+					<text class="wl" x="190" y="90">HTTPS</text>
+					<path class="wire" d="M538 99H462" marker-end="url(#lab-arrow)"/>
+					<text class="wl" x="468" y="90">tunnel out</text>
+					<path class="wire" d="M540 236H462" marker-end="url(#lab-arrow)"/>
+					<text class="wl" x="472" y="227">Orbital</text>
+				</svg>
+			</figure>
+
+			<p class="more-link"><a href="architecture.html">Trust zones, sign-in paths and what happens when each part fails →</a></p>
+		</div>
+	</section>
+
+	<section class="band" id="problems">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">The apps</p>
+				<h2>Where each app came from</h2>
+				<p>Mostly missing features, sometimes cost or how a tool looked, and in a few cases not wanting my data somewhere else. Each one runs as a single container if you want to try it.</p>
 			</div>
 			<ol class="problems">
-				<li class="hue" style="--h:292"><a href="apps/lanthorn.html"><img class="" src="assets/logos/lanthorn.svg" alt=""><span><b>Lanthorn</b><span class="tagline">A database console for the homelab.</span></span></a><p><span class="k">Needed</span>One console that finds every database across my containers and opens them read-only, without publishing a single database port.</p></li>
-				<li class="hue" style="--h:210"><a href="apps/atrium.html"><img class="" src="assets/logos/atrium.svg" alt=""><span><b>Atrium</b><span class="tagline">One page with every service behind Pangolin.</span></span></a><p><span class="k">Needed</span>A start page that builds itself from Pangolin, so it never drifts and never needs editing.</p></li>
-				<li class="hue" style="--h:200"><a href="apps/debrief.html"><img class="" src="assets/logos/debrief.svg" alt=""><span><b>Debrief</b><span class="tagline">Meeting transcripts with no bot in the call.</span></span></a><p><span class="k">Needed</span>Transcripts and summaries with no bot in the call, and the audio kept on my own server.</p></li>
-				<li class="hue" style="--h:255"><a href="apps/orbital.html"><img class="" src="assets/logos/orbital.svg" alt=""><span><b>Orbital</b><span class="tagline">Claude Code sessions on my own hardware.</span></span></a><p><span class="k">Needed</span>Agents that keep working while I’m away, each boxed in its own container, instead of an open laptop holding all my keys.</p></li>
-				<li class="hue" style="--h:48"><a href="apps/traffic.html"><img class="" src="assets/logos/traffic.svg" alt=""><span><b>Pangolin Traffic Viewer</b><span class="tagline">Who is knocking, and from where.</span></span></a><p><span class="k">Needed</span>Pangolin’s own access logs on a map, with alert rules, kept inside the lab.</p></li>
-				<li class="hue" style="--h:255"><a href="apps/helm.html"><img class="" src="assets/logos/helm.svg" alt=""><span><b>Helm</b><span class="tagline">A light control plane for the servers.</span></span></a><p><span class="k">Needed</span>One-click chores with a history of every run, where servers dial out to a hub instead of each opening a port.</p></li>
-				<li class="hue" style="--h:292"><a href="apps/saga.html"><img class="" src="assets/logos/saga.svg" alt=""><span><b>Saga</b><span class="tagline">Paste and file sharing between my own devices.</span></span></a><p><span class="k">Needed</span>A drop box between my own devices that doesn’t send my files through someone else’s service.</p></li>
-				<li class="hue" style="--h:165"><a href="apps/wharf.html"><img class="" src="assets/logos/wharf.svg" alt=""><span><b>Wharf</b><span class="tagline">One index for every container registry.</span></span></a><p><span class="k">Needed</span>One searchable index over a local registry, ECR, Docker Hub and GitHub Packages.</p></li>
-				<li class="hue" style="--h:335"><a href="apps/coffer.html"><img class="" src="assets/logos/coffer.svg" alt=""><span><b>Coffer</b><span class="tagline">Secrets for a small team.</span></span></a><p><span class="k">Needed</span>Secrets I host myself, with one-time links whose key never reaches the server.</p></li>
-				<li class="hue" style="--h:75"><a href="apps/vigil.html"><img class="" src="assets/logos/vigil.svg" alt=""><span><b>Vigil</b><span class="tagline">Uptime monitoring that finds what to watch.</span></span></a><p><span class="k">Needed</span>Monitoring that finds what to watch from Pangolin and Arcane, and sends one alert per outage instead of twenty.</p></li>
+				<li class="hue" style="--h:292"><a href="apps/lanthorn.html"><img class="" src="assets/logos/lanthorn.svg" alt=""><span><b>Lanthorn</b><span class="tagline">A database console for the homelab.</span></span></a><p><span class="k">Needed</span>Something that finds every database container and connects on its own, instead of me adding a connection string for each one.</p></li>
+				<li class="hue" style="--h:210"><a href="apps/atrium.html"><img class="" src="assets/logos/atrium.svg" alt=""><span><b>Atrium</b><span class="tagline">One page with every service behind Pangolin.</span></span></a><p><span class="k">Needed</span>A start page that builds itself from what's already in Pangolin, so I never register a tile by hand.</p></li>
+				<li class="hue" style="--h:200"><a href="apps/debrief.html"><img class="" src="assets/logos/debrief.svg" alt=""><span><b>Debrief</b><span class="tagline">Meeting transcripts with no bot in the call.</span></span></a><p><span class="k">Needed</span>Meeting transcripts and summaries without a subscription or a bot in the call, with the recordings on my own server and matched to my calendar.</p></li>
+				<li class="hue" style="--h:255"><a href="apps/orbital.html"><img class="" src="assets/logos/orbital.svg" alt=""><span><b>Orbital</b><span class="tagline">Claude Code sessions on my own hardware.</span></span></a><p><span class="k">Needed</span>Claude Code sessions I can run from my phone, each in its own container, that keep going when my laptop is closed.</p></li>
+				<li class="hue" style="--h:48"><a href="apps/traffic.html"><img class="" src="assets/logos/traffic.svg" alt=""><span><b>Pangolin Traffic Viewer</b><span class="tagline">Who is knocking, and from where.</span></span></a><p><span class="k">Needed</span>An easy way to watch Pangolin traffic, check each site is locked down, and see where geo-location restrictions are needed.</p></li>
+				<li class="hue" style="--h:255"><a href="apps/helm.html"><img class="" src="assets/logos/helm.svg" alt=""><span><b>Helm</b><span class="tagline">A light control plane for the servers.</span></span></a><p><span class="k">Needed</span>Server chores and charts for things like disk and RAM use, without OliveTin's UI or Webmin's complexity, and with the implementation risk owned by me.</p></li>
+				<li class="hue" style="--h:292"><a href="apps/saga.html"><img class="" src="assets/logos/saga.svg" alt=""><span><b>Saga</b><span class="tagline">Paste and file sharing between my own devices.</span></span></a><p><span class="k">Needed</span>Quick sharing between my own machines with no ad-supported site or cloud upload in the middle, and a CLI for pushing scripts and files onto a new machine.</p></li>
+				<li class="hue" style="--h:165"><a href="apps/wharf.html"><img class="" src="assets/logos/wharf.svg" alt=""><span><b>Wharf</b><span class="tagline">One index for every container registry.</span></span></a><p><span class="k">Needed</span>One place to manage and keep an eye on image builds across every project I was working on.</p></li>
+				<li class="hue" style="--h:335"><a href="apps/coffer.html"><img class="" src="assets/logos/coffer.svg" alt=""><span><b>Coffer</b><span class="tagline">Secrets for a small team.</span></span></a><p><span class="k">Needed</span>Secrets on my own server with proper fields, without forcing them into a password manager or running an enterprise tool for simple needs.</p></li>
+				<li class="hue" style="--h:75"><a href="apps/vigil.html"><img class="" src="assets/logos/vigil.svg" alt=""><span><b>Vigil</b><span class="tagline">Uptime monitoring that finds what to watch.</span></span></a><p><span class="k">Needed</span>Monitors that set themselves up from what Pangolin and Arcane already know, one alert per outage, and a UI that matches everything else.</p></li>
 			</ol>
 		</div>
 	</section>
 
-	<section class="band" id="split">
+	<section class="band alt" id="building">
 		<div class="wrap">
 			<div class="lede">
-				<p class="eyebrow">Why AI-assisted engineering</p>
-				<h2>An agent made ten tools practical for one person</h2>
-				<p>Each gap was small, but ten bespoke apps is more code than one person writes in a few months of evenings. Claude Code did most of the building. I kept the parts that decide risk: what gets built, the rules it follows, and whether it ships.</p>
+				<p class="eyebrow">Building with Claude</p>
+				<h2>The agent gets treated like a new vendor</h2>
+				<p>Claude Code made ten tools practical for one person. It didn&rsquo;t change who reviews, merges, patches and owns them. An agent with access to my repos and my lab is a new risk in its own right. It&rsquo;s capable and sometimes confidently wrong, so I hold it to the same scrutiny as any outside service with commit access.</p>
 			</div>
 			<div class="split">
 				<article class="me"><span class="kind">Me</span><h3>Direction and judgment</h3><ul><li>Pick the problem worth solving</li><li>Write the issue and the acceptance bar</li><li>Set conventions: stack, theme, security rules</li><li>Read the diff, try the build, merge or send it back</li><li>Hold the keys: tokens, master keys, AWS roles</li></ul></article>
 				<article><span class="kind">Claude Code</span><h3>Building</h3><ul><li>Design options, then the code</li><li>Tests, including fakes of Pangolin and Arcane</li><li>Docs, READMEs and the docs sites</li><li>Screenshots from demo data</li><li>Commits, pull requests, fixes from review</li></ul></article>
 				<article><span class="kind">Automation</span><h3>Checking and shipping</h3><ul><li>Type checks, tests and builds in Actions</li><li>Socket, Semgrep, DryRun, GitGuardian, Trivy</li><li>Multi-arch images to GHCR</li><li>Arcane deploys, Vigil watches</li><li>Alerts when something breaks</li></ul></article>
 			</div>
+			<h3 class="sub-h">What limits the agent</h3>
+			<div class="sum-cards">
+				<article><h3>Its own container</h3><p>Orbital runs each session in a fresh container with a GitHub token scoped to the repo. Model and MCP credentials arrive as files only that session can read.</p></article>
+				<article><h3>No path around review</h3><p>Agents push branches and open pull requests. App code reaches <code>main</code> only when I merge it.</p></article>
+				<article><h3>Five security tools</h3><p>Socket, Semgrep, DryRun, GitGuardian and Trivy look for different things on every change, so my review isn&rsquo;t the only check.</p></article>
+				<article><h3>Short-lived cloud access</h3><p>Sessions get AWS role keys from IAM Identity Center that expire. My own sign-in never reaches a session.</p></article>
+				<article><h3>Tests it has to keep passing</h3><p>Pure logic, such as Vigil&rsquo;s state machine, is tested directly, and end-to-end tests run against fake servers.</p></article>
+				<article><h3>Demo data only</h3><p>Screenshots come from seeded demo data, never the live lab. I added this rule after real details leaked; see below.</p></article>
+			</div>
 			<p class="more-link"><a href="pipeline.html">The pipeline, step by step →</a></p>
 		</div>
 	</section>
 
-	<section class="band alt" id="numbers">
+	<section class="band" id="conventions">
 		<div class="wrap">
 			<div class="lede">
-				<p class="eyebrow">By the numbers</p>
+				<p class="eyebrow">Conventions</p>
+				<h2>The same decisions in every app</h2>
+				<p>The agent works fastest when it doesn&rsquo;t have to choose, and the same choices everywhere make ten apps easier to review. The repos with a <code>CLAUDE.md</code> spell these out for each session.</p>
+			</div>
+			<div class="stack">
+				<div><h3>One stack</h3><p class="stack-logos"><img class="brand-ico" src="assets/logos/brands/svelte.svg" alt=""><img class="brand-ico" src="assets/logos/brands/tailwindcss.svg" alt=""><img class="brand-ico" src="assets/logos/brands/nodedotjs.svg" alt=""><img class="brand-ico" src="assets/logos/brands/sqlite.svg" alt=""><img class="brand-ico" src="assets/logos/brands/docker.svg" alt=""><img class="brand-ico" src="assets/logos/brands/python.svg" alt=""></p><p>SvelteKit, Svelte 5 and Tailwind 4 on Node 24. Helm (Python standard library), Traffic Viewer and Debrief (Postgres and Python workers) are the exceptions.</p></div>
+				<div><h3>No runtime dependencies</h3><p><code>node:sqlite</code>, <code>node:crypto</code>, <code>node:http</code>. ECR signing, X.509 and SMTP are written by hand and tested against <code>openssl</code> and <code>ssh-keygen</code>.</p></div>
+				<div><h3>One way to keep secrets</h3><p>AES-256-GCM under a master key, with the row's id as associated data. Stored credentials are never sent back to the browser.</p></div>
+				<div><h3>One look</h3><p>A shared design system with light and dark themes, a ⌘K palette and layouts that work on a phone. Each app changes only its hue.</p></div>
+				<div><h3>One way to run</h3><p>The container drops root and keeps everything in one volume. Default ports go up by ten: Lanthorn <code>3030</code>, Saga <code>3040</code>, Orbital <code>3050</code>, Wharf <code>3060</code>, Coffer <code>3070</code>, Vigil <code>3080</code>.</p></div>
+				<div><h3>Same roles everywhere</h3><p>Admin, member and viewer, checked in the request hook and again in every handler. OIDC or proxy headers where the app supports them.</p></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="band alt" id="cost">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">What it cost me</p>
+				<h2>I&rsquo;m the maintainer now</h2>
+				<p>Claude made the building cheap, but I own everything it built. I patch ten apps, nobody else is on call, and a few times I let speed win over review:</p>
+			</div>
+			<div class="wrong-list">
+				<div class="item"><i class="sev hi"></i><h3>Screenshots leaked real details</h3><p>READMEs in seven repos showed internal addresses, real account names and once a generated private key. They&rsquo;re replaced with demo-data shots, but the old images are still in git history.</p></div>
+				<div class="item"><i class="sev md"></i><h3>Merges beat their fixes</h3><p>Three pull requests merged before their leak fixes landed. A median of 59 minutes from open to merge is quick for one reviewer.</p></div>
+				<div class="item"><i class="sev lo"></i><h3>This site skipped pull requests</h3><p>It went straight to <code>main</code> with my approval. It&rsquo;s static, but it&rsquo;s the one repo outside the process above.</p></div>
+			</div>
+			<h3 class="sub-h">Open risks, in the order I&rsquo;m fixing them</h3>
+			<ol class="lessons">
+				<li><b>Agents reading untrusted text (high).</b> <span>Issue text or a web page could steer a session that holds a GitHub token and AWS keys. Next: an egress allowlist for session containers, and read-only tokens with no AWS role unless the repo needs one.</span></li>
+				<li><b>The build pipeline (high).</b> <span>Actions are pinned by tag, the self-hosted runner is long-lived and images aren&rsquo;t signed. Next: pin by SHA, an ephemeral runner, cosign and an SBOM.</span></li>
+				<li><b>The Docker socket is root (medium).</b> <span>Orbital, Wharf and Lanthorn use it. Next: a read-only socket proxy, and rootless Docker for Orbital sessions.</span></li>
+				<li><b>Local logins without SSO (medium).</b> <span>Five apps rely on their own passwords behind Pangolin. Next: OIDC through Authentik, starting with Coffer.</span></li>
+				<li><b>Keys and backups (medium).</b> <span>Master keys travel with volume backups, and there&rsquo;s no restore runbook. Next: keys kept apart, an encrypted backup share and a restore drill.</span></li>
+			</ol>
+			<p class="more-link"><a href="analysis.html">All thirteen risks, scored, with what&rsquo;s in place →</a></p>
+		</div>
+	</section>
+
+	<section class="band" id="numbers">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Side note</p>
 				<h2>What the repos show</h2>
-				<p>Commits on each repo's main branch as of 5 December 2026. "Claude co-author trailer" counts commits whose message credits Claude, so it's a floor: squash merges and early commits often don't carry it.</p>
+				<p>Commits on each repo's main branch as of 5 December 2026, 71% of them crediting Claude. That share is a floor: squash merges and early commits often don't carry the co-author trailer.</p>
 			</div>
 			<figure class="chart">
 		<div class="chart-legend"><span><i class="s1"></i>Claude co-author trailer</span><span><i class="s2"></i>other commits</span></div>
@@ -183,78 +347,22 @@
 			<g><title>This site: first commit 2026-12-05</title><line class="tick" x1="970.0" x2="970.0" y1="44" y2="62"/><circle cx="970.0" cy="27" r="6" class="dot"/><text class="tl" x="970.0" y="8" text-anchor="middle">This site</text><circle class="dot" cx="970.0" cy="64" r="4"/></g>
 			<text class="lbl" x="30.0" y="80" text-anchor="middle">Oct</text><text class="lbl" x="419.0" y="80" text-anchor="middle">Nov</text><text class="lbl" x="905.2" y="80" text-anchor="middle">Dec</text>
 		</svg></figure>
-			<p class="muted small-note">Pull requests went from opened to merged in a median of about 59 minutes. That's fast for one reviewer, and part of why some problems below got through.</p>
-		</div>
-	</section>
-
-	<!-- ============ CONVENTIONS ============ -->
-	<section class="band" id="conventions">
-		<div class="wrap">
-			<div class="lede">
-				<p class="eyebrow">Building fast without drifting</p>
-				<h2>Decisions made once, written down</h2>
-				<p>The agent is fastest when it doesn't have to choose. Every app uses the same stack, the same secret handling, the same look and the same way to run, and the repos with a <code>CLAUDE.md</code> spell these out for the session. Each app took less steering than the one before.</p>
-			</div>
-			<div class="stack">
-				<div><h3>One stack</h3><p class="stack-logos"><img class="brand-ico" src="assets/logos/brands/svelte.svg" alt=""><img class="brand-ico" src="assets/logos/brands/tailwindcss.svg" alt=""><img class="brand-ico" src="assets/logos/brands/nodedotjs.svg" alt=""><img class="brand-ico" src="assets/logos/brands/sqlite.svg" alt=""><img class="brand-ico" src="assets/logos/brands/docker.svg" alt=""><img class="brand-ico" src="assets/logos/brands/python.svg" alt=""></p><p>SvelteKit, Svelte 5 and Tailwind 4 on Node 24. Helm (Python standard library), Traffic Viewer and Debrief (Postgres and Python workers) are the exceptions.</p></div>
-				<div><h3>No runtime dependencies</h3><p><code>node:sqlite</code>, <code>node:crypto</code>, <code>node:http</code>. ECR signing, X.509 and SMTP are written by hand and tested against <code>openssl</code> and <code>ssh-keygen</code>.</p></div>
-				<div><h3>One way to keep secrets</h3><p>AES-256-GCM under a master key, with the row's id as associated data. Stored credentials are never sent back to the browser.</p></div>
-				<div><h3>One look</h3><p>A shared design system with light and dark themes, a ⌘K palette and layouts that work on a phone. Each app changes only its hue.</p></div>
-				<div><h3>One shape to run</h3><p>The container drops root and keeps everything in one volume. Default ports go up by ten: Lanthorn <code>3030</code>, Saga <code>3040</code>, Orbital <code>3050</code>, Wharf <code>3060</code>, Coffer <code>3070</code>, Vigil <code>3080</code>.</p></div>
-				<div><h3>Same roles everywhere</h3><p>Admin, member and viewer, checked in the request hook and again in every handler. OIDC or proxy headers where the app supports them.</p></div>
-			</div>
-		</div>
-	</section>
-
-	<section class="band alt" id="guardrails">
-		<div class="wrap">
-			<div class="lede">
-				<p class="eyebrow">Keeping risk flat</p>
-				<h2>The agent follows the rules too</h2>
-				<p>An agent with access to my repos and my lab is itself a new risk. It&rsquo;s capable and sometimes confidently wrong, so these limit what a bad change, or a bad prompt, can do.</p>
-			</div>
-			<div class="sum-cards">
-				<article><h3>A box per session</h3><p>Orbital runs each session in its own container with a GitHub token scoped to the repo. Model and MCP credentials arrive as files only that session can read.</p></article>
-				<article><h3>No path around review</h3><p>Agents push branches and open pull requests. App code reaches <code>main</code> only when I merge it.</p></article>
-				<article><h3>Gates that don't get tired</h3><p>Five security tools look for different things on every change, so a skimmed review isn't the last line.</p></article>
-				<article><h3>Short-lived cloud access</h3><p>Sessions get AWS role keys from IAM Identity Center that expire. My own sign-in never reaches a session.</p></article>
-				<article><h3>Tests as the contract</h3><p>Pure logic, such as Vigil's state machine, is tested directly, and end-to-end tests run against fake servers. The agent must keep them passing.</p></article>
-				<article><h3>Demo data only</h3><p>Screenshots come from seeded demo data, never the live lab. This rule came from a mistake; see below.</p></article>
-			</div>
-		</div>
-	</section>
-
-	<section class="band" id="wrong">
-		<div class="wrap">
-			<div class="lede">
-				<p class="eyebrow">What went wrong</p>
-				<h2>Where exposure crept in anyway</h2>
-				<p>The goal was no new risk, and these are the places I missed it. None were the model being bad at code. They&rsquo;re places where speed got ahead of review.</p>
-			</div>
-			<div class="wrong-list">
-				<div class="item"><i class="sev hi"></i><h3>Screenshots leaked real details</h3><p>READMEs showed internal addresses, real account names and once a generated private key. An audit found them in seven repos. They're replaced with demo-data shots, but the old images stay in git history.</p></div>
-				<div class="item"><i class="sev md"></i><h3>Merges outran fixes</h3><p>Three pull requests merged before their leak fixes landed, so the fixes had to go out as new pull requests. A median of an hour to merge is quick for one reviewer.</p></div>
-				<div class="item"><i class="sev md"></i><h3>Renames don't propagate</h3><p>Renaming pg·modern to Lanthorn took pull requests in six repos, and a few old names still show in screenshots. The agent only fixes what's in the repo it's working on.</p></div>
-				<div class="item"><i class="sev md"></i><h3>Borrowed logos were out of date</h3><p>Icon packs had old or one-colour versions of some vendors' marks. Each had to be checked against the vendor's own artwork.</p></div>
-				<div class="item"><i class="sev lo"></i><h3>Conventions only half written down</h3><p>Five of the ten app repos have a <code>CLAUDE.md</code>. The others rely on the agent reading the code, and needed more steering.</p></div>
-				<div class="item"><i class="sev lo"></i><h3>This site skipped the pull requests</h3><p>It went straight to <code>main</code> with my approval. That's fine for a static site, but it's the one repo outside the process described here.</p></div>
-			</div>
 		</div>
 	</section>
 
 	<section class="band alt" id="lessons">
 		<div class="wrap">
 			<div class="lede">
-				<p class="eyebrow">Lessons</p>
-				<h2>What I&rsquo;d tell anyone trying this</h2>
+				<p class="eyebrow">If you&rsquo;re weighing this up</p>
+				<h2>When I&rsquo;d build, and when I&rsquo;d buy</h2>
 			</div>
 			<ol class="lessons">
-				<li><b>Set the rules before the first app.</b> <span>Decide what you won&rsquo;t accept, such as open ports, data held elsewhere or broad tokens, and judge every fix against it. It&rsquo;s easier to say no to a shortcut that way.</span></li>
-				<li><b>Write the conventions down first.</b> <span>A <code>CLAUDE.md</code> with the stack, the checks to run and the security rules costs an hour and saves steering on every task.</span></li>
-				<li><b>Keep merge rights human.</b> <span>Let agents branch, commit and open pull requests, and make merging a decision someone owns.</span></li>
-				<li><b>Put gates where reviewers get tired.</b> <span>Supply chain, static analysis, secrets and image scans catch what a quick read misses.</span></li>
-				<li><b>Review what ships, not just the diff.</b> <span>Screenshots, docs and logos are outputs too. Most of my mistakes were there, not in the code.</span></li>
-				<li><b>Sandbox the agent like a contractor.</b> <span>Its own container, a scoped token and expiring cloud keys. Assume it will one day run a bad instruction.</span></li>
+				<li><b>Pay for anything that tells you something broke.</b> <span>The edge, alerts and email. If it fails with the rest of your lab, you won&rsquo;t hear about it.</span></li>
+				<li><b>Run good open source as it is.</b> <span>If a tool does the job and has active support, integrate with it rather than replace it.</span></li>
+				<li><b>Build when the gap is specific to you.</b> <span>Missing features, a price that doesn&rsquo;t fit, or data you don&rsquo;t want elsewhere. Those are the cases where a small tool pays off.</span></li>
+				<li><b>Count the upkeep before you start.</b> <span>The agent makes the first version cheap. Patching it for years is still on you.</span></li>
+				<li><b>Hold the agent to vendor rules.</b> <span>Its own container, a scoped token, expiring cloud keys, and a human who merges.</span></li>
+				<li><b>Check everything that ships.</b> <span>Screenshots, docs and logos are outputs too. Most of my mistakes were in those.</span></li>
 			</ol>
 		</div>
 	</section>

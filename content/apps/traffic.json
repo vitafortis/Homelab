@@ -7,9 +7,9 @@
   "docs": null,
   "when": "October 2026",
   "tagline": "Who is knocking, and from where.",
-  "problem": "Once services were public through Pangolin, I had no feel for who was actually reaching them: which countries, what hours, and whether one address was hammering a login page.",
+  "problem": "Once services were public through Pangolin, I wanted an easy way to see who was reaching them, check each site was properly locked down, and know where a geo-location restriction was worth adding.",
   "fix": "It pulls Pangolin's traffic logs, geolocates them and draws them as arcs on a 3D globe. Alert rules fire on location, time, address and volume.",
-  "need": "Pangolin’s own access logs on a map, with alert rules, kept inside the lab.",
+  "need": "An easy way to watch Pangolin traffic, check each site is locked down, and see where geo-location restrictions are needed.",
   "summary": "Pangolin Traffic Viewer reads the request, access and connection logs from Pangolin Cloud or a self-hosted Integration API and keeps them in a local SQLite database. The globe shows arcs from each origin to the site it reached, countries shaded by traffic and a live timeline. You can search, filter and group the traffic, and rules tell you when something unusual reaches the lab. It's for anyone who publishes services through Pangolin and wants to see what that exposure looks like.",
   "features": [
     { "title": "A live globe", "text": "Arcs from origin to site, countries shaded by traffic, origin dots, an optional density heatmap and live pulses, in light and dark themes." },

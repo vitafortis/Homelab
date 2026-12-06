@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Homelab · nmkoester</title>
-<meta name="description" content="Solving my own problems on my own infrastructure without taking on more risk: ten self-hosted apps for gaps with no off-the-shelf answer, built with AI agents.">
+<meta name="description" content="The architecture and risks of a homelab where I build my own tools with Claude Code: what I run, what I deliberately pay someone else to run, and what is still open.">
 <meta property="og:title" content="Homelab · nmkoester">
-<meta property="og:description" content="Ten problems I couldn&rsquo;t find a public solution for, solved on my own hardware with no new way in, and built with AI agents.">
+<meta property="og:description" content="How I build tools to fit my workflow with Claude Code without making my homelab easier to break into: the architecture, the build-or-buy calls and the risks.">
 <meta property="og:image" content="assets/shots/vigil/overview-1200.webp">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
@@ -34,43 +34,20 @@
 <main id="top">
 	<section class="hero">
 		<div class="wrap">
-			<p class="eyebrow">A case study in self-hosting with AI agents</p>
-			<h1 style="margin-top:16px">My own problems, solved on my own hardware.</h1>
-			<p class="sub">The challenge: fix the problems I kept hitting without taking on more risk. No data handed to someone else&rsquo;s cloud, no ports open at home. When I couldn&rsquo;t find a public solution that fit, I built one. That came to ten apps in two months, with Claude Code doing most of the typing and me deciding what ships.</p>
+			<p class="eyebrow">Homelab · architecture and risk</p>
+			<h1 style="margin-top:16px">Building my own tools without making my lab easier to break into.</h1>
+			<p class="sub">Most of my gripes with existing tools came down to cost, missing features or how they looked. So I used Claude Code to build tools that fit how I work, instead of changing how I work to fit the tools. This site is mostly about how that&rsquo;s put together: the architecture, what I deliberately leave to someone else, and the risks that are still open.</p>
 			<div class="kpis">
-				<div><b>10</b><span>problems without an off-the-shelf fix</span></div>
-				<div><b>424</b><span>commits across 11 repos</span></div>
-				<div><b>71%</b><span>of commits credit Claude</span></div>
-				<div><b>101</b><span>pull requests merged</span></div>
 				<div><b>0</b><span>inbound ports at home</span></div>
+				<div><b>13</b><span>risks tracked</span></div>
+				<div><b class="bad">2</b><span>rated high, with fixes ranked</span></div>
+				<div><b>5</b><span>security tools on every change</span></div>
+				<div><b>10</b><span>apps I built and run</span></div>
 			</div>
 			<div class="cta-row">
 				<a class="btn primary" href="case-study.html">Read the case study →</a>
-				<a class="btn" href="#apps">See the apps</a>
+				<a class="btn" href="analysis.html">See the risks</a>
 			</div>
-		</div>
-	</section>
-
-	<section class="band alt" id="apps">
-		<div class="wrap">
-			<div class="lede">
-				<p class="eyebrow">The apps</p>
-				<h2>Ten gaps, ten tools</h2>
-				<p>Each one fills a gap I couldn&rsquo;t fill with something off the shelf without opening the network or giving my data away. Open one for its features, screenshots, security notes and limits.</p>
-			</div>
-			<div class="app-grid">
-				<a class="app-card hue" style="--h:292" href="apps/lanthorn.html"><img class="" src="assets/logos/lanthorn.svg" alt=""><span><b>Lanthorn</b><span class="tagline">A database console for the homelab.</span></span><span class="when">October 2026</span></a>
-				<a class="app-card hue" style="--h:210" href="apps/atrium.html"><img class="" src="assets/logos/atrium.svg" alt=""><span><b>Atrium</b><span class="tagline">One page with every service behind Pangolin.</span></span><span class="when">October 2026</span></a>
-				<a class="app-card hue" style="--h:200" href="apps/debrief.html"><img class="" src="assets/logos/debrief.svg" alt=""><span><b>Debrief</b><span class="tagline">Meeting transcripts with no bot in the call.</span></span><span class="when">October 2026</span></a>
-				<a class="app-card hue" style="--h:255" href="apps/orbital.html"><img class="" src="assets/logos/orbital.svg" alt=""><span><b>Orbital</b><span class="tagline">Claude Code sessions on my own hardware.</span></span><span class="when">October 2026</span></a>
-				<a class="app-card hue" style="--h:48" href="apps/traffic.html"><img class="" src="assets/logos/traffic.svg" alt=""><span><b>Pangolin Traffic Viewer</b><span class="tagline">Who is knocking, and from where.</span></span><span class="when">October 2026</span></a>
-				<a class="app-card hue" style="--h:255" href="apps/helm.html"><img class="" src="assets/logos/helm.svg" alt=""><span><b>Helm</b><span class="tagline">A light control plane for the servers.</span></span><span class="when">November 2026</span></a>
-				<a class="app-card hue" style="--h:292" href="apps/saga.html"><img class="" src="assets/logos/saga.svg" alt=""><span><b>Saga</b><span class="tagline">Paste and file sharing between my own devices.</span></span><span class="when">November 2026</span></a>
-				<a class="app-card hue" style="--h:165" href="apps/wharf.html"><img class="" src="assets/logos/wharf.svg" alt=""><span><b>Wharf</b><span class="tagline">One index for every container registry.</span></span><span class="when">November 2026</span></a>
-				<a class="app-card hue" style="--h:335" href="apps/coffer.html"><img class="" src="assets/logos/coffer.svg" alt=""><span><b>Coffer</b><span class="tagline">Secrets for a small team.</span></span><span class="when">November 2026</span></a>
-				<a class="app-card hue" style="--h:75" href="apps/vigil.html"><img class="" src="assets/logos/vigil.svg" alt=""><span><b>Vigil</b><span class="tagline">Uptime monitoring that finds what to watch.</span></span><span class="when">December 2026</span></a>
-			</div>
-			<p class="more-link"><a href="journey.html">The whole story, in the order I built them, with screenshots →</a></p>
 		</div>
 	</section>
 
@@ -145,11 +122,59 @@
 		</div>
 	</section>
 
+	<section class="band alt" id="buy">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Build, run or pay for it</p>
+				<h2>Most of the lab isn&rsquo;t mine</h2>
+				<p>Building was never the default. Where a tool already does the job, has good support and keeps getting better, I run it as is. Anything whose failure would stop me hearing about a failure, like the edge, alerts and email, I pay someone else to run.</p>
+			</div>
+			<div class="table buy-table">
+				<table>
+					<thead><tr><th>Need</th><th>What I use</th><th>Run by</th><th>Why I kept it</th></tr></thead>
+					<tbody>
+						<tr><td>Public edge, TLS, SSO</td><td class="who"><img class="brand-ico" src="assets/logos/brands/pangolin.svg" alt="">Pangolin Cloud</td><td>Paid service</td><td>Too critical to run myself. No upkeep, a fair price, and disaster recovery is their job. The tunnel dials out, so nothing at home is open.</td></tr>
+						<tr><td>Alerts</td><td class="who"><img class="brand-ico" src="assets/logos/brands/slack.svg" alt="">Slack</td><td>Paid service</td><td>If the lab is down, the alert still has to get out.</td></tr>
+						<tr><td>Email</td><td class="who">Resend</td><td>Paid service</td><td>Same reason. I don&rsquo;t want to run mail delivery for alerts that have to arrive.</td></tr>
+						<tr><td>The model</td><td class="who"><img class="brand-ico" src="assets/logos/brands/claude.svg" alt="">Claude</td><td>Paid service</td><td>I can&rsquo;t self-host it. Each session sees one repo.</td></tr>
+						<tr><td>Source control, CI</td><td class="who"><img class="brand-ico" src="assets/logos/brands/github.svg" alt="">GitHub</td><td>Paid service</td><td>Mature, and the security checks run there.</td></tr>
+						<tr><td>Issue tracking</td><td class="who"><img class="brand-ico" src="assets/logos/brands/linear.svg" alt="">Linear</td><td>Paid service</td><td>Low sensitivity. Orbital polls it from inside, so there are no webhooks.</td></tr>
+						<tr><td>Identity provider</td><td class="who"><img class="brand-ico" src="assets/logos/brands/authentik.svg" alt="">Authentik</td><td>Me, in AWS</td><td>Too central to hand over, and not something to write myself.</td></tr>
+						<tr><td>Container management</td><td class="who"><img class="brand-ico" src="assets/logos/brands/arcane.svg" alt="">Arcane</td><td>Me, at home</td><td>Great features and active support. My apps build on its API.</td></tr>
+						<tr><td>Server monitoring</td><td class="who">Beszel</td><td>Me, at home</td><td>Does the job well and keeps improving.</td></tr>
+						<tr><td>Network discovery</td><td class="who">Scanopy</td><td>Me, at home</td><td>Does the job well and keeps improving.</td></tr>
+						<tr><td>Storage and backups</td><td class="who"><img class="brand-ico" src="assets/logos/brands/unraid.svg" alt="">Unraid</td><td>Me, at home</td><td>Mature, and it&rsquo;s where the backups live.</td></tr>
+						<tr><td>Uptime monitoring</td><td class="who"><img class="brand-ico" src="assets/logos/vigil.svg" alt="">Vigil</td><td>Built</td><td>I tried Uptime Kuma and Peekaping. Both needed every monitor added by hand, and neither matched the rest. Vigil&rsquo;s alerts still go out through Slack and Resend.</td></tr>
+						<tr><td>Everything else</td><td class="who">Nine more apps</td><td>Built</td><td>Where nothing fit how I work. Each one is below.</td></tr>
+					</tbody>
+				</table>
+			</div>
+
+			<p class="more-link"><a href="case-study.html#buy">Why Pangolin Cloud, and the full list →</a></p>
+		</div>
+	</section>
+
+	<section class="band" id="security">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">Risk</p>
+				<h2>What protects it, and what&rsquo;s still open</h2>
+				<p>I hold the lab to the controls I&rsquo;d ask of a vendor. Thirteen risks are scored by likelihood and impact, and two are rated high: agents reading untrusted text while holding real credentials, and a build pipeline that still trusts tags and a long-lived runner.</p>
+			</div>
+			<div class="sum-cards">
+				<article><h3>Least privilege</h3><p>Read-only database sessions, per-server policies the hub can't override, and short-lived AWS keys instead of my own sign-in.</p></article>
+				<article><h3>Secrets sealed to their row</h3><p>AES-256-GCM with the row's id as associated data, token hashes only, and credentials that never go back to the browser.</p></article>
+				<article><h3>Agents in a box</h3><p>Each session runs in its own container with a scoped token, and security reviews run on a skill the pull request can't change.</p></article>
+			</div>
+			<p class="more-link"><a href="analysis.html">Controls, the risk heat map and what I&rsquo;m fixing first →</a></p>
+		</div>
+	</section>
+
 	<section class="band alt" id="how">
 		<div class="wrap">
 			<div class="lede">
 				<p class="eyebrow">How it gets built</p>
-				<h2>AI agents build it, inside the same rules</h2>
+				<h2>Claude Code builds it, and I merge it</h2>
 				<p>A labelled issue starts a Claude Code session. CI and five security tools check its pull request, and app code reaches <code>main</code> only when I merge it. After that, it builds, deploys and is watched without me.</p>
 			</div>
 			<figure class="diagram sdlc" style="margin:0">
@@ -206,29 +231,30 @@
 				</svg>
 			</figure>
 
-			<p class="more-link"><a href="case-study.html">The challenge, the rules and what went wrong →</a> <a href="pipeline.html">Every stage, gate and workflow →</a></p>
+			<p class="more-link"><a href="case-study.html#building">How I keep the agent in check →</a> <a href="pipeline.html">Every stage, gate and workflow →</a></p>
 		</div>
 	</section>
 
-	<section class="band" id="security">
+	<section class="band" id="apps">
 		<div class="wrap">
 			<div class="lede">
-				<p class="eyebrow">Security</p>
-				<h2>A lab that behaves like production</h2>
-				<p>The controls I'd ask of a vendor, and an honest list of what's still missing.</p>
+				<p class="eyebrow">The apps</p>
+				<h2>The ten tools I built</h2>
+				<p>Each one started with something that bugged me. They&rsquo;re public, and each runs as a single container, so try any that fit how you work. Every app page has its features, screenshots, security notes and limits.</p>
 			</div>
-			<div class="kpis wide">
-				<div><b>0</b><span>inbound ports; the tunnel dials out</span></div>
-				<div><b>5</b><span>security tools in the pipeline</span></div>
-				<div><b>4 of 10</b><span>apps with their own OIDC sign-in</span></div>
-				<div><b class="bad">2</b><span>high risks of 13, with fixes ranked</span></div>
+			<div class="app-grid">
+				<a class="app-card hue" style="--h:292" href="apps/lanthorn.html"><img class="" src="assets/logos/lanthorn.svg" alt=""><span><b>Lanthorn</b><span class="tagline">A database console for the homelab.</span></span><span class="when">October 2026</span></a>
+				<a class="app-card hue" style="--h:210" href="apps/atrium.html"><img class="" src="assets/logos/atrium.svg" alt=""><span><b>Atrium</b><span class="tagline">One page with every service behind Pangolin.</span></span><span class="when">October 2026</span></a>
+				<a class="app-card hue" style="--h:200" href="apps/debrief.html"><img class="" src="assets/logos/debrief.svg" alt=""><span><b>Debrief</b><span class="tagline">Meeting transcripts with no bot in the call.</span></span><span class="when">October 2026</span></a>
+				<a class="app-card hue" style="--h:255" href="apps/orbital.html"><img class="" src="assets/logos/orbital.svg" alt=""><span><b>Orbital</b><span class="tagline">Claude Code sessions on my own hardware.</span></span><span class="when">October 2026</span></a>
+				<a class="app-card hue" style="--h:48" href="apps/traffic.html"><img class="" src="assets/logos/traffic.svg" alt=""><span><b>Pangolin Traffic Viewer</b><span class="tagline">Who is knocking, and from where.</span></span><span class="when">October 2026</span></a>
+				<a class="app-card hue" style="--h:255" href="apps/helm.html"><img class="" src="assets/logos/helm.svg" alt=""><span><b>Helm</b><span class="tagline">A light control plane for the servers.</span></span><span class="when">November 2026</span></a>
+				<a class="app-card hue" style="--h:292" href="apps/saga.html"><img class="" src="assets/logos/saga.svg" alt=""><span><b>Saga</b><span class="tagline">Paste and file sharing between my own devices.</span></span><span class="when">November 2026</span></a>
+				<a class="app-card hue" style="--h:165" href="apps/wharf.html"><img class="" src="assets/logos/wharf.svg" alt=""><span><b>Wharf</b><span class="tagline">One index for every container registry.</span></span><span class="when">November 2026</span></a>
+				<a class="app-card hue" style="--h:335" href="apps/coffer.html"><img class="" src="assets/logos/coffer.svg" alt=""><span><b>Coffer</b><span class="tagline">Secrets for a small team.</span></span><span class="when">November 2026</span></a>
+				<a class="app-card hue" style="--h:75" href="apps/vigil.html"><img class="" src="assets/logos/vigil.svg" alt=""><span><b>Vigil</b><span class="tagline">Uptime monitoring that finds what to watch.</span></span><span class="when">December 2026</span></a>
 			</div>
-			<div class="sum-cards">
-				<article><h3>Least privilege</h3><p>Read-only database sessions, per-server policies the hub can't override, and short-lived AWS keys instead of my own sign-in.</p></article>
-				<article><h3>Secrets sealed to their row</h3><p>AES-256-GCM with the row's id as associated data, token hashes only, and credentials that never go back to the browser.</p></article>
-				<article><h3>Agents in a box</h3><p>Each session runs in its own container with a scoped token, and security reviews run on a skill the pull request can't change.</p></article>
-			</div>
-			<p class="more-link"><a href="analysis.html">Controls, a risk heat map, gaps and what to fix first →</a></p>
+			<p class="more-link"><a href="journey.html">All ten in the order I built them, with screenshots →</a></p>
 		</div>
 	</section>
 </main>

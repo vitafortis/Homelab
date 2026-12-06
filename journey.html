@@ -130,7 +130,7 @@
 							<h3><a href="apps/debrief.html">Debrief</a></h3>
 							<p class="tagline">Meeting transcripts with no bot in the call.</p>
 							<div class="pf">
-								<div><span class="k">Problem</span><p>Meeting notes either didn't happen, or they meant inviting a bot into every call and sending the audio to someone else's cloud.</p></div>
+								<div><span class="k">Problem</span><p>Meeting tools cost more than I wanted to pay, and they meant a bot in every call and my audio in someone else's cloud. I wanted to keep the recordings myself and tie them to my calendar.</p></div>
 								<div><span class="k fix">Fix</span><p>A small recorder on my desktop notices when a meeting starts and streams the audio to my server. Debrief transcribes it, matches it to the calendar event, and has Claude write a summary and the action items, which I approve before they go anywhere.</p></div>
 							</div>
 							<ul class="feats">
@@ -159,7 +159,7 @@
 							<h3><a href="apps/orbital.html">Orbital</a></h3>
 							<p class="tagline">Claude Code sessions on my own hardware.</p>
 							<div class="pf">
-								<div><span class="k">Problem</span><p>I wanted Claude Code working on my repos while I was away from my desk. I didn't want to leave a laptop open, and I didn't want to give an agent my whole machine.</p></div>
+								<div><span class="k">Problem</span><p>I wanted Claude Code working on my repos from my phone, often while I was holding my infant. If the laptop died or got closed, everything stopped until I got back to it, and I didn't want to give an agent my whole machine anyway.</p></div>
 								<div><span class="k fix">Fix</span><p>Each session runs in its own container on the server, with a terminal in the browser and a reading view built for a phone. Stopping a session removes the container and keeps the repo and the conversation, so it can pick up where it left off.</p></div>
 							</div>
 							<ul class="feats">
@@ -188,7 +188,7 @@
 							<h3><a href="apps/traffic.html">Pangolin Traffic Viewer</a></h3>
 							<p class="tagline">Who is knocking, and from where.</p>
 							<div class="pf">
-								<div><span class="k">Problem</span><p>Once services were public through Pangolin, I had no feel for who was actually reaching them: which countries, what hours, and whether one address was hammering a login page.</p></div>
+								<div><span class="k">Problem</span><p>Once services were public through Pangolin, I wanted an easy way to see who was reaching them, check each site was properly locked down, and know where a geo-location restriction was worth adding.</p></div>
 								<div><span class="k fix">Fix</span><p>It pulls Pangolin's traffic logs, geolocates them and draws them as arcs on a 3D globe. Alert rules fire on location, time, address and volume.</p></div>
 							</div>
 							<ul class="feats">
@@ -217,7 +217,7 @@
 							<h3><a href="apps/helm.html">Helm</a></h3>
 							<p class="tagline">A light control plane for the servers.</p>
 							<div class="pf">
-								<div><span class="k">Problem</span><p>Small chores like restarting a service, checking a disk or tailing a log meant SSH from whatever device I had nearby. The commands I ran were gone afterwards.</p></div>
+								<div><span class="k">Problem</span><p>I didn't like OliveTin's UI, and Webmin was more than I needed. Small chores like restarting a service or checking a disk still meant SSH from whatever device was nearby, with no history and nothing showing disk or RAM use over time.</p></div>
 								<div><span class="k fix">Fix</span><p>Saved scripts become one-click actions across servers, next to services, file editing, a console and a full history of every run. Agents dial out to the hub, so no server opens a port.</p></div>
 							</div>
 							<ul class="feats">
@@ -246,7 +246,7 @@
 							<h3><a href="apps/saga.html">Saga</a></h3>
 							<p class="tagline">Paste and file sharing between my own devices.</p>
 							<div class="pf">
-								<div><span class="k">Problem</span><p>Moving a snippet, a screenshot or a config file from one of my devices to another meant emailing it to myself.</p></div>
+								<div><span class="k">Problem</span><p>I didn't trust ad-supported paste sites for one-off sharing, and uploading to a cloud drive just to move a file across my own network was overhead I didn't want. Setting up a new machine meant emailing scripts to myself.</p></div>
 								<div><span class="k fix">Fix</span><p>Every paste or file gets a short numeric code. On the other device I type the code, scan the QR code or follow the link.</p></div>
 							</div>
 							<ul class="feats">
@@ -304,7 +304,7 @@
 							<h3><a href="apps/coffer.html">Coffer</a></h3>
 							<p class="tagline">Secrets for a small team.</p>
 							<div class="pf">
-								<div><span class="k">Problem</span><p>Passwords and keys for the lab lived in notes and chat history. Handing one to someone meant pasting it somewhere it would stay forever.</p></div>
+								<div><span class="k">Problem</span><p>Passwords and keys for the lab lived in notes and chat history. A password manager didn't have proper fields for them, and an enterprise secrets tool was a lot to host for what I needed.</p></div>
 								<div><span class="k fix">Fix</span><p>Coffer keeps secrets in projects, environments and folders, with version history. One-time links work for people without an account, and the link's key never reaches the server.</p></div>
 							</div>
 							<ul class="feats">
@@ -333,7 +333,7 @@
 							<h3><a href="apps/vigil.html">Vigil</a></h3>
 							<p class="tagline">Uptime monitoring that finds what to watch.</p>
 							<div class="pf">
-								<div><span class="k">Problem</span><p>With all of this running, I needed to know when something broke before someone told me. Uptime Kuma meant adding every container by hand, and one dead server sent twenty alerts.</p></div>
+								<div><span class="k">Problem</span><p>With all of this running, I needed to know when something broke before someone told me. I tried Uptime Kuma and Peekaping. Both meant adding every container by hand, one dead server sent twenty alerts, and neither looked like the rest of my tools.</p></div>
 								<div><span class="k fix">Fix</span><p>Vigil reads Pangolin and Arcane, monitors every site, resource, container and compose project, and knows what depends on what. An outage arrives as one alert that names the root cause.</p></div>
 							</div>
 							<ul class="feats">

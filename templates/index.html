@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Homelab · nmkoester</title>
-<meta name="description" content="Solving my own problems on my own infrastructure without taking on more risk: ten self-hosted apps for gaps with no off-the-shelf answer, built with AI agents.">
+<meta name="description" content="The architecture and risks of a homelab where I build my own tools with Claude Code: what I run, what I deliberately pay someone else to run, and what is still open.">
 <meta property="og:title" content="Homelab · nmkoester">
-<meta property="og:description" content="Ten problems I couldn&rsquo;t find a public solution for, solved on my own hardware with no new way in, and built with AI agents.">
+<meta property="og:description" content="How I build tools to fit my workflow with Claude Code without making my homelab easier to break into: the architecture, the build-or-buy calls and the risks.">
 <meta property="og:image" content="assets/shots/vigil/overview-1200.webp">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
@@ -23,32 +23,20 @@
 <main id="top">
 	<section class="hero">
 		<div class="wrap">
-			<p class="eyebrow">A case study in self-hosting with AI agents</p>
-			<h1 style="margin-top:16px">My own problems, solved on my own hardware.</h1>
-			<p class="sub">The challenge: fix the problems I kept hitting without taking on more risk. No data handed to someone else&rsquo;s cloud, no ports open at home. When I couldn&rsquo;t find a public solution that fit, I built one. That came to ten apps in two months, with Claude Code doing most of the typing and me deciding what ships.</p>
+			<p class="eyebrow">Homelab · architecture and risk</p>
+			<h1 style="margin-top:16px">Building my own tools without making my lab easier to break into.</h1>
+			<p class="sub">Most of my gripes with existing tools came down to cost, missing features or how they looked. So I used Claude Code to build tools that fit how I work, instead of changing how I work to fit the tools. This site is mostly about how that&rsquo;s put together: the architecture, what I deliberately leave to someone else, and the risks that are still open.</p>
 			<div class="kpis">
-				<div><b>10</b><span>problems without an off-the-shelf fix</span></div>
-				<div><b>{{n:commits}}</b><span>commits across {{n:repos}} repos</span></div>
-				<div><b>{{n:share}}%</b><span>of commits credit Claude</span></div>
-				<div><b>{{n:merged}}</b><span>pull requests merged</span></div>
 				<div><b>0</b><span>inbound ports at home</span></div>
+				<div><b>13</b><span>risks tracked</span></div>
+				<div><b class="bad">2</b><span>rated high, with fixes ranked</span></div>
+				<div><b>5</b><span>security tools on every change</span></div>
+				<div><b>10</b><span>apps I built and run</span></div>
 			</div>
 			<div class="cta-row">
 				<a class="btn primary" href="case-study.html">Read the case study →</a>
-				<a class="btn" href="#apps">See the apps</a>
+				<a class="btn" href="analysis.html">See the risks</a>
 			</div>
-		</div>
-	</section>
-
-	<section class="band alt" id="apps">
-		<div class="wrap">
-			<div class="lede">
-				<p class="eyebrow">The apps</p>
-				<h2>Ten gaps, ten tools</h2>
-				<p>Each one fills a gap I couldn&rsquo;t fill with something off the shelf without opening the network or giving my data away. Open one for its features, screenshots, security notes and limits.</p>
-			</div>
-			<!-- @apps -->
-			<p class="more-link"><a href="journey.html">The whole story, in the order I built them, with screenshots →</a></p>
 		</div>
 	</section>
 
@@ -64,37 +52,55 @@
 		</div>
 	</section>
 
-	<section class="band alt" id="how">
+	<section class="band alt" id="buy">
 		<div class="wrap">
 			<div class="lede">
-				<p class="eyebrow">How it gets built</p>
-				<h2>AI agents build it, inside the same rules</h2>
-				<p>A labelled issue starts a Claude Code session. CI and five security tools check its pull request, and app code reaches <code>main</code> only when I merge it. After that, it builds, deploys and is watched without me.</p>
+				<p class="eyebrow">Build, run or pay for it</p>
+				<h2>Most of the lab isn&rsquo;t mine</h2>
+				<p>Building was never the default. Where a tool already does the job, has good support and keeps getting better, I run it as is. Anything whose failure would stop me hearing about a failure, like the edge, alerts and email, I pay someone else to run.</p>
 			</div>
-			<!-- @sdlc -->
-			<p class="more-link"><a href="case-study.html">The challenge, the rules and what went wrong →</a> <a href="pipeline.html">Every stage, gate and workflow →</a></p>
+			<!-- @buy -->
+			<p class="more-link"><a href="case-study.html#buy">Why Pangolin Cloud, and the full list →</a></p>
 		</div>
 	</section>
 
 	<section class="band" id="security">
 		<div class="wrap">
 			<div class="lede">
-				<p class="eyebrow">Security</p>
-				<h2>A lab that behaves like production</h2>
-				<p>The controls I'd ask of a vendor, and an honest list of what's still missing.</p>
-			</div>
-			<div class="kpis wide">
-				<div><b>0</b><span>inbound ports; the tunnel dials out</span></div>
-				<div><b>5</b><span>security tools in the pipeline</span></div>
-				<div><b>4 of 10</b><span>apps with their own OIDC sign-in</span></div>
-				<div><b class="bad">2</b><span>high risks of 13, with fixes ranked</span></div>
+				<p class="eyebrow">Risk</p>
+				<h2>What protects it, and what&rsquo;s still open</h2>
+				<p>I hold the lab to the controls I&rsquo;d ask of a vendor. Thirteen risks are scored by likelihood and impact, and two are rated high: agents reading untrusted text while holding real credentials, and a build pipeline that still trusts tags and a long-lived runner.</p>
 			</div>
 			<div class="sum-cards">
 				<article><h3>Least privilege</h3><p>Read-only database sessions, per-server policies the hub can't override, and short-lived AWS keys instead of my own sign-in.</p></article>
 				<article><h3>Secrets sealed to their row</h3><p>AES-256-GCM with the row's id as associated data, token hashes only, and credentials that never go back to the browser.</p></article>
 				<article><h3>Agents in a box</h3><p>Each session runs in its own container with a scoped token, and security reviews run on a skill the pull request can't change.</p></article>
 			</div>
-			<p class="more-link"><a href="analysis.html">Controls, a risk heat map, gaps and what to fix first →</a></p>
+			<p class="more-link"><a href="analysis.html">Controls, the risk heat map and what I&rsquo;m fixing first →</a></p>
+		</div>
+	</section>
+
+	<section class="band alt" id="how">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">How it gets built</p>
+				<h2>Claude Code builds it, and I merge it</h2>
+				<p>A labelled issue starts a Claude Code session. CI and five security tools check its pull request, and app code reaches <code>main</code> only when I merge it. After that, it builds, deploys and is watched without me.</p>
+			</div>
+			<!-- @sdlc -->
+			<p class="more-link"><a href="case-study.html#building">How I keep the agent in check →</a> <a href="pipeline.html">Every stage, gate and workflow →</a></p>
+		</div>
+	</section>
+
+	<section class="band" id="apps">
+		<div class="wrap">
+			<div class="lede">
+				<p class="eyebrow">The apps</p>
+				<h2>The ten tools I built</h2>
+				<p>Each one started with something that bugged me. They&rsquo;re public, and each runs as a single container, so try any that fit how you work. Every app page has its features, screenshots, security notes and limits.</p>
+			</div>
+			<!-- @apps -->
+			<p class="more-link"><a href="journey.html">All ten in the order I built them, with screenshots →</a></p>
 		</div>
 	</section>
 </main>
