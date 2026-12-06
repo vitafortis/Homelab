@@ -76,13 +76,14 @@
 				<p class="eyebrow">Build, run or pay for it</p>
 				<h2>What I didn&rsquo;t build</h2>
 				<p>Building was never the default. Where a tool already does the job, has good support and keeps getting better, I run it as is. Beszel, Arcane and Scanopy are good examples. I built only where nothing fit.</p>
+				<p>Pangolin wasn&rsquo;t my first try at the edge. I went through Traefik with AdGuard Home for custom DNS, then Tailscale, then Control D. Pangolin won on custom domains, security, SSO in front of every web app that I can customise, and stability.</p>
 				<p>Anything whose failure would stop me hearing about a failure, I pay someone else to run. That&rsquo;s why the edge is Pangolin Cloud and not self-hosted Pangolin. I don&rsquo;t want to maintain that infrastructure, the price is reasonable, and disaster recovery and uptime are their job. I could run it in the same AWS VPC as my identity provider, but I didn&rsquo;t want to manage something that critical myself. Alerts go to Slack and email goes through Resend for the same reason.</p>
 			</div>
 			<div class="table buy-table">
 				<table>
 					<thead><tr><th>Need</th><th>What I use</th><th>Run by</th><th>Why I kept it</th></tr></thead>
 					<tbody>
-						<tr><td>Public edge, TLS, SSO</td><td class="who"><img class="brand-ico" src="assets/logos/brands/pangolin.svg" alt="">Pangolin Cloud</td><td>Paid service</td><td>Too critical to run myself. No upkeep, a fair price, and disaster recovery is their job. The tunnel dials out, so nothing at home is open.</td></tr>
+						<tr><td>Public edge, TLS, SSO</td><td class="who"><img class="brand-ico" src="assets/logos/brands/pangolin.svg" alt="">Pangolin Cloud</td><td>Paid service</td><td>Picked over Traefik with AdGuard Home, Tailscale and Control D for custom domains, SSO in front of every app, and stability. The cloud version because it&rsquo;s too critical to run myself and disaster recovery is their job. The tunnel dials out, so nothing at home is open.</td></tr>
 						<tr><td>Alerts</td><td class="who"><img class="brand-ico" src="assets/logos/brands/slack.svg" alt="">Slack</td><td>Paid service</td><td>If the lab is down, the alert still has to get out.</td></tr>
 						<tr><td>Email</td><td class="who">Resend</td><td>Paid service</td><td>Same reason. I don&rsquo;t want to run mail delivery for alerts that have to arrive.</td></tr>
 						<tr><td>The model</td><td class="who"><img class="brand-ico" src="assets/logos/brands/claude.svg" alt="">Claude</td><td>Paid service</td><td>I can&rsquo;t self-host it. Each session sees one repo.</td></tr>
