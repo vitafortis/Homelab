@@ -20,7 +20,7 @@
 		{ "title": "Skill sessions", "text": "Start a session from <code>/code-review</code>, <code>/security-review</code> or your own skills, on a pull request's branch. <b>Review a PR</b> takes two clicks." },
 		{ "title": "Any model provider", "text": "A Claude subscription, an API key, Amazon Bedrock, Google Vertex AI, Microsoft Foundry or an LLM gateway. OpenAI and Google models run through Codex CLI and Gemini CLI." },
 		{ "title": "Profiles per repo", "text": "Patterns like <code>acme/*</code> pick the account, model and permission mode, so work repos go to one provider and side projects to another." },
-		{ "title": "AWS through IAM Identity Center", "text": "Sign Orbital in to AWS SSO once. Sessions get only the roles you give them, as short-lived keys that Orbital renews while they run." },
+		{ "title": "AWS, if you want it", "text": "Optional. Sign Orbital in to AWS SSO once and sessions get only the roles you give them, as short-lived keys it renews while they run. It can also run Claude through Amazon Bedrock." },
 		{ "title": "Remote Control", "text": "Sessions on a Claude subscription also show up at claude.ai/code and in the Claude app, under the session's name." }
 	],
 	"shots": [
@@ -36,12 +36,12 @@
 		{ "to": "Docker socket", "why": "create, start and stop one container per session" },
 		{ "to": "GitHub", "why": "list repos, clone, push branches and open pull requests" },
 		{ "to": "Linear", "why": "poll for labelled issues every minute and comment on them" },
-		{ "to": "AWS IAM Identity Center", "why": "turn one SSO sign-in into short-lived role keys for sessions" },
+		{ "to": "AWS IAM Identity Center", "why": "optional: short-lived role keys for sessions, or Claude through Bedrock" },
 		{ "to": "Model providers", "why": "Anthropic, Bedrock, Vertex AI, Foundry, OpenAI or Google, per account" },
 		{ "to": "Notion (optional)", "why": "each person's own Notion, reached through Notion's hosted MCP server" }
 	],
 	"security": [
-		"Sessions get short-lived AWS role keys as files. The SSO token that could reach every role stays in Orbital.",
+		"If AWS is set up, sessions get short-lived role keys as files, and the SSO token that could reach every role stays in Orbital.",
 		"Tokens and keys are sealed with AES-256-GCM and never sent back to the browser.",
 		"Library skills install from their own branch at each start, so a pull request under review can't change the skill reviewing it.",
 		"MCP secrets reach a session as a file only that session's user can read.",

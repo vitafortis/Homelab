@@ -207,7 +207,7 @@
 				<p>Claude Code made ten tools practical for one person. It didn&rsquo;t change who reviews, merges, patches and owns them. An agent with access to my repos and my lab is a new risk in its own right. It&rsquo;s capable and sometimes confidently wrong, so I hold it to the same scrutiny as any outside service with commit access.</p>
 			</div>
 			<div class="split">
-				<article class="me"><span class="kind">Me</span><h3>Direction and judgment</h3><ul><li>Pick the problem worth solving</li><li>Write the issue and the acceptance bar</li><li>Set conventions: stack, theme, security rules</li><li>Read the diff, try the build, merge or send it back</li><li>Hold the keys: tokens, master keys, AWS roles</li></ul></article>
+				<article class="me"><span class="kind">Me</span><h3>Direction and judgment</h3><ul><li>Pick the problem worth solving</li><li>Write the issue and the acceptance bar</li><li>Set conventions: stack, theme, security rules</li><li>Read the diff, try the build, merge or send it back</li><li>Hold the keys: tokens, master keys, the GitHub App</li></ul></article>
 				<article><span class="kind">Claude Code</span><h3>Building</h3><ul><li>Design options, then the code</li><li>Tests, including fakes of Pangolin and Arcane</li><li>Docs, READMEs and the docs sites</li><li>Screenshots from demo data</li><li>Commits, pull requests, fixes from review</li></ul></article>
 				<article><span class="kind">Automation</span><h3>Checking and shipping</h3><ul><li>Type checks, tests and builds in Actions</li><li>Socket, Semgrep, DryRun, GitGuardian, Trivy</li><li>Multi-arch images to GHCR</li><li>Arcane deploys, Vigil watches</li><li>Alerts when something breaks</li></ul></article>
 			</div>
@@ -216,7 +216,7 @@
 				<article><h3>Its own container</h3><p>Orbital runs each session in a fresh container with a GitHub token scoped to the repo. Model and MCP credentials arrive as files only that session can read.</p></article>
 				<article><h3>No path around review</h3><p>Agents push branches and open pull requests. App code reaches <code>main</code> only when I merge it.</p></article>
 				<article><h3>Five security tools</h3><p>Socket, Semgrep, DryRun, GitGuardian and Trivy look for different things on every change, so my review isn&rsquo;t the only check.</p></article>
-				<article><h3>Short-lived cloud access</h3><p>Sessions get AWS role keys from IAM Identity Center that expire. My own sign-in never reaches a session.</p></article>
+				<article><h3>Keys stay in Orbital</h3><p>Orbital stores the GitHub App key and the Claude sessions. A session gets a short-lived token for its repo, never the key itself.</p></article>
 				<article><h3>Tests it has to keep passing</h3><p>Pure logic, such as Vigil&rsquo;s state machine, is tested directly, and end-to-end tests run against fake servers.</p></article>
 				<article><h3>Demo data only</h3><p>Screenshots come from seeded demo data, never the live lab. I added this rule after real details leaked; see below.</p></article>
 			</div>
@@ -262,7 +262,7 @@
 			</div>
 			<h3 class="sub-h">Open risks, in the order I&rsquo;m fixing them</h3>
 			<ol class="lessons">
-				<li><b>Agents reading untrusted text (high).</b> <span>Issue text or a web page could steer a session that holds a GitHub token and AWS keys. Next: an egress allowlist for session containers, and read-only tokens with no AWS role unless the repo needs one.</span></li>
+				<li><b>Agents reading untrusted text (high).</b> <span>Issue text or a web page could steer a session that holds a GitHub token. Next: an egress allowlist for session containers, and read-only tokens unless the task needs to push.</span></li>
 				<li><b>The build pipeline (high).</b> <span>Actions are pinned by tag, the self-hosted runner is long-lived and images aren&rsquo;t signed. Next: pin by SHA, an ephemeral runner, cosign and an SBOM.</span></li>
 				<li><b>The Docker socket is root (medium).</b> <span>Orbital, Wharf and Lanthorn use it. Next: a read-only socket proxy, and rootless Docker for Orbital sessions.</span></li>
 				<li><b>Local logins without SSO (medium).</b> <span>Five apps rely on their own passwords behind Pangolin. Next: OIDC through Authentik, starting with Coffer.</span></li>

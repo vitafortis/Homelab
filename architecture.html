@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Architecture · homelab</title>
-<meta name="description" content="How the homelab is wired: Pangolin Cloud at the edge, AWS IAM Identity Center for cloud access, and two machines at home with no inbound ports.">
+<meta name="description" content="How the homelab is wired: Pangolin Cloud at the edge, Authentik in AWS for sign-in, and two machines at home with no inbound ports.">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -34,7 +34,7 @@
 		<div class="wrap">
 			<p class="eyebrow">Architecture</p>
 			<h1 style="margin-top:14px">Three trust zones, no open doors.</h1>
-			<p class="sub">Pangolin Cloud is the front door, AWS IAM Identity Center hands out cloud access, and two machines at home do the work. Every connection that crosses into the house is opened from the inside.</p>
+			<p class="sub">Pangolin Cloud is the front door, Authentik in AWS handles sign-in, and two machines at home do the work. Every connection that crosses into the house is opened from the inside.</p>
 		</div>
 	</section>
 
@@ -48,7 +48,7 @@
 			<figure class="diagram" style="margin:0">
 				<svg viewBox="0 0 1000 715" role="img" aria-labelledby="net-t net-d">
 					<title id="net-t">Homelab network</title>
-					<desc id="net-d">Visitors reach Pangolin Cloud over HTTPS. The HP server's Newt tunnel dials out to Pangolin. Orbital signs in to AWS IAM Identity Center for short-lived role keys. The HP server runs Arcane and the apps; the Unraid NAS runs Vigil and stores backups. Vigil checks Pangolin's API and Arcane's API. A Helm agent on the NAS dials out to the Helm hub. Other outbound calls go to outside services.</desc>
+					<desc id="net-d">Visitors reach Pangolin Cloud over HTTPS. The HP server's Newt tunnel dials out to Pangolin. Pangolin checks sign-ins with Authentik, which runs in AWS, and some apps on the HP server log users in through it. The HP server runs Arcane and the apps; the Unraid NAS runs Vigil and stores backups. Vigil checks Pangolin's API and Arcane's API. A Helm agent on the NAS dials out to the Helm hub. Other outbound calls go to outside services.</desc>
 					<defs>
 						<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" style="fill: var(--fg); opacity: 0.75"/></marker>
 					</defs>
@@ -62,8 +62,8 @@
 					<image href="assets/logos/brands/amazonwebservices.svg" x="36" y="122" width="26" height="22"/>
 					<text class="tt" x="68" y="139">AWS</text>
 					<image href="assets/logos/brands/authentik.svg" x="38" y="150" width="14" height="14"/>
-					<text class="small" x="58" y="161">SSO through Authentik</text>
-					<text class="small" x="38" y="184">role keys for sessions, ECR</text>
+					<text class="small" x="58" y="161">Authentik</text>
+					<text class="small" x="38" y="184">sign-in for Pangolin, apps</text>
 
 					<rect class="box" x="240" y="110" width="480" height="90" rx="12"/>
 					<image href="assets/logos/brands/pangolin.svg" x="258" y="121" width="24" height="25"/>
@@ -134,7 +134,8 @@
 					<path class="wire dash" d="M660 360H586" marker-end="url(#arrow)"/>
 					<path class="wire" d="M585 493H658" marker-end="url(#arrow)"/>
 					<path class="wire" d="M660 638H615V534H587" marker-end="url(#arrow)"/>
-					<path class="wire" d="M180 390V202" marker-end="url(#arrow)"/>
+					<path class="wire" d="M180 280V202" marker-end="url(#arrow)"/>
+					<path class="wire" d="M238 155H212" marker-end="url(#arrow)"/>
 					<path class="wire" d="M865 240V202" marker-end="url(#arrow)"/>
 
 					<g class="num" transform="translate(380 92)"><circle r="10"/><text text-anchor="middle" y="4">1</text></g>
@@ -154,7 +155,7 @@
 				<li><p><b>Arcane API.</b> <span>Vigil asks Arcane for hosts, containers and compose projects. Lanthorn uses it to find databases.</span></p></li>
 				<li><p><b>Backups.</b> <span>Saga snapshots, Lanthorn dumps and Debrief's audio land on the NAS.</span></p></li>
 				<li><p><b>Helm agent.</b> <span>The NAS's agent dials out to the Helm hub, and its local policy limits what the hub may run.</span></p></li>
-				<li><p><b>Authentik and AWS.</b> <span>Authentik, my identity provider, runs in AWS. Pangolin checks sign-ins against it, and some apps use it directly for their own login. I also sign in to IAM Identity Center through it. Orbital holds that sign-in, and each session gets only short-lived keys for the roles it was given. Wharf lists ECR with signed requests.</span></p></li>
+				<li><p><b>Authentik and AWS.</b> <span>Authentik, my identity provider, runs in AWS. Pangolin checks sign-ins against it, and some apps use it directly for their own login.</span></p></li>
 				<li><p><b>Outbound only.</b> <span>Model calls, GitHub, Linear and alerts leave the house. Nothing comes back in uninvited.</span></p></li>
 			</ol>
 
@@ -179,13 +180,12 @@
 					</dl>
 				</article>
 				<article class="hue" style="--h:45">
-					<p class="eyebrow">Cloud identity</p>
-					<h3><img class="brand-ico" src="assets/logos/brands/amazonwebservices.svg" alt="">AWS IAM Identity Center</h3>
-					<p>I sign in through <img class="brand-ico" src="assets/logos/brands/authentik.svg" alt="">Authentik, which IAM Identity Center trusts as its identity provider. Orbital signs in once; each coding session then gets only the roles it was given, as short-lived keys in the standard AWS files, renewed while it runs.</p>
+					<p class="eyebrow">Identity</p>
+					<h3><img class="brand-ico" src="assets/logos/brands/authentik.svg" alt="">Authentik, in <img class="brand-ico" src="assets/logos/brands/amazonwebservices.svg" alt="">AWS</h3>
+					<p>My identity provider, which I run myself in AWS. Pangolin checks every sign-in against it, and some apps use it directly for their own login.</p>
 					<dl class="facts">
-						<div><dt>Holds</dt><dd>Accounts and permission sets; Authentik holds the identities</dd></div>
-						<div><dt>Crosses in</dt><dd>Nothing. Orbital fetches role keys outbound.</dd></div>
-						<div><dt>Never leaves</dt><dd>The SSO sign-in itself stays in Orbital and never reaches a session</dd></div>
+						<div><dt>Holds</dt><dd>Users, groups and each app's sign-in settings</dd></div>
+						<div><dt>Crosses in</dt><dd>Nothing. Pangolin and the apps reach out to it.</dd></div>
 					</dl>
 				</article>
 				<article class="hue" style="--h:165">
@@ -233,7 +233,6 @@
 						<tr><td class="who">Newt tunnel or Pangolin</td><td>Access from outside; the lab still works at home</td><td>Vigil: the site goes down, and the resources behind it are grouped under it</td></tr>
 						<tr><td class="who">Unraid NAS</td><td>Vigil, backups</td><td>The heartbeat service notices Vigil's minute-by-minute pings stopped</td></tr>
 						<tr><td class="who">Home internet</td><td>Everything from outside, all outbound calls</td><td>The heartbeat service again: no pings arrive</td></tr>
-						<tr><td class="who">AWS sign-in expires</td><td>New role keys for Orbital sessions</td><td>Orbital puts "renew AWS sign-in" on my to-do list</td></tr>
 					</tbody>
 				</table>
 			</div>

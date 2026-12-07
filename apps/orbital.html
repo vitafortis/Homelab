@@ -70,7 +70,7 @@
 				<article><h3>Skill sessions</h3><p>Start a session from <code>/code-review</code>, <code>/security-review</code> or your own skills, on a pull request's branch. <b>Review a PR</b> takes two clicks.</p></article>
 				<article><h3>Any model provider</h3><p>A Claude subscription, an API key, Amazon Bedrock, Google Vertex AI, Microsoft Foundry or an LLM gateway. OpenAI and Google models run through Codex CLI and Gemini CLI.</p></article>
 				<article><h3>Profiles per repo</h3><p>Patterns like <code>acme/*</code> pick the account, model and permission mode, so work repos go to one provider and side projects to another.</p></article>
-				<article><h3>AWS through IAM Identity Center</h3><p>Sign Orbital in to AWS SSO once. Sessions get only the roles you give them, as short-lived keys that Orbital renews while they run.</p></article>
+				<article><h3>AWS, if you want it</h3><p>Optional. Sign Orbital in to AWS SSO once and sessions get only the roles you give them, as short-lived keys it renews while they run. It can also run Claude through Amazon Bedrock.</p></article>
 				<article><h3>Remote Control</h3><p>Sessions on a Claude subscription also show up at claude.ai/code and in the Claude app, under the session's name.</p></article>
 			</div>
 		</div>
@@ -100,7 +100,7 @@
 					<li><b><img class="brand-ico" src="../assets/logos/brands/docker.svg" alt="">Docker socket</b><span>create, start and stop one container per session</span></li>
 					<li><b><img class="brand-ico" src="../assets/logos/brands/github.svg" alt="">GitHub</b><span>list repos, clone, push branches and open pull requests</span></li>
 					<li><b><img class="brand-ico" src="../assets/logos/brands/linear.svg" alt="">Linear</b><span>poll for labelled issues every minute and comment on them</span></li>
-					<li><b><img class="brand-ico" src="../assets/logos/brands/amazonwebservices.svg" alt="">AWS IAM Identity Center</b><span>turn one SSO sign-in into short-lived role keys for sessions</span></li>
+					<li><b><img class="brand-ico" src="../assets/logos/brands/amazonwebservices.svg" alt="">AWS IAM Identity Center</b><span>optional: short-lived role keys for sessions, or Claude through Bedrock</span></li>
 					<li><b>Model providers</b><span>Anthropic, Bedrock, Vertex AI, Foundry, OpenAI or Google, per account</span></li>
 					<li><b><img class="brand-ico" src="../assets/logos/brands/notion.svg" alt="">Notion (optional)</b><span>each person's own Notion, reached through Notion's hosted MCP server</span></li>
 				</ul>
@@ -110,7 +110,7 @@
 				<p class="eyebrow">Security</p>
 				<h2>How it keeps things safe</h2>
 				<ul class="ticks">
-					<li>Sessions get short-lived AWS role keys as files. The SSO token that could reach every role stays in Orbital.</li>
+					<li>If AWS is set up, sessions get short-lived role keys as files, and the SSO token that could reach every role stays in Orbital.</li>
 					<li>Tokens and keys are sealed with AES-256-GCM and never sent back to the browser.</li>
 					<li>Library skills install from their own branch at each start, so a pull request under review can't change the skill reviewing it.</li>
 					<li>MCP secrets reach a session as a file only that session's user can read.</li>

@@ -44,7 +44,7 @@
 				<article>
 					<h3>{{brand:authentik}}Identity</h3>
 					<ul class="ticks">
-						<li><b>Authentik</b> is the identity provider behind AWS IAM Identity Center.</li>
+						<li><b>Authentik</b>, which I run in AWS, is the identity provider behind Pangolin&rsquo;s sign-in and the apps&rsquo; own login.</li>
 						<li><b>Pangolin SSO</b> in front of every public resource. Only <code>/api/v1/*</code> paths bypass it, and those require an app's own key.</li>
 						<li><b>OIDC in the app</b> for Vigil, Orbital, Lanthorn and Debrief, with admin, member and viewer roles checked in the request hook and again in each handler.</li>
 						<li><b>Hashed, scoped tokens</b> for scripts and CLIs, optionally read-only and expiring.</li>
@@ -59,9 +59,9 @@
 					</ul>
 				</article>
 				<article>
-					<h3>{{brand:amazonwebservices}}Credentials</h3>
+					<h3>{{brand:github}}Credentials</h3>
 					<ul class="ticks">
-						<li><b>Short-lived AWS role keys</b> for coding sessions, renewed while they run. My sign-in never reaches a session.</li>
+						<li><b>The GitHub App key and Claude sessions</b> stay in Orbital. Coding sessions get short-lived tokens, never the key.</li>
 						<li><b>Hour-long GitHub App tokens</b> where an organization allows apps but not personal tokens.</li>
 						<li><b>Coffer</b> for team secrets, with every read logged and one-time links whose key never reaches the server.</li>
 					</ul>
@@ -139,7 +139,7 @@
 				<table>
 					<thead><tr><th>Risk</th><th>Rating</th><th>What's in place</th><th>Next step</th></tr></thead>
 					<tbody>
-						<tr id="r2"><td><b>R2 · Prompt injection in agent sessions</b><span>Issue text, repo files or web pages steer an Orbital session that holds a GitHub token and AWS role keys.</span></td><td><span class="rate hi">High</span></td><td>One container per session, scoped tokens, short-lived AWS keys, skills pinned to their own branch, merging stays manual</td><td>An egress allowlist for session containers; read-only GitHub tokens and no AWS roles unless the repo needs them</td></tr>
+						<tr id="r2"><td><b>R2 · Prompt injection in agent sessions</b><span>Issue text, repo files or web pages steer an Orbital session that holds a GitHub token.</span></td><td><span class="rate hi">High</span></td><td>One container per session, scoped short-lived tokens, skills pinned to their own branch, merging stays manual</td><td>An egress allowlist for session containers; read-only GitHub tokens unless the task needs to push</td></tr>
 						<tr id="r3"><td><b>R3 · CI supply chain</b><span>A compromised action tag, base image or the self-hosted runner taints a release image.</span></td><td><span class="rate hi">High</span></td><td>Frozen lockfiles, few dependencies, least-privilege workflow tokens, fork PRs on GitHub-hosted runners, Socket on every dependency change, Trivy on images</td><td>Pin actions by SHA, make the runner ephemeral, sign images with cosign and publish an SBOM</td></tr>
 						<tr id="r1"><td><b>R1 · Docker socket is root</b><span>Orbital, Wharf and Lanthorn talk to the Docker socket; a flaw in any of them is root on the HP server.</span></td><td><span class="rate md">Medium</span></td><td>All three behind SSO, with roles; Orbital sessions in their own containers</td><td>A read-only socket proxy for Wharf and Lanthorn; rootless Docker or a separate host for Orbital sessions</td></tr>
 						<tr id="r4"><td><b>R4 · SSO bypass rules drift</b><span>A Pangolin rule wider than <code>/api/v1/*</code> exposes an app's unauthenticated web API.</span></td><td><span class="rate md">Medium</span></td><td>Bypasses limited to key-protected paths, documented per app</td><td>A Vigil HTTP check per resource that expects the sign-in page</td></tr>
@@ -167,7 +167,7 @@
 					<ul class="ticks">
 						<li>The house has no open ports, so there's nothing to scan.</li>
 						<li>Credentials are encrypted the same way everywhere and never shown again once saved.</li>
-						<li>Cloud access is short-lived and tied to one identity provider.</li>
+						<li>The edge and the apps sign in through one identity provider.</li>
 						<li>Monitoring survives the machine it watches, and watches itself.</li>
 						<li>Few dependencies leave little to audit.</li>
 					</ul>
@@ -197,7 +197,7 @@
 			<ol class="plan">
 				<li><h3>Replace the leaking screenshots</h3><p>Re-shoot the Orbital, Debrief and open-PR images that show real names or addresses. It takes an afternoon and closes R11 today.</p><span>R11</span></li>
 				<li><h3>Lock down the build</h3><p>Finish rolling Semgrep and Trivy out to the vitafortis repos, pin every action by SHA, make the self-hosted runner ephemeral, add Renovate, and sign images.</p><span>R3 · R12</span></li>
-				<li><h3>Fence in agent sessions</h3><p>Default Orbital sessions to read-only tokens and no AWS roles, and give their containers an egress allowlist.</p><span>R2</span></li>
+				<li><h3>Fence in agent sessions</h3><p>Default Orbital sessions to read-only tokens, and give their containers an egress allowlist.</p><span>R2</span></li>
 				<li><h3>OIDC through Authentik everywhere</h3><p>Start with Coffer, since it holds secrets, then Wharf and Helm.</p><span>R7</span></li>
 				<li><h3>Take the socket away</h3><p>Put a read-only Docker socket proxy in front of Wharf and Lanthorn, and move Orbital sessions to rootless Docker.</p><span>R1</span></li>
 				<li><h3>Keys, backups and a drill</h3><p>One scoped key per app, master keys out of the backups, an encrypted backup share and a restore drill.</p><span>R5 · R6 · R10</span></li>
@@ -219,7 +219,7 @@
 					<ul>
 						<li><b>Lanthorn</b> runs every query in a read-only transaction that is always rolled back. It also generates the SQL for a least-privilege login.</li>
 						<li><b>Helm</b>: each server's own policy limits what the hub may run, so a compromised hub can do no more than the agents allow.</li>
-						<li><b>Orbital</b> gives sessions short-lived AWS role keys from IAM Identity Center. My own sign-in never reaches a session.</li>
+						<li><b>Orbital</b> keeps the GitHub App key and Claude sessions to itself. Each session gets a short-lived token for its repo.</li>
 					</ul>
 				</article>
 				<article>

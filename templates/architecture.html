@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Architecture · homelab</title>
-<meta name="description" content="How the homelab is wired: Pangolin Cloud at the edge, AWS IAM Identity Center for cloud access, and two machines at home with no inbound ports.">
+<meta name="description" content="How the homelab is wired: Pangolin Cloud at the edge, Authentik in AWS for sign-in, and two machines at home with no inbound ports.">
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -23,7 +23,7 @@
 		<div class="wrap">
 			<p class="eyebrow">Architecture</p>
 			<h1 style="margin-top:14px">Three trust zones, no open doors.</h1>
-			<p class="sub">Pangolin Cloud is the front door, AWS IAM Identity Center hands out cloud access, and two machines at home do the work. Every connection that crosses into the house is opened from the inside.</p>
+			<p class="sub">Pangolin Cloud is the front door, Authentik in AWS handles sign-in, and two machines at home do the work. Every connection that crosses into the house is opened from the inside.</p>
 		</div>
 	</section>
 
@@ -56,13 +56,12 @@
 					</dl>
 				</article>
 				<article class="hue" style="--h:45">
-					<p class="eyebrow">Cloud identity</p>
-					<h3><img class="brand-ico" src="assets/logos/brands/amazonwebservices.svg" alt="">AWS IAM Identity Center</h3>
-					<p>I sign in through <img class="brand-ico" src="assets/logos/brands/authentik.svg" alt="">Authentik, which IAM Identity Center trusts as its identity provider. Orbital signs in once; each coding session then gets only the roles it was given, as short-lived keys in the standard AWS files, renewed while it runs.</p>
+					<p class="eyebrow">Identity</p>
+					<h3><img class="brand-ico" src="assets/logos/brands/authentik.svg" alt="">Authentik, in <img class="brand-ico" src="assets/logos/brands/amazonwebservices.svg" alt="">AWS</h3>
+					<p>My identity provider, which I run myself in AWS. Pangolin checks every sign-in against it, and some apps use it directly for their own login.</p>
 					<dl class="facts">
-						<div><dt>Holds</dt><dd>Accounts and permission sets; Authentik holds the identities</dd></div>
-						<div><dt>Crosses in</dt><dd>Nothing. Orbital fetches role keys outbound.</dd></div>
-						<div><dt>Never leaves</dt><dd>The SSO sign-in itself stays in Orbital and never reaches a session</dd></div>
+						<div><dt>Holds</dt><dd>Users, groups and each app's sign-in settings</dd></div>
+						<div><dt>Crosses in</dt><dd>Nothing. Pangolin and the apps reach out to it.</dd></div>
 					</dl>
 				</article>
 				<article class="hue" style="--h:165">
@@ -110,7 +109,6 @@
 						<tr><td class="who">Newt tunnel or Pangolin</td><td>Access from outside; the lab still works at home</td><td>Vigil: the site goes down, and the resources behind it are grouped under it</td></tr>
 						<tr><td class="who">Unraid NAS</td><td>Vigil, backups</td><td>The heartbeat service notices Vigil's minute-by-minute pings stopped</td></tr>
 						<tr><td class="who">Home internet</td><td>Everything from outside, all outbound calls</td><td>The heartbeat service again: no pings arrive</td></tr>
-						<tr><td class="who">AWS sign-in expires</td><td>New role keys for Orbital sessions</td><td>Orbital puts "renew AWS sign-in" on my to-do list</td></tr>
 					</tbody>
 				</table>
 			</div>

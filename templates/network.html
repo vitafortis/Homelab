@@ -1,7 +1,7 @@
 <figure class="diagram" style="margin:0">
 				<svg viewBox="0 0 1000 715" role="img" aria-labelledby="net-t net-d">
 					<title id="net-t">Homelab network</title>
-					<desc id="net-d">Visitors reach Pangolin Cloud over HTTPS. The HP server's Newt tunnel dials out to Pangolin. Orbital signs in to AWS IAM Identity Center for short-lived role keys. The HP server runs Arcane and the apps; the Unraid NAS runs Vigil and stores backups. Vigil checks Pangolin's API and Arcane's API. A Helm agent on the NAS dials out to the Helm hub. Other outbound calls go to outside services.</desc>
+					<desc id="net-d">Visitors reach Pangolin Cloud over HTTPS. The HP server's Newt tunnel dials out to Pangolin. Pangolin checks sign-ins with Authentik, which runs in AWS, and some apps on the HP server log users in through it. The HP server runs Arcane and the apps; the Unraid NAS runs Vigil and stores backups. Vigil checks Pangolin's API and Arcane's API. A Helm agent on the NAS dials out to the Helm hub. Other outbound calls go to outside services.</desc>
 					<defs>
 						<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" style="fill: var(--fg); opacity: 0.75"/></marker>
 					</defs>
@@ -15,8 +15,8 @@
 					<image href="{{root}}assets/logos/brands/amazonwebservices.svg" x="36" y="122" width="26" height="22"/>
 					<text class="tt" x="68" y="139">AWS</text>
 					<image href="{{root}}assets/logos/brands/authentik.svg" x="38" y="150" width="14" height="14"/>
-					<text class="small" x="58" y="161">SSO through Authentik</text>
-					<text class="small" x="38" y="184">role keys for sessions, ECR</text>
+					<text class="small" x="58" y="161">Authentik</text>
+					<text class="small" x="38" y="184">sign-in for Pangolin, apps</text>
 
 					<rect class="box" x="240" y="110" width="480" height="90" rx="12"/>
 					<image href="{{root}}assets/logos/brands/pangolin.svg" x="258" y="121" width="24" height="25"/>
@@ -87,7 +87,8 @@
 					<path class="wire dash" d="M660 360H586" marker-end="url(#arrow)"/>
 					<path class="wire" d="M585 493H658" marker-end="url(#arrow)"/>
 					<path class="wire" d="M660 638H615V534H587" marker-end="url(#arrow)"/>
-					<path class="wire" d="M180 390V202" marker-end="url(#arrow)"/>
+					<path class="wire" d="M180 280V202" marker-end="url(#arrow)"/>
+					<path class="wire" d="M238 155H212" marker-end="url(#arrow)"/>
 					<path class="wire" d="M865 240V202" marker-end="url(#arrow)"/>
 
 					<g class="num" transform="translate(380 92)"><circle r="10"/><text text-anchor="middle" y="4">1</text></g>
@@ -107,6 +108,6 @@
 				<li><p><b>Arcane API.</b> <span>Vigil asks Arcane for hosts, containers and compose projects. Lanthorn uses it to find databases.</span></p></li>
 				<li><p><b>Backups.</b> <span>Saga snapshots, Lanthorn dumps and Debrief's audio land on the NAS.</span></p></li>
 				<li><p><b>Helm agent.</b> <span>The NAS's agent dials out to the Helm hub, and its local policy limits what the hub may run.</span></p></li>
-				<li><p><b>Authentik and AWS.</b> <span>Authentik, my identity provider, runs in AWS. Pangolin checks sign-ins against it, and some apps use it directly for their own login. I also sign in to IAM Identity Center through it. Orbital holds that sign-in, and each session gets only short-lived keys for the roles it was given. Wharf lists ECR with signed requests.</span></p></li>
+				<li><p><b>Authentik and AWS.</b> <span>Authentik, my identity provider, runs in AWS. Pangolin checks sign-ins against it, and some apps use it directly for their own login.</span></p></li>
 				<li><p><b>Outbound only.</b> <span>Model calls, GitHub, Linear and alerts leave the house. Nothing comes back in uninvited.</span></p></li>
 			</ol>

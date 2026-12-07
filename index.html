@@ -169,7 +169,7 @@
 				<p>I hold the lab to the controls I&rsquo;d ask of a vendor. Thirteen risks are scored by likelihood and impact, and two are rated high: agents reading untrusted text while holding real credentials, and a build pipeline that still trusts tags and a long-lived runner.</p>
 			</div>
 			<div class="sum-cards">
-				<article><h3>Least privilege</h3><p>Read-only database sessions, per-server policies the hub can't override, and short-lived AWS keys instead of my own sign-in.</p></article>
+				<article><h3>Least privilege</h3><p>Read-only database sessions, per-server policies the hub can't override, and short-lived GitHub tokens instead of the App key.</p></article>
 				<article><h3>Secrets sealed to their row</h3><p>AES-256-GCM with the row's id as associated data, token hashes only, and credentials that never go back to the browser.</p></article>
 				<article><h3>Agents in a box</h3><p>Each session runs in its own container with a scoped token, and security reviews run on a skill the pull request can't change.</p></article>
 			</div>
