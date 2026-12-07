@@ -63,7 +63,7 @@ const links = (app, root, more) =>
 function header(root) {
 	return `<header class="top">
 	<div class="wrap">
-		<a class="brand" href="${root || './'}"><span class="dots" aria-hidden="true"><i style="--h:75"></i><i style="--h:165"></i><i style="--h:255"></i><i style="--h:335"></i></span>homelab</a>
+		<a class="brand" href="${root || './'}"><img class="mark" src="${root}assets/logo.svg" alt="">homelab</a>
 		<nav aria-label="Sections">
 			<a href="${root}case-study.html">Case study</a>
 			<a href="${root}journey.html">Journey</a>
@@ -104,6 +104,7 @@ function head(root, title, description) {
 <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
