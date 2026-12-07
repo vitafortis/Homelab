@@ -101,12 +101,12 @@
 				</svg>
 			</figure>
 			<ol class="wires">
-				<li><p><b>HTTPS in.</b> <span>Visitors reach Pangolin Cloud, which handles TLS and asks for single sign-on before a resource opens.</span></p></li>
+				<li><p><b>HTTPS in.</b> <span>Visitors reach Pangolin Cloud, which handles TLS and checks their sign-in with Authentik before a resource opens.</span></p></li>
 				<li><p><b>Newt tunnel.</b> <span>Newt on the HP server dials out to Pangolin, so the router forwards nothing.</span></p></li>
 				<li><p><b>Pangolin API.</b> <span>Vigil reads sites and resources and checks each public address. Traffic Viewer pulls the access logs.</span></p></li>
 				<li><p><b>Arcane API.</b> <span>Vigil asks Arcane for hosts, containers and compose projects. Lanthorn uses it to find databases.</span></p></li>
 				<li><p><b>Backups.</b> <span>Saga snapshots, Lanthorn dumps and Debrief's audio land on the NAS.</span></p></li>
 				<li><p><b>Helm agent.</b> <span>The NAS's agent dials out to the Helm hub, and its local policy limits what the hub may run.</span></p></li>
-				<li><p><b>AWS SSO.</b> <span>I sign in to IAM Identity Center through Authentik. Orbital holds that sign-in, and each session gets only short-lived keys for the roles it was given. Wharf lists ECR with signed requests.</span></p></li>
+				<li><p><b>Authentik and AWS.</b> <span>Authentik, my identity provider, runs in AWS. Pangolin checks sign-ins against it, and some apps use it directly for their own login. I also sign in to IAM Identity Center through it. Orbital holds that sign-in, and each session gets only short-lived keys for the roles it was given. Wharf lists ECR with signed requests.</span></p></li>
 				<li><p><b>Outbound only.</b> <span>Model calls, GitHub, Linear and alerts leave the house. Nothing comes back in uninvited.</span></p></li>
 			</ol>

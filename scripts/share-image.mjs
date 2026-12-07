@@ -60,7 +60,7 @@ function render(name) {
 	<text x="60" y="154" style="font-size:18px;fill:${t.muted}">Two machines at home and a tunnel. Every connection across the edge of the home network is opened from the inside.</text>
 	<rect x="40" y="180" width="1120" height="356" rx="18" fill="${t.card}" stroke="${t.border}"/>
 	${svg}
-	<text x="60" y="582" style="font-size:14px;fill:${t.muted}">Monitoring runs on a different machine from the apps it watches. Pangolin Cloud, Authentik and AWS sit outside the home network.</text>
+	<text x="60" y="582" style="font-size:14px;fill:${t.muted}">Pangolin checks every sign-in with Authentik, which I run in AWS. Some apps also use Authentik for their own login.</text>
 </svg>`;
 
 	const png = new Resvg(page, {
